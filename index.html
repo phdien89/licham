@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Lịch Âm & Sự Kiện</title>
 
+    <!-- Cấu hình lưu về màn hình chính (PWA / Web App Icon) -->
+    <meta name="application-name" content="Lịch Âm" />
+    <meta name="apple-mobile-web-app-title" content="Lịch Âm" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#991B1B" />
+    <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23B91C1C'/%3E%3Cstop offset='100%25' stop-color='%237F1D1D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g)'/%3E%3Crect x='22' y='22' width='468' height='468' rx='98' fill='none' stroke='%23F59E0B' stroke-opacity='0.45' stroke-width='8'/%3E%3Cpath d='M328 318A124 124 0 0 1 194 184a124 124 0 0 1 14-57A132 132 0 1 0 385 304a123 123 0 0 1-57 14z' fill='%23FDE68A'/%3E%3Ccircle cx='348' cy='164' r='16' fill='%23FBBF24'/%3E%3C/svg%3E" />
+    <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+    <link id="appManifestLink" rel="manifest" href="" />
+
     <!-- Tailwind CSS v3 CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -56,6 +67,9 @@
     </script>
 
     <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
         .bg-traditional-pattern {
             background-color: #FCF9F2;
             background-image: radial-gradient(#E6D9BE 0.85px, transparent 0.85px);
@@ -87,9 +101,6 @@
             scrollbar-width: none;
         }
 
-        /* =====================================================================
-           BỐ CỤC THEO HƯỚNG MÀN HÌNH (DỌC = 1 CỘT TOÀN NGANG | NGANG = 2 CỘT 4/12)
-           ===================================================================== */
         .layout-main-grid {
             display: grid;
             grid-template-columns: minmax(0, 1fr);
@@ -161,10 +172,6 @@
             .app-brand-title {
                 font-size: 14px !important;
             }
-            .app-header-controls {
-                flex-wrap: nowrap !important;
-            }
-            .app-year-btn,
             .app-today-btn,
             .app-add-btn {
                 padding: 0.35rem 0.65rem !important;
@@ -179,12 +186,14 @@
 </head>
 <body class="bg-traditional-pattern text-[#1F2937] dark:text-[#F3F4F6] min-h-screen flex flex-col transition-colors duration-200">
 
+    <!-- Thông báo Toast gọn nhẹ -->
+    <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F2937] dark:bg-[#FEF3C7] text-white dark:text-[#991B1B] text-xs sm:text-sm font-semibold shadow-lg"></div>
+
     <!-- ===================================================================== -->
     <!-- THANH ĐIỀU KHIỂN TRÊN CÙNG (STICKY HEADER)                             -->
     <!-- ===================================================================== -->
     <header class="app-sticky-header sticky top-0 z-40 bg-[#FCF9F2]/92 dark:bg-[#141210]/92 backdrop-blur-md border-b border-[#E6D9BE] dark:border-[#332D29] transition-colors">
         <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3">
-            <!-- Hàng 1: Logo + Tên ứng dụng bên trái + Nút Dark Mode & Quản lý danh mục bên phải -->
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-[#B91C1C] to-[#7F1D1D] flex items-center justify-center shadow-sm shrink-0 border border-[#F59E0B]/40">
@@ -192,11 +201,11 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
                         </svg>
                     </div>
-                    <div class="min-w-0 overflow-hidden">
-                        <h1 class="app-brand-title font-heading text-[15px] sm:text-[21px] font-bold tracking-tight text-[#991B1B] dark:text-[#FBBF24] leading-none whitespace-nowrap overflow-hidden">
+                    <div class="min-w-0">
+                        <h1 class="app-brand-title font-heading text-[15px] sm:text-[21px] font-bold tracking-tight text-[#991B1B] dark:text-[#FBBF24] leading-snug pt-0.5 whitespace-nowrap">
                             Lịch Âm &amp; Sự Kiện
                         </h1>
-                        <p class="app-subtitle text-[10.5px] sm:text-xs text-[#6B7280] dark:text-[#9CA3AF] mt-1 whitespace-nowrap overflow-hidden">
+                        <p class="app-subtitle text-[10.5px] sm:text-xs text-[#6B7280] dark:text-[#9CA3AF] mt-0.5 whitespace-nowrap">
                             Đối chiếu Âm – Dương chuẩn Việt Nam
                         </p>
                     </div>
@@ -222,33 +231,12 @@
                 </div>
             </div>
 
-            <!-- Hàng 2: Bộ chọn năm + Nút Hôm nay bên trái + Nút Thêm sự kiện bên phải -->
-            <div class="app-header-row2 flex items-center justify-between gap-1 sm:gap-2 mt-2 pt-2 border-t border-[#E6D9BE]/60 dark:border-[#2E2925]">
-                <div class="app-header-controls flex items-center gap-1 sm:gap-2 flex-nowrap min-w-0">
-                    <div class="relative shrink-0">
-                        <button id="yearPickerToggleBtn" type="button"
-                            class="app-year-btn inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/95 dark:bg-[#221F1D] border border-[#E6D9BE] dark:border-[#38322E] text-[11px] sm:text-sm font-semibold text-[#991B1B] dark:text-[#FBBF24] hover:border-[#B45309] transition shadow-xs whitespace-nowrap">
-                            <span id="headerYearLabel">Năm 2026 - Bính Ngọ</span>
-                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#B45309] dark:text-[#FBBF24]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/>
-                            </svg>
-                        </button>
-
-                        <div id="yearPickerPopover" class="hidden absolute left-0 mt-2 w-72 bg-white dark:bg-[#221F1D] border border-[#E6D9BE] dark:border-[#38322E] rounded-3xl shadow-xl p-3.5 z-50">
-                            <div class="flex items-center justify-between mb-2.5 px-1">
-                                <button id="yearGridPrevBtn" type="button" class="p-1.5 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#332D29] text-xs font-medium text-[#6B7280]">◀ Trước</button>
-                                <span id="yearGridRangeLabel" class="text-xs font-bold text-[#991B1B] dark:text-[#FBBF24]">2020 – 2031</span>
-                                <button id="yearGridNextBtn" type="button" class="p-1.5 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#332D29] text-xs font-medium text-[#6B7280]">Sau ▶</button>
-                            </div>
-                            <div id="yearPickerGrid" class="grid grid-cols-3 gap-1.5"></div>
-                        </div>
-                    </div>
-
-                    <div id="headerTodayStatusWrap" class="shrink-0"></div>
-                </div>
+            <!-- Hàng 2: Nút Hôm nay / Về hôm nay bên trái + Nút Thêm sự kiện bên phải -->
+            <div class="app-header-row2 flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[#E6D9BE]/60 dark:border-[#2E2925]">
+                <div id="headerTodayStatusWrap" class="shrink-0"></div>
 
                 <button id="openAddEventBtn" type="button"
-                    class="app-add-btn inline-flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-[#B91C1C] to-[#991B1B] hover:from-[#991B1B] hover:to-[#7F1D1D] text-white text-[11px] sm:text-sm font-semibold shadow-sm transition whitespace-nowrap shrink-0">
+                    class="app-add-btn inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-[#B91C1C] to-[#991B1B] hover:from-[#991B1B] hover:to-[#7F1D1D] text-white text-xs sm:text-sm font-semibold shadow-sm transition whitespace-nowrap shrink-0">
                     <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
                     </svg>
@@ -259,42 +247,38 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- KHU VỰC NỘI DUNG CHÍNH                                                -->
+    <!-- KHUNG NỘI DUNG CHÍNH (LỊCH BLOC NGÀY + SỰ KIỆN & LỊCH ĐỐI CHIẾU)     -->
     <!-- ===================================================================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-5">
+    <main class="max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 flex-1">
         <div class="layout-main-grid">
-
-            <!-- CỘT TRÁI: LỊCH NGÀY BLOC -->
-            <aside class="layout-bloc-col">
-                <div class="relative rounded-[28px] bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] shadow-bloc overflow-hidden flex-1 min-h-0 flex flex-col">
-                    <div id="blocBookStack" class="relative overflow-hidden cursor-grab active:cursor-grabbing flex-1 min-h-0">
-                        <div id="blocUnderPage" class="hidden absolute inset-0 z-0 flex-col justify-between bg-white dark:bg-[#1E1B18] w-full h-full pointer-events-none"></div>
-                        <div id="blocPaperInner" class="relative z-10 bg-white dark:bg-[#1E1B18] h-full"></div>
-                    </div>
-
-                    <div class="landscape-only-block px-3 py-1.5 bg-[#FCF9F2] dark:bg-[#221F1D] border-t border-dashed border-[#E6D9BE] dark:border-[#332D29] text-center shrink-0">
-                        <p class="text-[10px] text-[#9CA3AF]">Vuốt trái tăng ngày • Vuốt phải lùi ngày</p>
-                    </div>
+            <!-- CỘT TRÁI (HOẶC TRÊN CÙNG KHI MÀN HÌNH DỌC): TỜ LỊCH BLOC NGÀY -->
+            <section class="layout-bloc-col space-y-3">
+                <div id="blocBookStack" class="relative rounded-3xl overflow-hidden bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] shadow-bloc">
+                    <div id="blocUnderPage" class="hidden flex-col justify-between h-full absolute inset-0 bg-white dark:bg-[#1E1B18] z-0"></div>
+                    <div id="blocPaperInner" class="relative z-10 bg-white dark:bg-[#1E1B18]"></div>
                 </div>
-            </aside>
 
-            <!-- CỘT PHẢI: SỰ KIỆN SẮP TỚI + ĐỐI CHIẾU ÂM DƯƠNG + DANH SÁCH -->
+                <div class="landscape-only-block text-center">
+                    <p class="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                        Vuốt ngang tờ lịch để đổi ngày
+                    </p>
+                </div>
+            </section>
+
+            <!-- CỘT PHẢI (HOẶC DƯỚI KHI MÀN HÌNH DỌC): SỰ KIỆN SẮP TỚI & CÁC CHẾ ĐỘ LỊCH -->
             <section class="layout-content-col space-y-5 min-w-0">
-
-                <!-- KHỐI 1: SỰ KIỆN SẮP TỚI (14 NGÀY TỚI) -->
-                <div class="bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] p-4 sm:p-5 shadow-soft">
+                <!-- Sự kiện sắp tới trong 14 ngày -->
+                <div class="bg-white dark:bg-[#1E1B18] rounded-3xl border border-[#E6D9BE] dark:border-[#332D29] p-4 sm:p-5 shadow-soft">
                     <div class="flex items-center justify-between gap-2 mb-3.5">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="w-9 h-9 rounded-2xl bg-[#FEF3C7] dark:bg-[#332718] flex items-center justify-center text-[#B45309] dark:text-[#FBBF24] shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-                                </svg>
+                            <div class="w-9 h-9 rounded-2xl bg-[#FEF3C7] dark:bg-[#332718] flex items-center justify-center text-base shrink-0">
+                                🔔
                             </div>
                             <div class="min-w-0 pr-1">
-                                <h2 class="font-heading text-[15px] sm:text-lg font-bold text-[#991B1B] dark:text-[#FBBF24] leading-snug">
+                                <h2 class="font-heading text-sm sm:text-base font-bold text-[#991B1B] dark:text-[#FBBF24]">
                                     Sự Kiện Sắp Tới
                                 </h2>
-                                <p class="text-[11px] sm:text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                                <p class="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
                                     Đối chiếu trong 14 ngày tới
                                 </p>
                             </div>
@@ -303,222 +287,584 @@
                             0 sự kiện
                         </span>
                     </div>
-
                     <div id="upcomingEventsList" class="space-y-2.5"></div>
                 </div>
 
-                <!-- KHỐI 2: THANH CHUYỂN CHẾ ĐỘ XEM + TÌM KIẾM + LỌC DANH MỤC -->
-                <div class="bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] p-4 sm:p-5 shadow-soft space-y-3.5">
-                    <div id="viewModeTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-3xl bg-[#F7F1E5] dark:bg-[#272320] border border-[#E6D9BE]/70 dark:border-[#38322E]">
-                        <button type="button" data-view="week" class="view-tab-btn py-2 px-3 rounded-2xl text-xs sm:text-sm font-semibold transition">Lịch Tuần</button>
-                        <button type="button" data-view="month" class="view-tab-btn py-2 px-3 rounded-2xl text-xs sm:text-sm font-semibold transition">Lịch Tháng</button>
-                        <button type="button" data-view="year" class="view-tab-btn py-2 px-3 rounded-2xl text-xs sm:text-sm font-semibold transition">Lịch Năm</button>
-                        <button type="button" data-view="grid" class="view-tab-btn py-2 px-3 rounded-2xl text-xs sm:text-sm font-semibold transition">Lưới Lịch</button>
-                    </div>
-
-                    <div class="relative">
-                        <svg class="w-4 h-4 text-[#9CA3AF] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                <!-- Thanh tìm kiếm + Lọc danh mục -->
+                <div class="bg-white dark:bg-[#1E1B18] rounded-3xl border border-[#E6D9BE] dark:border-[#332D29] p-4 shadow-soft space-y-3">
+                    <div class="relative flex items-center">
+                        <svg class="w-4 h-4 text-[#9CA3AF] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
                         </svg>
-                        <input id="searchEventInput" type="text" placeholder="Tìm kiếm tên ngày giỗ, sinh nhật, kỷ niệm, ghi chú..."
-                            class="w-full pl-10 pr-9 py-2.5 rounded-full bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-xs sm:text-sm text-[#1F2937] dark:text-[#F3F4F6] placeholder-[#9CA3AF] focus:outline-none focus:border-[#B45309] transition" />
-                        <button id="clearSearchBtn" type="button" title="Xóa từ khóa"
-                            class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-[#991B1B] text-xs font-bold">✕</button>
+                        <input id="searchEventInput" type="text" placeholder="Tìm tên sự kiện hoặc ghi chú..."
+                            class="w-full pl-10 pr-9 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-xs sm:text-sm focus:outline-none focus:border-[#B45309]" />
+                        <button id="clearSearchBtn" type="button" class="hidden absolute right-3 text-xs font-bold text-[#9CA3AF] hover:text-[#991B1B]">✕</button>
                     </div>
-
-                    <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+                    <div id="categoryFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
                 </div>
 
-                <!-- KHỐI 3: VÙNG HIỂN THỊ CHẾ ĐỘ LỊCH -->
-                <div id="calendarViewContainer" class="bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] p-4 sm:p-6 shadow-soft min-h-[340px]"></div>
+                <!-- Các tab chế độ xem lịch -->
+                <div id="viewModeTabs" class="grid grid-cols-4 gap-1.5 p-1.5 rounded-3xl bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] shadow-soft">
+                    <button type="button" data-view="week" class="view-tab-btn py-2 px-3 rounded-2xl text-xs sm:text-sm font-semibold transition">Lịch Tuần</button>
+                    <button type="button" data-view="month" class="view-tab-btn py-2 px-3 rounded-2xl text-xs sm:text-sm font-semibold transition">Lịch Tháng</button>
+                    <button type="button" data-view="year" class="view-tab-btn py-2 px-3 rounded-2xl text-xs sm:text-sm font-semibold transition">Lịch Năm</button>
+                    <button type="button" data-view="grid" class="view-tab-btn py-2 px-3 rounded-2xl text-xs sm:text-sm font-semibold transition">Lưới Lịch</button>
+                </div>
 
-                <!-- KHỐI 4: CHÂN TRANG -->
-                <footer class="bg-white/90 dark:bg-[#1E1B18]/90 border border-[#E6D9BE] dark:border-[#332D29] rounded-[24px] px-4 py-3.5 text-center shadow-soft">
-                    <p class="text-xs text-[#4B5563] dark:text-[#D1D5DB] leading-relaxed">
-                        Thuật toán tính toán Lịch Âm Việt Nam (múi giờ UTC+7) tham khảo từ công trình nghiên cứu của
-                        <span class="font-bold text-[#991B1B] dark:text-[#FBBF24]">TS. Hồ Ngọc Đức</span>.
-                    </p>
-                    <p class="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] mt-1">
-                        Ứng dụng Quản Lý Lịch Âm &amp; Sự Kiện • Lưu trữ cục bộ trên trình duyệt
-                    </p>
-                </footer>
+                <!-- Khung hiển thị lịch theo chế độ đang chọn -->
+                <div id="calendarViewContainer" class="bg-white dark:bg-[#1E1B18] rounded-3xl border border-[#E6D9BE] dark:border-[#332D29] p-4 sm:p-5 shadow-soft"></div>
             </section>
         </div>
     </main>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 1: THÊM / CHỈNH SỬA SỰ KIỆN                           -->
+    <!-- CHÂN TRANG (FOOTER) & TRÍCH NGUỒN THUẬT TOÁN LỊCH ÂM                 -->
     <!-- ===================================================================== -->
-    <div id="eventModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] max-w-lg w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between pb-3 border-b border-[#E6D9BE]/70 dark:border-[#332D29]">
-                <h3 id="eventModalTitle" class="font-heading text-base sm:text-lg font-bold text-[#991B1B] dark:text-[#FBBF24]">Thêm Sự Kiện Mới</h3>
-                <button id="closeEventModalBtn" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#2E2925] flex items-center justify-center text-[#6B7280]">✕</button>
+    <footer class="mt-8 border-t border-[#E6D9BE] dark:border-[#332D29] bg-[#FCF9F2]/80 dark:bg-[#141210]/80 py-5 px-4 text-center">
+        <div class="max-w-7xl mx-auto space-y-1.5">
+            <p class="font-heading text-xs sm:text-sm font-bold text-[#991B1B] dark:text-[#FBBF24]">
+                Lịch Âm &amp; Sự Kiện • Gìn giữ nếp nhà &amp; Kỷ niệm trọn vẹn
+            </p>
+            <p class="text-[11px] sm:text-xs text-[#6B7280] dark:text-[#9CA3AF] leading-relaxed">
+                Thuật toán tính toán Âm – Dương lịch chuẩn Việt Nam (múi giờ UTC+7) tham chiếu theo công trình thiên văn của <span class="font-semibold text-[#4B5563] dark:text-[#D1D5DB]">Hồ Ngọc Đức</span>.
+                Dữ liệu sự kiện được lưu trữ an toàn trực tiếp trên trình duyệt của bạn.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL THÊM / CHỈNH SỬA SỰ KIỆN                                       -->
+    <!-- ===================================================================== -->
+    <div id="eventModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+        <div class="w-full max-w-md bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-3xl shadow-2xl p-4 sm:p-5 max-h-[90vh] overflow-y-auto overflow-x-hidden">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E6D9BE]/70 dark:border-[#332D29]">
+                <h3 id="eventModalTitle" class="font-heading text-base sm:text-lg font-bold text-[#991B1B] dark:text-[#FBBF24] truncate">Thêm Sự Kiện Mới</h3>
+                <button id="closeEventModalBtn" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#272320] flex items-center justify-center text-sm font-bold shrink-0">✕</button>
             </div>
 
-            <form id="eventForm" class="mt-4 space-y-4">
-                <input type="hidden" id="editingEventId" />
+            <form id="eventForm" class="mt-3.5 space-y-3.5 w-full min-w-0">
+                <input type="hidden" id="editingEventId" value="" />
+                <input type="hidden" id="eventCalendarTypeInput" value="lunar" />
 
-                <div>
-                    <label class="block text-xs font-semibold text-[#4B5563] dark:text-[#D1D5DB] mb-1">Tên sự kiện *</label>
-                    <input id="eventTitleInput" type="text" required placeholder="VD: Giỗ Ông Nội, Sinh nhật Mẹ, Kỷ niệm ngày cưới..."
-                        class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm focus:outline-none focus:border-[#B45309]" />
+                <div id="eventFormError" class="hidden p-2.5 rounded-2xl bg-[#FEF2F2] text-[#991B1B] text-xs font-semibold border border-[#FECACA]"></div>
+
+                <div class="min-w-0">
+                    <label class="block text-xs font-bold mb-1">Tên sự kiện *</label>
+                    <input id="eventTitleInput" type="text" required placeholder="Ví dụ: Giỗ Ông, Sinh nhật Con..."
+                        class="w-full min-w-0 px-3.5 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm focus:outline-none focus:border-[#B45309]" />
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-[#4B5563] dark:text-[#D1D5DB] mb-1">Danh mục</label>
-                        <select id="eventCategoryInput"
-                            class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm focus:outline-none focus:border-[#B45309]"></select>
-                    </div>
+                <div class="min-w-0">
+                    <label class="block text-xs font-bold mb-1">Danh mục</label>
+                    <select id="eventCategoryInput"
+                        class="w-full min-w-0 px-3.5 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm focus:outline-none focus:border-[#B45309]"></select>
+                </div>
 
-                    <div>
-                        <label class="block text-xs font-semibold text-[#4B5563] dark:text-[#D1D5DB] mb-1">Loại lịch gốc</label>
-                        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#F7F1E5] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E]">
-                            <button type="button" id="calTypeLunarBtn" data-cal-type="lunar"
-                                class="py-1.5 rounded-xl text-xs font-bold transition">Âm lịch</button>
-                            <button type="button" id="calTypeSolarBtn" data-cal-type="solar"
-                                class="py-1.5 rounded-xl text-xs font-bold transition">Dương lịch</button>
-                        </div>
-                        <input type="hidden" id="eventCalendarTypeInput" value="lunar" />
+                <div class="min-w-0">
+                    <label class="block text-xs font-bold mb-1">Loại lịch gốc</label>
+                    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E]">
+                        <button id="calTypeLunarBtn" type="button" class="py-1.5 rounded-xl text-xs font-bold bg-[#991B1B] text-white shadow-xs transition">🌙 Âm lịch</button>
+                        <button id="calTypeSolarBtn" type="button" class="py-1.5 rounded-xl text-xs font-bold text-[#4B5563] dark:text-[#D1D5DB] transition">☀️ Dương lịch</button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-semibold text-[#4B5563] dark:text-[#D1D5DB] mb-1">Ngày *</label>
-                        <input id="eventDayInput" type="number" min="1" max="31" required placeholder="1 - 30"
-                            class="w-full px-3 py-2.5 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm focus:outline-none focus:border-[#B45309]" />
+                <div class="grid grid-cols-3 gap-2 min-w-0">
+                    <div class="min-w-0">
+                        <label class="block text-xs font-bold mb-1 truncate">Ngày *</label>
+                        <input id="eventDayInput" type="number" min="1" max="31" required
+                            class="w-full min-w-0 px-2.5 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm font-semibold" />
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-[#4B5563] dark:text-[#D1D5DB] mb-1">Tháng *</label>
-                        <input id="eventMonthInput" type="number" min="1" max="12" required placeholder="1 - 12"
-                            class="w-full px-3 py-2.5 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm focus:outline-none focus:border-[#B45309]" />
+                    <div class="min-w-0">
+                        <label class="block text-xs font-bold mb-1 truncate">Tháng *</label>
+                        <input id="eventMonthInput" type="number" min="1" max="12" required
+                            class="w-full min-w-0 px-2.5 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm font-semibold" />
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-[#4B5563] dark:text-[#D1D5DB] mb-1">Năm gốc</label>
-                        <input id="eventOriginYearInput" type="number" min="1900" max="2100" placeholder="VD: 1990"
-                            class="w-full px-3 py-2.5 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm focus:outline-none focus:border-[#B45309]" />
+                    <div class="min-w-0">
+                        <label class="block text-xs font-bold mb-1 truncate">Năm gốc</label>
+                        <input id="eventOriginYearInput" type="number" min="1900" max="2100" placeholder="Tùy chọn"
+                            class="w-full min-w-0 px-2.5 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm font-semibold" />
                     </div>
                 </div>
 
                 <div class="space-y-2 pt-0.5">
-                    <div class="flex items-center gap-2">
-                        <input id="eventRepeatYearlyInput" type="checkbox" checked class="w-4 h-4 rounded accent-[#991B1B]">
-                        <label for="eventRepeatYearlyInput" class="text-xs font-medium text-[#1F2937] dark:text-[#E5E7EB]">
+                    <div class="flex items-start gap-2">
+                        <input id="eventRepeatYearlyInput" type="checkbox" checked class="w-4 h-4 mt-0.5 rounded accent-[#991B1B] shrink-0">
+                        <label for="eventRepeatYearlyInput" class="text-xs font-medium text-[#1F2937] dark:text-[#E5E7EB] leading-snug">
                             🔁 Lặp lại hằng năm (tự động đối chiếu vào các năm sau)
                         </label>
                     </div>
 
-                    <div id="lunarLeapOptionWrap" class="flex items-center gap-2">
-                        <input id="eventIsLeapMonthInput" type="checkbox" class="w-4 h-4 rounded accent-[#991B1B]">
-                        <label for="eventIsLeapMonthInput" class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                    <div id="lunarLeapOptionWrap" class="flex items-start gap-2">
+                        <input id="eventIsLeapMonthInput" type="checkbox" class="w-4 h-4 mt-0.5 rounded accent-[#991B1B] shrink-0">
+                        <label for="eventIsLeapMonthInput" class="text-xs text-[#6B7280] dark:text-[#9CA3AF] leading-snug">
                             Tháng Âm lịch nhuận (nếu trùng tháng nhuận trong năm)
                         </label>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-[#4B5563] dark:text-[#D1D5DB] mb-1">Ghi chú chuẩn bị / lời dặn</label>
-                    <textarea id="eventNotesInput" rows="3" placeholder="VD: Mâm cúng chay hoặc mặn, địa điểm tụ họp, món quà yêu thích..."
-                        class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm focus:outline-none focus:border-[#B45309]"></textarea>
+                <div class="min-w-0">
+                    <label class="block text-xs font-bold mb-1">Ghi chú</label>
+                    <textarea id="eventNotesInput" rows="2" placeholder="Ghi chú chuẩn bị, địa điểm..."
+                        class="w-full min-w-0 px-3.5 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm focus:outline-none focus:border-[#B45309]"></textarea>
                 </div>
 
-                <div id="eventFormError" class="hidden text-xs font-medium text-[#DC2626] bg-[#FEF2F2] dark:bg-[#3B1717] px-3.5 py-2 rounded-2xl"></div>
-
-                <div class="flex items-center justify-end gap-2 pt-2">
-                    <button type="button" id="cancelEventModalBtn"
-                        class="px-4 py-2.5 rounded-full border border-[#E6D9BE] dark:border-[#38322E] text-xs sm:text-sm font-semibold text-[#4B5563] dark:text-[#D1D5DB] hover:bg-[#F7F1E5] dark:hover:bg-[#272320] transition">
-                        Hủy
-                    </button>
-                    <button type="submit"
-                        class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#B91C1C] to-[#991B1B] hover:from-[#991B1B] hover:to-[#7F1D1D] text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-                        Lưu sự kiện
-                    </button>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#E6D9BE]/60 dark:border-[#332D29] w-full">
+                    <button id="cancelEventModalBtn" type="button" class="px-4 py-2 rounded-full border border-[#E6D9BE] dark:border-[#38322E] text-xs font-semibold shrink-0">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold shadow-xs shrink-0 whitespace-nowrap">Lưu sự kiện</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 2: CHI TIẾT SỰ KIỆN & NHẬT KÝ TỔ CHỨC THEO NĂM                -->
+    <!-- MODAL CHI TIẾT SỰ KIỆN & NHẬT KÝ                                      -->
     <!-- ===================================================================== -->
-    <div id="eventDetailModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] max-w-lg w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div class="flex items-start justify-between gap-3 pb-3 border-b border-[#E6D9BE]/70 dark:border-[#332D29]">
-                <div>
-                    <span id="detailCategoryBadge" class="inline-block px-3 py-0.5 rounded-full text-xs font-semibold mb-1.5"></span>
-                    <h3 id="detailEventTitle" class="font-heading text-lg sm:text-xl font-bold text-[#1F2937] dark:text-[#F3F4F6]"></h3>
+    <div id="eventDetailModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+        <div class="w-full max-w-md bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-3xl shadow-2xl p-4 sm:p-5 max-h-[90vh] overflow-y-auto overflow-x-hidden">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-[#E6D9BE]/70 dark:border-[#332D29]">
+                <div class="min-w-0">
+                    <span id="detailCategoryBadge"></span>
+                    <h3 id="detailEventTitle" class="font-heading text-lg font-bold text-[#1F2937] dark:text-[#F3F4F6]"></h3>
                 </div>
-                <button id="closeDetailModalBtn" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#2E2925] flex items-center justify-center text-[#6B7280] shrink-0">✕</button>
+                <button id="closeDetailModalBtn" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#272320] flex items-center justify-center text-sm font-bold shrink-0">✕</button>
             </div>
 
-            <div id="detailEventBody" class="mt-4 space-y-4 text-sm"></div>
+            <div id="detailEventBody" class="mt-4 space-y-4"></div>
 
-            <div class="mt-5 pt-4 border-t border-[#E6D9BE]/70 dark:border-[#332D29] flex flex-wrap items-center justify-between gap-2">
-                <button id="deleteEventBtn" type="button"
-                    class="px-4 py-2 rounded-full bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] text-xs font-semibold transition">
-                    Xóa sự kiện
-                </button>
-                <div class="flex items-center gap-2">
-                    <button id="editEventFromDetailBtn" type="button"
-                        class="px-4 py-2 rounded-full bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#B45309] border border-[#F59E0B]/40 text-xs font-semibold transition">
-                        Chỉnh sửa
-                    </button>
-                    <button id="closeDetailModalBtn2" type="button"
-                        class="px-4 py-2 rounded-full bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-semibold transition">
-                        Đóng
-                    </button>
+            <div class="mt-5 pt-3 border-t border-[#E6D9BE]/70 dark:border-[#332D29] flex items-center justify-between gap-2">
+                <button id="deleteEventBtn" type="button" class="px-3.5 py-2 rounded-full bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] text-xs font-bold shrink-0">Xóa</button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="editEventFromDetailBtn" type="button" class="px-4 py-2 rounded-full bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#991B1B] text-xs font-bold">Sửa</button>
+                    <button id="closeDetailModalBtn2" type="button" class="px-4 py-2 rounded-full bg-[#991B1B] text-white text-xs font-bold">Đóng</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 3: QUẢN LÝ DANH MỤC SỰ KIỆN                                      -->
+    <!-- MODAL QUẢN LÝ DANH MỤC                                                -->
     <!-- ===================================================================== -->
-    <div id="categoriesModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] max-w-md w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between pb-3 border-b border-[#E6D9BE]/70 dark:border-[#332D29]">
-                <h3 class="font-heading text-base sm:text-lg font-bold text-[#991B1B] dark:text-[#FBBF24]">Quản Lý Danh Mục Sự Kiện</h3>
-                <button id="closeCategoriesModalBtn" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#2E2925] flex items-center justify-center text-[#6B7280]">✕</button>
+    <div id="categoriesModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+        <div class="w-full max-w-md bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-3xl shadow-2xl p-4 sm:p-5 max-h-[90vh] overflow-y-auto overflow-x-hidden">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E6D9BE]/70 dark:border-[#332D29]">
+                <h3 class="font-heading text-base sm:text-lg font-bold text-[#991B1B] dark:text-[#FBBF24]">Quản Lý Danh Mục</h3>
+                <button id="closeCategoriesModalBtn" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#272320] flex items-center justify-center text-sm font-bold shrink-0">✕</button>
             </div>
 
             <div id="categoriesListWrap" class="mt-4 space-y-2"></div>
 
-            <form id="addCategoryForm" class="mt-4 pt-4 border-t border-[#E6D9BE]/70 dark:border-[#332D29] space-y-3">
-                <p class="text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-[#9CA3AF]">Thêm danh mục mới</p>
-                <div class="flex gap-2">
-                    <input id="newCategoryIconInput" type="text" maxlength="4" value="🎉" placeholder="Icon"
-                        class="w-14 text-center px-2 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm" />
-                    <input id="newCategoryLabelInput" type="text" required placeholder="Tên danh mục (VD: Họp mặt, Tạ mộ...)"
-                        class="flex-1 px-3.5 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm focus:outline-none focus:border-[#B45309]" />
+            <form id="addCategoryForm" class="mt-4 pt-4 border-t border-dashed border-[#E6D9BE] dark:border-[#332D29] space-y-3">
+                <p class="text-xs font-bold">Thêm danh mục mới</p>
+                <div class="flex gap-2 min-w-0">
+                    <input id="newCategoryIconInput" type="text" maxlength="4" value="📌"
+                        class="w-14 px-2 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-center text-sm shrink-0" />
+                    <input id="newCategoryLabelInput" type="text" required placeholder="Tên danh mục..."
+                        class="flex-1 min-w-0 px-3 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-sm" />
                 </div>
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5" id="categoryColorChoices">
-                        <button type="button" data-color="crimson" class="cat-color-dot w-6 h-6 rounded-full bg-[#991B1B] ring-2 ring-offset-2 ring-[#991B1B]"></button>
-                        <button type="button" data-color="amber" class="cat-color-dot w-6 h-6 rounded-full bg-[#B45309]"></button>
-                        <button type="button" data-color="emerald" class="cat-color-dot w-6 h-6 rounded-full bg-[#047857]"></button>
-                        <button type="button" data-color="blue" class="cat-color-dot w-6 h-6 rounded-full bg-[#1D4ED8]"></button>
-                        <button type="button" data-color="purple" class="cat-color-dot w-6 h-6 rounded-full bg-[#6D28D9]"></button>
-                    </div>
-                    <button type="submit"
-                        class="px-4 py-2 rounded-full bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-semibold transition">
-                        + Thêm danh mục
-                    </button>
+                <div id="categoryColorChoices" class="flex items-center gap-2.5">
+                    <button type="button" data-color="crimson" class="cat-color-dot w-6 h-6 rounded-full bg-[#991B1B] ring-2 ring-offset-2 ring-[#991B1B]"></button>
+                    <button type="button" data-color="amber" class="cat-color-dot w-6 h-6 rounded-full bg-[#B45309]"></button>
+                    <button type="button" data-color="emerald" class="cat-color-dot w-6 h-6 rounded-full bg-[#047857]"></button>
+                    <button type="button" data-color="blue" class="cat-color-dot w-6 h-6 rounded-full bg-[#1D4ED8]"></button>
+                    <button type="button" data-color="purple" class="cat-color-dot w-6 h-6 rounded-full bg-[#6D28D9]"></button>
                 </div>
+                <button type="submit" class="w-full py-2 rounded-full bg-[#991B1B] text-white text-xs font-bold">+ Thêm danh mục</button>
             </form>
         </div>
     </div>
 
-    <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-[#1F2937] dark:bg-[#F3F4F6] text-white dark:text-[#1F2937] text-xs sm:text-sm font-semibold shadow-lg transition-all"></div>
+    <!-- ===================================================================== -->
+    <!-- KHO TRANH THỦY MẶC KHỚP ĐÚNG TỪNG CHỦ ĐỀ & MÙA VỤ TRONG NĂM        -->
+    <!-- ===================================================================== -->
+    <script>
+        const DAILY_ART_THEMES = [
+            { name: 'Đào Thắm Đón Xuân', artBg: 'from-[#FFF1F2] via-[#FFFBF0] to-[#FEF3C7]', ribbon: 'linear-gradient(90deg, #E11D48 0%, #D97706 55%, #B45309 100%)', ribbonText: '#FEF08A', kind: 'peach' },
+            { name: 'Mai Vàng Khai Lộc', artBg: 'from-[#FEFCE8] via-[#FFFBEB] to-[#FEF08A]', ribbon: 'linear-gradient(90deg, #D97706 0%, #B45309 55%, #991B1B 100%)', ribbonText: '#FFFBEB', kind: 'apricot' },
+            { name: 'Sen Hồng Tịnh Tâm', artBg: 'from-[#FDF2F8] via-[#F0FDF4] to-[#FEF9C3]', ribbon: 'linear-gradient(90deg, #DB2777 0%, #059669 58%, #047857 100%)', ribbonText: '#FFFFFF', kind: 'lotus' },
+            { name: 'Cúc Vàng Thanh Tao', artBg: 'from-[#FFFBEB] via-[#FEF9C3] to-[#F3F4F6]', ribbon: 'linear-gradient(90deg, #CA8A04 0%, #B45309 55%, #78350F 100%)', ribbonText: '#FEF9C3', kind: 'chrysanthemum' },
+            { name: 'Trúc Xanh Quân Tử', artBg: 'from-[#ECFDF5] via-[#F7FEE7] to-[#FEF9C3]', ribbon: 'linear-gradient(90deg, #047857 0%, #65A30D 55%, #B45309 100%)', ribbonText: '#FEF08A', kind: 'bamboo' },
+            { name: 'Non Nước Hữu Tình', artBg: 'from-[#F0F9FF] via-[#F8FAFC] to-[#FEF9C3]', ribbon: 'linear-gradient(90deg, #0284C7 0%, #D97706 58%, #92400E 100%)', ribbonText: '#FEF08A', kind: 'mountain' },
+            { name: 'Hoa Đăng Trăng Rằm', artBg: 'from-[#FFFBEB] via-[#FEF3C7] to-[#FFEDD5]', ribbon: 'linear-gradient(90deg, #B45309 0%, #DC2626 55%, #991B1B 100%)', ribbonText: '#FEF08A', kind: 'lantern' },
+            { name: 'Mây Núi Hoàng Hôn', artBg: 'from-[#FFF7ED] via-[#FEF3C7] to-[#FCE7F3]', ribbon: 'linear-gradient(90deg, #EA580C 0%, #B45309 55%, #7C2D12 100%)', ribbonText: '#FEF9C3', kind: 'sunset' },
+            { name: 'Thác Bạc Đại Ngàn', artBg: 'from-[#ECFEFF] via-[#F0FDF4] to-[#FEF9C3]', ribbon: 'linear-gradient(90deg, #0891B2 0%, #0D9488 55%, #047857 100%)', ribbonText: '#F0FDFA', kind: 'waterfall' },
+            { name: 'Vịnh Biển Bình Minh', artBg: 'from-[#EFF6FF] via-[#FFFBEB] to-[#FFEDD5]', ribbon: 'linear-gradient(90deg, #2563EB 0%, #0284C7 52%, #EA580C 100%)', ribbonText: '#FEF08A', kind: 'bay' },
+            { name: 'Làng Quê Yên Ả', artBg: 'from-[#F7FEE7] via-[#FEFCE8] to-[#FEF3C7]', ribbon: 'linear-gradient(90deg, #4D7C0F 0%, #B45309 60%, #92400E 100%)', ribbonText: '#FEF9C3', kind: 'village' },
+            { name: 'Đêm Trăng Sông Hương', artBg: 'from-[#EEF2FF] via-[#F5F3FF] to-[#FEF9C3]', ribbon: 'linear-gradient(90deg, #4F46E5 0%, #7C3AED 55%, #B45309 100%)', ribbonText: '#FEF08A', kind: 'moonriver' },
+            { name: 'Sương Sớm Cao Nguyên', artBg: 'from-[#F0FDF4] via-[#F8FAFC] to-[#FEF9C3]', ribbon: 'linear-gradient(90deg, #15803D 0%, #0F766E 55%, #B45309 100%)', ribbonText: '#ECFDF5', kind: 'mist' },
+            { name: 'Rừng Thông Gió Núi', artBg: 'from-[#ECFDF5] via-[#F0F9FF] to-[#FEF9C3]', ribbon: 'linear-gradient(90deg, #065F46 0%, #047857 55%, #B45309 100%)', ribbonText: '#FEF08A', kind: 'pine' },
+            { name: 'Chiều Thu Bên Cầu', artBg: 'from-[#FFFBEB] via-[#FEF3C7] to-[#FDE68A]', ribbon: 'linear-gradient(90deg, #B45309 0%, #D97706 55%, #991B1B 100%)', ribbonText: '#FFFBEB', kind: 'bridge' },
+            { name: 'Đông Ấm Bếp Hồng', artBg: 'from-[#FEF2F2] via-[#FFF7ED] to-[#FEF3C7]', ribbon: 'linear-gradient(90deg, #991B1B 0%, #B91C1C 55%, #B45309 100%)', ribbonText: '#FEF08A', kind: 'hearth' },
+            { name: 'Đàn Cò Bay Xa', artBg: 'from-[#F0F9FF] via-[#FEFCE8] to-[#FEF3C7]', ribbon: 'linear-gradient(90deg, #0369A1 0%, #0284C7 55%, #D97706 100%)', ribbonText: '#FEF9C3', kind: 'storks' },
+            { name: 'Cánh Buồm Đón Gió', artBg: 'from-[#EFF6FF] via-[#F0FDF4] to-[#FEF9C3]', ribbon: 'linear-gradient(90deg, #1D4ED8 0%, #0D9488 55%, #B45309 100%)', ribbonText: '#FEF08A', kind: 'sail' },
+            { name: 'Bến Đò Xưa Cũ', artBg: 'from-[#FEFCE8] via-[#FCF9F2] to-[#FDE68A]', ribbon: 'linear-gradient(90deg, #92400E 0%, #B45309 55%, #D97706 100%)', ribbonText: '#FEF9C3', kind: 'ferry' },
+            { name: 'Cây Đa Bến Nước', artBg: 'from-[#ECFDF5] via-[#FEFCE8] to-[#FEF3C7]', ribbon: 'linear-gradient(90deg, #065F46 0%, #65A30D 55%, #B45309 100%)', ribbonText: '#FEF08A', kind: 'banyan' },
+            { name: 'Hải Đăng Biển Đông', artBg: 'from-[#EFF6FF] via-[#FEF3C7] to-[#FFEDD5]', ribbon: 'linear-gradient(90deg, #1E40AF 0%, #EA580C 55%, #B91C1C 100%)', ribbonText: '#FEF08A', kind: 'lighthouse' },
+            { name: 'Ruộng Bậc Thang Vàng', artBg: 'from-[#FEFCE8] via-[#FEF3C7] to-[#FDE68A]', ribbon: 'linear-gradient(90deg, #A16207 0%, #CA8A04 55%, #65A30D 100%)', ribbonText: '#FFFBEB', kind: 'terraces' },
+            { name: 'Chim Én Báo Xuân', artBg: 'from-[#FFF1F2] via-[#EFF6FF] to-[#FEF9C3]', ribbon: 'linear-gradient(90deg, #BE123C 0%, #0284C7 55%, #D97706 100%)', ribbonText: '#FEF08A', kind: 'swallows' },
+            { name: 'Đêm Sao Trên Biển', artBg: 'from-[#EEF2FF] via-[#F8FAFC] to-[#FEF9C3]', ribbon: 'linear-gradient(90deg, #3730A3 0%, #4F46E5 55%, #B45309 100%)', ribbonText: '#FEF08A', kind: 'starrysea' }
+        ];
+
+        function getDailyArtTheme(dateObj) {
+            const year = dateObj.getFullYear();
+            const startOfYear = new Date(year, 0, 1);
+            const isLeapYear = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+            const totalDaysInYear = isLeapYear ? 366 : 365;
+            const dayIndex = Math.max(0, Math.min(totalDaysInYear - 1, Math.floor((dateObj - startOfYear) / 86400000)));
+
+            const springEnd = 90;
+            const summerEnd = 181;
+            const autumnEnd = 273;
+
+            let seasonPool;
+            let localIdx;
+            if (dayIndex < springEnd) {
+                seasonPool = [
+                    DAILY_ART_THEMES[0],
+                    DAILY_ART_THEMES[1],
+                    DAILY_ART_THEMES[22],
+                    DAILY_ART_THEMES[4],
+                    DAILY_ART_THEMES[10],
+                    DAILY_ART_THEMES[19]
+                ];
+                localIdx = dayIndex;
+            } else if (dayIndex < summerEnd) {
+                seasonPool = [
+                    DAILY_ART_THEMES[2],
+                    DAILY_ART_THEMES[9],
+                    DAILY_ART_THEMES[8],
+                    DAILY_ART_THEMES[17],
+                    DAILY_ART_THEMES[20],
+                    DAILY_ART_THEMES[23]
+                ];
+                localIdx = dayIndex - springEnd;
+            } else if (dayIndex < autumnEnd) {
+                seasonPool = [
+                    DAILY_ART_THEMES[3],
+                    DAILY_ART_THEMES[14],
+                    DAILY_ART_THEMES[16],
+                    DAILY_ART_THEMES[6],
+                    DAILY_ART_THEMES[11],
+                    DAILY_ART_THEMES[21]
+                ];
+                localIdx = dayIndex - summerEnd;
+            } else {
+                seasonPool = [
+                    DAILY_ART_THEMES[15],
+                    DAILY_ART_THEMES[12],
+                    DAILY_ART_THEMES[13],
+                    DAILY_ART_THEMES[5],
+                    DAILY_ART_THEMES[7],
+                    DAILY_ART_THEMES[18]
+                ];
+                localIdx = dayIndex - autumnEnd;
+            }
+
+            return seasonPool[localIdx % seasonPool.length];
+        }
+
+        function buildSceneSvg(kind) {
+            const cls = 'bloc-scene-svg w-full h-[108px] sm:h-[118px] block';
+            switch (kind) {
+                case 'peach':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="295" cy="30" r="22" fill="#FDE68A" opacity="0.65"/>
+                        <path d="M0 105 Q95 72 190 96 T360 88 L360 120 L0 120 Z" fill="#FDE68A" opacity="0.45"/>
+                        <path d="M18 104 Q115 48 225 56 Q292 61 344 30" fill="none" stroke="#6D4C41" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M124 52 Q162 24 198 20" fill="none" stroke="#6D4C41" stroke-width="2.6" stroke-linecap="round"/>
+                        <g fill="#FB7185">
+                            <circle cx="84" cy="70" r="8"/><circle cx="136" cy="50" r="9"/><circle cx="188" cy="24" r="7.5"/>
+                            <circle cx="236" cy="54" r="9.5"/><circle cx="292" cy="74" r="8"/><circle cx="332" cy="34" r="8.5"/>
+                        </g>
+                        <g fill="#FBBF24">
+                            <circle cx="84" cy="70" r="2.6"/><circle cx="136" cy="50" r="2.8"/><circle cx="188" cy="24" r="2.4"/>
+                            <circle cx="236" cy="54" r="3"/><circle cx="292" cy="74" r="2.6"/><circle cx="332" cy="34" r="2.6"/>
+                        </g>
+                    </svg>`;
+                case 'apricot':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="64" cy="32" r="24" fill="#FEF08A" opacity="0.72"/>
+                        <path d="M0 108 Q110 82 225 100 T360 92 L360 120 L0 120 Z" fill="#FEF3C7" opacity="0.6"/>
+                        <path d="M24 106 Q126 52 242 58 Q305 62 346 38" fill="none" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
+                        <g fill="#FACC15" stroke="#EAB308" stroke-width="1">
+                            <circle cx="96" cy="68" r="8.5"/><circle cx="152" cy="53" r="9.5"/><circle cx="218" cy="25" r="8"/>
+                            <circle cx="258" cy="58" r="9"/><circle cx="308" cy="54" r="8"/><circle cx="340" cy="40" r="7.5"/>
+                        </g>
+                        <circle cx="96" cy="68" r="2.4" fill="#B91C1C"/><circle cx="152" cy="53" r="2.6" fill="#B91C1C"/><circle cx="258" cy="58" r="2.6" fill="#B91C1C"/>
+                    </svg>`;
+                case 'lotus':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="288" cy="28" r="20" fill="#FEF08A" opacity="0.65"/>
+                        <ellipse cx="180" cy="96" rx="176" ry="22" fill="#A7F3D0" opacity="0.45"/>
+                        <ellipse cx="82" cy="94" rx="34" ry="8.5" fill="#10B981" opacity="0.72"/>
+                        <ellipse cx="195" cy="102" rx="42" ry="10" fill="#059669" opacity="0.72"/>
+                        <path d="M82 93 Q80 72 82 62" fill="none" stroke="#047857" stroke-width="2.2"/>
+                        <path d="M195 101 Q197 74 195 58" fill="none" stroke="#047857" stroke-width="2.4"/>
+                        <path d="M66 64 Q82 44 98 64 Q82 70 66 64 Z" fill="#F472B6"/>
+                        <path d="M175 60 Q195 34 215 60 Q195 68 175 60 Z" fill="#EC4899"/>
+                    </svg>`;
+                case 'chrysanthemum':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="76" cy="34" r="22" fill="#FDE68A" opacity="0.6"/>
+                        <path d="M0 104 Q130 88 250 102 T360 96 L360 120 L0 120 Z" fill="#FEF3C7" opacity="0.55"/>
+                        <path d="M115 104 Q112 72 116 54" fill="none" stroke="#4D7C0F" stroke-width="2.8"/>
+                        <path d="M236 104 Q240 68 236 46" fill="none" stroke="#4D7C0F" stroke-width="3"/>
+                        <g fill="#F59E0B">
+                            <circle cx="116" cy="50" r="14"/><circle cx="236" cy="42" r="16"/><circle cx="288" cy="64" r="12"/>
+                        </g>
+                        <circle cx="116" cy="50" r="5" fill="#FEF08A"/><circle cx="236" cy="42" r="6" fill="#FEF08A"/><circle cx="288" cy="64" r="4.5" fill="#FEF08A"/>
+                    </svg>`;
+                case 'bamboo':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="298" cy="28" r="22" fill="#FEF08A" opacity="0.65"/>
+                        <path d="M0 106 Q140 90 270 104 T360 98 L360 120 L0 120 Z" fill="#D1FAE5" opacity="0.5"/>
+                        <g stroke="#15803D" stroke-width="5.5" stroke-linecap="round">
+                            <line x1="78" y1="112" x2="86" y2="14"/>
+                            <line x1="128" y1="112" x2="122" y2="22"/>
+                            <line x1="214" y1="112" x2="222" y2="28"/>
+                        </g>
+                        <g fill="#16A34A">
+                            <ellipse cx="102" cy="44" rx="14" ry="3.6" transform="rotate(-24 102 44)"/>
+                            <ellipse cx="144" cy="36" rx="14" ry="3.6" transform="rotate(22 144 36)"/>
+                            <ellipse cx="238" cy="46" rx="15" ry="3.8" transform="rotate(-20 238 46)"/>
+                        </g>
+                    </svg>`;
+                case 'lantern':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="180" cy="34" r="24" fill="#FDE047" opacity="0.72"/>
+                        <line x1="92" y1="0" x2="92" y2="34" stroke="#B45309" stroke-width="2"/>
+                        <rect x="76" y="34" width="32" height="40" rx="16" fill="#DC2626" stroke="#F59E0B" stroke-width="2"/>
+                        <line x1="268" y1="0" x2="268" y2="40" stroke="#B45309" stroke-width="2"/>
+                        <rect x="252" y="40" width="32" height="40" rx="16" fill="#DC2626" stroke="#F59E0B" stroke-width="2"/>
+                        <ellipse cx="180" cy="102" rx="22" ry="7" fill="#F59E0B"/>
+                    </svg>`;
+                case 'sunset':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="255" cy="46" r="26" fill="#FB923C" opacity="0.45"/>
+                        <polygon points="15,104 95,38 175,104" fill="#9A3412" opacity="0.55"/>
+                        <polygon points="120,104 215,28 310,104" fill="#7C2D12" opacity="0.65"/>
+                        <polygon points="225,104 295,52 352,104" fill="#B45309" opacity="0.5"/>
+                    </svg>`;
+                case 'waterfall':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <polygon points="20,104 115,20 210,104" fill="#0F766E" opacity="0.45"/>
+                        <polygon points="145,104 245,28 345,104" fill="#115E59" opacity="0.55"/>
+                        <path d="M185 32 L202 104 L224 104 L208 32 Z" fill="#E0F2FE" opacity="0.9"/>
+                        <path d="M196 34 L212 104" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4"/>
+                    </svg>`;
+                case 'bay':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="180" cy="64" r="24" fill="#FBBF24" opacity="0.65"/>
+                        <path d="M0 78 Q180 68 360 78 L360 120 L0 120 Z" fill="#38BDF8" opacity="0.35"/>
+                        <path d="M35 90 Q180 82 325 90" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+                        <polygon points="258,74 274,48 274,74" fill="#0369A1" opacity="0.75"/>
+                    </svg>`;
+                case 'village':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="62" cy="30" r="18" fill="#FEF08A" opacity="0.7"/>
+                        <polygon points="110,74 142,50 174,74" fill="#B45309"/>
+                        <rect x="118" y="74" width="48" height="24" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+                        <circle cx="245" cy="62" r="20" fill="#4D7C0F" opacity="0.65"/>
+                        <rect x="242" y="80" width="6" height="20" fill="#78350F"/>
+                    </svg>`;
+                case 'moonriver':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="285" cy="30" r="18" fill="#FEF9C3" opacity="0.85"/>
+                        <path d="M0 84 Q180 74 360 84 L360 120 L0 120 Z" fill="#A5B4FC" opacity="0.35"/>
+                        <path d="M55 94 Q180 88 305 94" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round"/>
+                        <polygon points="40,86 105,46 170,86" fill="#4338CA" opacity="0.35"/>
+                    </svg>`;
+                case 'mist':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <polygon points="10,104 95,34 180,104" fill="#166534" opacity="0.5"/>
+                        <polygon points="135,104 235,24 335,104" fill="#14532D" opacity="0.55"/>
+                        <rect x="0" y="68" width="360" height="14" rx="7" fill="#FFFFFF" opacity="0.65"/>
+                    </svg>`;
+                case 'pine':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="300" cy="28" r="20" fill="#FEF08A" opacity="0.65"/>
+                        <polygon points="55,98 82,42 109,98" fill="#047857" opacity="0.75"/>
+                        <polygon points="125,102 156,30 187,102" fill="#065F46" opacity="0.82"/>
+                        <polygon points="205,98 232,45 259,98" fill="#047857" opacity="0.72"/>
+                    </svg>`;
+                case 'bridge':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="84" cy="34" r="22" fill="#FBBF24" opacity="0.55"/>
+                        <path d="M0 96 Q180 88 360 96 L360 120 L0 120 Z" fill="#FDE68A" opacity="0.4"/>
+                        <path d="M85 88 Q180 56 275 88" fill="none" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="120" y1="78" x2="120" y2="96" stroke="#78350F" stroke-width="2.5"/>
+                        <line x1="240" y1="78" x2="240" y2="96" stroke="#78350F" stroke-width="2.5"/>
+                    </svg>`;
+                case 'hearth':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <ellipse cx="180" cy="96" rx="130" ry="16" fill="#FED7AA" opacity="0.55"/>
+                        <path d="M180 26 C158 52 152 74 166 92 C172 80 176 74 180 68 C184 76 188 82 194 92 C208 74 202 52 180 26 Z" fill="#EA580C" opacity="0.85"/>
+                        <path d="M180 48 C170 62 169 76 177 90 Z" fill="#FACC15"/>
+                    </svg>`;
+                case 'storks':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="286" cy="30" r="20" fill="#FDE68A" opacity="0.65"/>
+                        <path d="M0 94 Q180 82 360 94 L360 120 L0 120 Z" fill="#BAE6FD" opacity="0.35"/>
+                        <g fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M74 52 Q86 42 98 52 Q110 42 122 52"/>
+                            <path d="M142 36 Q156 24 170 36 Q184 24 198 36"/>
+                            <path d="M212 56 Q224 46 236 56 Q248 46 260 56"/>
+                        </g>
+                    </svg>`;
+                case 'sail':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="72" cy="30" r="20" fill="#FEF08A" opacity="0.65"/>
+                        <path d="M0 86 Q180 76 360 86 L360 120 L0 120 Z" fill="#99F6E4" opacity="0.4"/>
+                        <path d="M145 86 L215 86 L204 94 L156 94 Z" fill="#0F766E"/>
+                        <polygon points="180,32 180,82 212,82" fill="#F59E0B" opacity="0.85"/>
+                        <polygon points="176,42 176,82 152,82" fill="#0284C7" opacity="0.75"/>
+                    </svg>`;
+                case 'ferry':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="290" cy="32" r="20" fill="#FDE68A" opacity="0.65"/>
+                        <path d="M0 88 Q180 78 360 88 L360 120 L0 120 Z" fill="#FDE68A" opacity="0.45"/>
+                        <path d="M112 82 L248 82 L232 92 L128 92 Z" fill="#78350F"/>
+                        <line x1="180" y1="42" x2="180" y2="82" stroke="#92400E" stroke-width="2.5"/>
+                    </svg>`;
+                case 'banyan':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="292" cy="28" r="20" fill="#FEF08A" opacity="0.65"/>
+                        <ellipse cx="180" cy="52" rx="76" ry="28" fill="#15803D" opacity="0.72"/>
+                        <rect x="172" y="72" width="16" height="32" rx="4" fill="#78350F"/>
+                        <line x1="138" y1="68" x2="138" y2="92" stroke="#15803D" stroke-width="1.8"/>
+                        <line x1="222" y1="68" x2="222" y2="92" stroke="#15803D" stroke-width="1.8"/>
+                    </svg>`;
+                case 'lighthouse':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="80" cy="32" r="20" fill="#FDE68A" opacity="0.6"/>
+                        <path d="M0 90 Q180 80 360 90 L360 120 L0 120 Z" fill="#93C5FD" opacity="0.35"/>
+                        <polygon points="242,92 250,38 264,38 272,92" fill="#DC2626"/>
+                        <rect x="247" y="28" width="20" height="10" rx="2" fill="#FACC15"/>
+                    </svg>`;
+                case 'terraces':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="295" cy="26" r="20" fill="#FEF08A" opacity="0.7"/>
+                        <path d="M0 44 Q180 34 360 48 L360 64 Q180 50 0 60 Z" fill="#FACC15" opacity="0.55"/>
+                        <path d="M0 64 Q180 54 360 68 L360 84 Q180 70 0 80 Z" fill="#EAB308" opacity="0.65"/>
+                        <path d="M0 84 Q180 74 360 88 L360 120 L0 120 Z" fill="#CA8A04" opacity="0.75"/>
+                    </svg>`;
+                case 'swallows':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="292" cy="28" r="20" fill="#FEF08A" opacity="0.65"/>
+                        <path d="M25 98 Q135 56 260 66 Q315 70 345 48" fill="none" stroke="#6D4C41" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="115" cy="70" r="6" fill="#FB7185"/><circle cx="215" cy="64" r="7" fill="#FB7185"/>
+                        <path d="M148 34 L160 28 L172 34 L160 32 Z" fill="#334155"/>
+                        <path d="M204 26 L216 20 L228 26 L216 24 Z" fill="#334155"/>
+                    </svg>`;
+                case 'starrysea':
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="280" cy="28" r="16" fill="#FEF9C3" opacity="0.85"/>
+                        <circle cx="75" cy="26" r="2" fill="#FBBF24"/><circle cx="135" cy="42" r="2.2" fill="#FBBF24"/><circle cx="205" cy="22" r="1.8" fill="#FBBF24"/>
+                        <path d="M0 84 Q180 74 360 84 L360 120 L0 120 Z" fill="#818CF8" opacity="0.3"/>
+                    </svg>`;
+                default:
+                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
+                        <circle cx="272" cy="32" r="22" fill="#FDE68A" opacity="0.72"/>
+                        <polygon points="35,102 105,44 175,102" fill="#9CA3AF" opacity="0.55"/>
+                        <polygon points="105,102 185,32 265,102" fill="#6B7280" opacity="0.65"/>
+                        <polygon points="195,102 260,52 325,102" fill="#9CA3AF" opacity="0.5"/>
+                        <path d="M35 104 Q115 96 185 104 T325 102" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`;
+            }
+        }
+
+        function buildBlocPageHtml(dateObj) {
+            const solarDay = dateObj.getDate();
+            const solarMonth = dateObj.getMonth() + 1;
+            const solarYear = dateObj.getFullYear();
+            const dayOfWeek = dateObj.getDay();
+            const isSunday = dayOfWeek === 0;
+
+            const lunar = LunarEngine.convertSolar2Lunar(solarDay, solarMonth, solarYear);
+            const yearCanChi = LunarEngine.getYearCanChi(lunar.year);
+            const monthCanChi = LunarEngine.getMonthCanChi(lunar.month, lunar.year);
+            const dayCanChi = LunarEngine.getDayCanChiByDate(dateObj);
+            const goodHours = LunarEngine.getHoangDaoHours(dateObj);
+            const art = getDailyArtTheme(dateObj);
+
+            const weekdayNamesVi = ['CHỦ NHẬT', 'THỨ HAI', 'THỨ BA', 'THỨ TƯ', 'THỨ NĂM', 'THỨ SÁU', 'THỨ BẢY'];
+            const monthNamesEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+            const solarNumStr = String(solarDay).padStart(2, '0');
+            const lunarNumStr = `${String(lunar.day).padStart(2, '0')} / ${String(lunar.month).padStart(2, '0')}${lunar.isLeap ? 'N' : ''}`;
+            const solarColorClass = isSunday ? 'text-[#DC2626]' : 'text-[#1D4ED8] dark:text-[#60A5FA]';
+            const badgeBgClass = isSunday ? 'bg-[#DC2626]' : 'bg-[#1D4ED8]';
+
+            return `
+                <div class="flex flex-col justify-between">
+                    <div class="relative bg-gradient-to-br ${art.artBg} dark:from-[#26211D] dark:via-[#1E1B18] dark:to-[#241E1A] px-3.5 sm:px-4 pt-3 pb-2 border-b border-[#E6D9BE]/70 dark:border-[#332D29]">
+                        <div class="flex items-center justify-start mb-1.5">
+                            <span class="text-[10.5px] sm:text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] bg-white/85 dark:bg-[#2E2722] px-2.5 py-0.5 rounded-full border border-[#FDE68A]/80 dark:border-[#443B34] whitespace-nowrap overflow-hidden text-left">
+                                ✦ ${art.name}
+                            </span>
+                        </div>
+                        <div class="bloc-scene-wrap w-full min-h-[106px] sm:min-h-[118px] flex items-center justify-center overflow-hidden">
+                            ${buildSceneSvg(art.kind)}
+                        </div>
+                    </div>
+
+                    <div style="background: ${art.ribbon}; color: ${art.ribbonText};"
+                         class="bloc-ribbon-bar px-3 sm:px-4 py-2 flex items-center justify-between gap-1.5 shadow-xs overflow-hidden">
+                        <span class="bloc-ribbon-vi text-[10.5px] sm:text-xs font-extrabold tracking-tight uppercase whitespace-nowrap overflow-hidden shrink-0">
+                            THÁNG ${solarMonth} ${solarYear}
+                        </span>
+                        <span class="bloc-ribbon-en font-calligraphy text-sm sm:text-base font-bold italic whitespace-nowrap overflow-hidden">
+                            ${monthNamesEn[solarMonth - 1]} ${solarYear}
+                        </span>
+                    </div>
+
+                    <div class="px-4 sm:px-5 pt-4 pb-3 bg-white dark:bg-[#1E1B18]">
+                        <div class="grid grid-cols-12 items-center gap-2">
+                            <div class="col-span-6 flex flex-col items-center justify-center border-r border-dashed border-[#E6D9BE] dark:border-[#332D29] pr-2">
+                                <div class="bloc-solar-num text-[72px] sm:text-[82px] font-extrabold leading-none tracking-tight ${solarColorClass} select-none">
+                                    ${solarNumStr}
+                                </div>
+                            </div>
+
+                            <div class="col-span-6 flex flex-col items-center justify-center text-center pl-1">
+                                <span class="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-[#991B1B] dark:text-[#FBBF24] mb-1">
+                                    ÂM LỊCH
+                                </span>
+                                <div class="bloc-lunar-num text-2xl sm:text-[28px] font-extrabold text-[#B45309] dark:text-[#FBBF24] leading-none mb-2">
+                                    ${lunarNumStr}
+                                </div>
+                                <span class="${badgeBgClass} text-white text-[11px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full shadow-xs mb-2">
+                                    ${weekdayNamesVi[dayOfWeek]}
+                                </span>
+                                <div class="space-y-0.5 text-[11px] sm:text-xs leading-snug">
+                                    <p class="font-bold text-[#991B1B] dark:text-[#FBBF24] uppercase">NĂM ${yearCanChi}</p>
+                                    <p class="text-[#4B5563] dark:text-[#D1D5DB] font-medium">Tháng ${monthCanChi}</p>
+                                    <p class="text-[#4B5563] dark:text-[#D1D5DB] font-medium">Ngày ${dayCanChi}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-3.5 pt-2.5 border-t border-dashed border-[#E6D9BE] dark:border-[#332D29] text-center">
+                            <p class="text-[11px] sm:text-xs text-[#92400E] dark:text-[#FDE68A] font-medium">
+                                ✨ <span class="font-bold">Giờ tốt:</span> ${goodHours}
+                            </p>
+                            <p class="bloc-footer-swipe-hint text-[10px] text-[#9CA3AF] mt-1">
+                                Vuốt trái tăng ngày • Vuốt phải lùi ngày
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
 
     <!-- ===================================================================== -->
-    <!-- BỘ MÁY TÍNH TOÁN LỊCH ÂM VIỆT NAM CHUẨN XÁC (UTC+7)                  -->
+    <!-- BỘ TÍNH LỊCH ÂM – DƯƠNG CHUẨN VIỆT NAM (MÚI GIỜ +7)                   -->
     <!-- ===================================================================== -->
     <script>
         const LunarEngine = (function () {
-            const PI = Math.PI;
+            const TIMEZONE = 7;
+            const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+            const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
 
             function jdFromDate(dd, mm, yy) {
                 const a = Math.floor((14 - mm) / 12);
@@ -547,48 +893,47 @@
                 const day = e - Math.floor((153 * m + 2) / 5) + 1;
                 const month = m + 3 - 12 * Math.floor(m / 10);
                 const year = b * 100 + d - 4800 + Math.floor(m / 10);
-                return new Date(year, month - 1, day);
+                return { day, month, year };
             }
 
             function getNewMoonDay(k, timeZone) {
                 const T = k / 1236.85;
                 const T2 = T * T;
                 const T3 = T2 * T;
-                const dr = PI / 180;
-                letJd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
-                letJd1 = letJd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+                const dr = Math.PI / 180;
+                let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+                Jd1 = Jd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
                 const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
                 const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
                 const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
-                let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * M * dr);
-                C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(2 * Mpr * dr);
-                C1 = C1 - 0.0004 * Math.sin(3 * Mpr * dr);
-                C1 = C1 + 0.0104 * Math.sin(2 * F * dr) - 0.0051 * Math.sin((M + Mpr) * dr);
-                C1 = C1 - 0.0074 * Math.sin((M - Mpr) * dr) + 0.0004 * Math.sin((2 * F + M) * dr);
-                C1 = C1 - 0.0004 * Math.sin((2 * F - M) * dr) - 0.0006 * Math.sin((2 * F + Mpr) * dr);
-                C1 = C1 + 0.0010 * Math.sin((2 * F - Mpr) * dr) + 0.0005 * Math.sin((M + 2 * Mpr) * dr);
+                let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+                C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+                C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+                C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+                C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+                C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+                C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (Mpr + 2 * M));
                 let deltat;
                 if (T < -11) {
                     deltat = 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T3 * T;
                 } else {
                     deltat = -0.000278 + 0.000265 * T + 0.000262 * T2;
                 }
-                const JdNew = letJd1 + C1 - deltat;
+                const JdNew = Jd1 + C1 - deltat;
                 return Math.floor(JdNew + 0.5 + timeZone / 24);
             }
 
             function getSunLongitude(jdn, timeZone) {
-                const T = (jdn - 2451545.0 - timeZone / 24) / 36525;
+                const T = (jdn - 2451545.5 - timeZone / 24) / 36525;
                 const T2 = T * T;
-                const dr = PI / 180;
-                const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+                const dr = Math.PI / 180;
+                const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T2 * T;
                 const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
                 let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
                 DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
-                let L = L0 + DL;
-                L = L * dr;
-                L = L - PI * 2 * (Math.floor(L / (PI * 2)));
-                return Math.floor(L / PI * 6);
+                let L = (L0 + DL) * dr;
+                L = L - Math.PI * 2 * Math.floor(L / (Math.PI * 2));
+                return Math.floor(L / Math.PI * 6);
             }
 
             function getLunarMonth11(yy, timeZone) {
@@ -615,7 +960,7 @@
                 return i - 1;
             }
 
-            function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+            function convertSolar2Lunar(dd, mm, yy, timeZone = TIMEZONE) {
                 const dayNumber = jdFromDate(dd, mm, yy);
                 const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
                 let monthStart = getNewMoonDay(k + 1, timeZone);
@@ -659,7 +1004,7 @@
                 };
             }
 
-            function convertLunar2Solar(lunarDay, lunarMonth, lunarYear, lunarLeap = false, timeZone = 7) {
+            function convertLunar2Solar(lunarDay, lunarMonth, lunarYear, lunarLeap = false, timeZone = TIMEZONE) {
                 let a11, b11;
                 if (lunarMonth < 11) {
                     a11 = getLunarMonth11(lunarYear - 1, timeZone);
@@ -670,32 +1015,29 @@
                 }
                 const k = Math.floor(0.5 + (a11 - 2415021.076998695) / 29.530588853);
                 const off = lunarMonth - 11;
-                const normalizedOff = off < 0 ? off + 12 : off;
-                let leapOff = getLeapMonthOffset(a11, timeZone);
-                let leapMonth = leapOff - 2;
-                if (leapMonth < 0) {
-                    leapMonth += 12;
-                }
-                let monthStart;
+                const monthStartIdx = off < 0 ? off + 12 : off;
+                let leapOff = 0;
+                let leapMonth = 0;
                 if (b11 - a11 > 365) {
+                    leapOff = getLeapMonthOffset(a11, timeZone);
+                    leapMonth = leapOff - 2;
+                    if (leapMonth < 0) leapMonth += 12;
                     if (lunarLeap && leapMonth === lunarMonth) {
-                        monthStart = getNewMoonDay(k + leapOff, timeZone);
-                    } else {
-                        if (normalizedOff >= leapOff) {
-                            monthStart = getNewMoonDay(k + normalizedOff + 1, timeZone);
-                        } else {
-                            monthStart = getNewMoonDay(k + normalizedOff, timeZone);
-                        }
+                        const nm = getNewMoonDay(k + leapOff, timeZone);
+                        const dObj = jdToDate(nm + Math.min(lunarDay, 30) - 1);
+                        return new Date(dObj.year, dObj.month - 1, dObj.day);
                     }
-                } else {
-                    monthStart = getNewMoonDay(k + normalizedOff, timeZone);
                 }
-                const targetJd = monthStart + lunarDay - 1;
-                return jdToDate(targetJd);
+                let targetOffset = monthStartIdx;
+                if (b11 - a11 > 365 && lunarMonth > leapMonth && leapOff > 0) {
+                    targetOffset += 1;
+                }
+                const monthStart = getNewMoonDay(k + targetOffset, timeZone);
+                const maxDayOfMonth = getNewMoonDay(k + targetOffset + 1, timeZone) - monthStart;
+                const safeLunarDay = Math.max(1, Math.min(lunarDay, maxDayOfMonth));
+                const dObj = jdToDate(monthStart + safeLunarDay - 1);
+                return new Date(dObj.year, dObj.month - 1, dObj.day);
             }
-
-            const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
-            const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
 
             function getYearCanChi(year) {
                 const can = CAN[(year + 6) % 10];
@@ -704,10 +1046,11 @@
             }
 
             function getMonthCanChi(lunarMonth, lunarYear) {
-                const firstMonthCanIndex = (((lunarYear + 6) % 10) * 2 + 2) % 10;
-                const canIndex = (firstMonthCanIndex + (lunarMonth - 1)) % 10;
-                const chiIndex = (lunarMonth + 1) % 12;
-                return `${CAN[canIndex]} ${CHI[chiIndex]}`;
+                const yearCanIndex = (lunarYear + 6) % 10;
+                const firstMonthCanIndex = (yearCanIndex * 2 + 2) % 10;
+                const monthCanIndex = (firstMonthCanIndex + (lunarMonth - 1)) % 10;
+                const monthChiIndex = (lunarMonth + 1) % 12;
+                return `${CAN[monthCanIndex]} ${CHI[monthChiIndex]}`;
             }
 
             function getDayCanChiByDate(dateObj) {
@@ -717,26 +1060,23 @@
                 return `${can} ${chi}`;
             }
 
-            const HOANG_DAO_BY_DAY_CHI = [
-                [0, 1, 4, 5, 8, 10],
-                [2, 3, 6, 7, 10, 0],
-                [0, 1, 4, 5, 8, 11],
-                [2, 3, 6, 7, 10, 1],
-                [4, 5, 8, 9, 0, 2],
-                [6, 7, 10, 11, 2, 4],
-                [0, 1, 4, 5, 8, 10],
-                [2, 3, 6, 7, 10, 0],
-                [0, 1, 4, 5, 8, 11],
-                [2, 3, 6, 7, 10, 1],
-                [4, 5, 8, 9, 0, 2],
-                [6, 7, 10, 11, 2, 4]
-            ];
-
             function getHoangDaoHours(dateObj) {
                 const jd = jdFromDate(dateObj.getDate(), dateObj.getMonth() + 1, dateObj.getFullYear());
-                const dayChiIndex = (jd + 1) % 12;
-                const goodChiIndices = HOANG_DAO_BY_DAY_CHI[dayChiIndex] || [0, 1, 4, 5, 8, 10];
-                return goodChiIndices.map(idx => CHI[idx]).join(', ');
+                const dayChiIdx = (jd + 1) % 12;
+                const patterns = [
+                    [1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0],
+                    [0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1],
+                    [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0],
+                    [0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1],
+                    [1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0],
+                    [0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1]
+                ];
+                const pat = patterns[dayChiIdx % 6];
+                const good = [];
+                for (let h = 0; h < 12; h++) {
+                    if (pat[h] === 1) good.push(CHI[h]);
+                }
+                return good.join(', ');
             }
 
             return {
@@ -751,324 +1091,11 @@
     </script>
 
     <!-- ===================================================================== -->
-    <!-- KHO 16 TRANH THỦY MẶC TOÀN CHIỀU NGANG BIẾN ĐỔI HẰNG NGÀY            -->
-    <!-- ===================================================================== -->
-    <script>
-        const DAILY_ART_THEMES = [
-            {
-                name: 'Đào Thắm Đón Xuân',
-                festivalNote: 'ĐÀO THẮM • ĐÓN XUÂN',
-                artBg: 'from-[#FFF1F2] via-[#FFFBF0] to-[#FEF3C7]',
-                ribbon: 'linear-gradient(90deg, #E11D48 0%, #D97706 55%, #B45309 100%)',
-                ribbonText: '#FEF08A',
-                scene: 'peach-blossom'
-            },
-            {
-                name: 'Mai Vàng Khai Lộc',
-                festivalNote: 'MAI VÀNG • KHAI LỘC',
-                artBg: 'from-[#FEFCE8] via-[#FFFBEB] to-[#FEF08A]',
-                ribbon: 'linear-gradient(90deg, #D97706 0%, #B45309 55%, #991B1B 100%)',
-                ribbonText: '#FFFBEB',
-                scene: 'golden-apricot'
-            },
-            {
-                name: 'Sen Hồng Tịnh Tâm',
-                festivalNote: 'SEN HỒNG • TỊNH TÂM',
-                artBg: 'from-[#FDF2F8] via-[#F0FDF4] to-[#FEF9C3]',
-                ribbon: 'linear-gradient(90deg, #DB2777 0%, #059669 58%, #047857 100%)',
-                ribbonText: '#FFFFFF',
-                scene: 'lotus-pond'
-            },
-            {
-                name: 'Cúc Vàng Thanh Tao',
-                festivalNote: 'CÚC VÀNG • THANH TAO',
-                artBg: 'from-[#FFFBEB] via-[#FEF9C3] to-[#F3F4F6]',
-                ribbon: 'linear-gradient(90deg, #CA8A04 0%, #B45309 55%, #78350F 100%)',
-                ribbonText: '#FEF9C3',
-                scene: 'autumn-chrysanthemum'
-            },
-            {
-                name: 'Trúc Xanh Quân Tử',
-                festivalNote: 'TRÚC XANH • QUÂN TỬ',
-                artBg: 'from-[#ECFDF5] via-[#F7FEE7] to-[#FEF9C3]',
-                ribbon: 'linear-gradient(90deg, #047857 0%, #65A30D 55%, #B45309 100%)',
-                ribbonText: '#FEF08A',
-                scene: 'bamboo-grove'
-            },
-            {
-                name: 'Non Nước Hữu Tình',
-                festivalNote: 'NON NƯỚC • HỮU TÌNH',
-                artBg: 'from-[#F0F9FF] via-[#F8FAFC] to-[#FEF9C3]',
-                ribbon: 'linear-gradient(90deg, #0284C7 0%, #D97706 58%, #92400E 100%)',
-                ribbonText: '#FEF08A',
-                scene: 'mountain-river'
-            },
-            {
-                name: 'Hoa Đăng Trăng Rằm',
-                festivalNote: 'HOA ĐĂNG • TRĂNG RẰM',
-                artBg: 'from-[#FFFBEB] via-[#FEF3C7] to-[#FFEDD5]',
-                ribbon: 'linear-gradient(90deg, #B45309 0%, #DC2626 55%, #991B1B 100%)',
-                ribbonText: '#FEF08A',
-                scene: 'lantern-moon'
-            },
-            {
-                name: 'Mây Núi Hoàng Hôn',
-                festivalNote: 'MÂY NÚI • HOÀNG HÔN',
-                artBg: 'from-[#FFF7ED] via-[#FEF3C7] to-[#FCE7F3]',
-                ribbon: 'linear-gradient(90deg, #EA580C 0%, #B45309 55%, #7C2D12 100%)',
-                ribbonText: '#FEF9C3',
-                scene: 'sunset-peaks'
-            },
-            {
-                name: 'Thác Bạc Đại Ngàn',
-                festivalNote: 'THÁC BẠC • ĐẠI NGÀN',
-                artBg: 'from-[#ECFEFF] via-[#F0FDF4] to-[#FEF9C3]',
-                ribbon: 'linear-gradient(90deg, #0891B2 0%, #0D9488 55%, #047857 100%)',
-                ribbonText: '#F0FDFA',
-                scene: 'silver-waterfall'
-            },
-            {
-                name: 'Vịnh Biển Bình Minh',
-                festivalNote: 'VỊNH BIỂN • BÌNH MINH',
-                artBg: 'from-[#EFF6FF] via-[#FFFBEB] to-[#FFEDD5]',
-                ribbon: 'linear-gradient(90deg, #2563EB 0%, #0284C7 52%, #EA580C 100%)',
-                ribbonText: '#FEF08A',
-                scene: 'sunrise-bay'
-            },
-            {
-                name: 'Làng Quê Yên Ả',
-                festivalNote: 'LÀNG QUÊ • YÊN Ả',
-                artBg: 'from-[#F7FEE7] via-[#FEFCE8] to-[#FEF3C7]',
-                ribbon: 'linear-gradient(90deg, #4D7C0F 0%, #B45309 60%, #92400E 100%)',
-                ribbonText: '#FEF9C3',
-                scene: 'peaceful-village'
-            },
-            {
-                name: 'Đêm Trăng Sông Hương',
-                festivalNote: 'ĐÊM TRĂNG • SÔNG HƯƠNG',
-                artBg: 'from-[#EEF2FF] via-[#F5F3FF] to-[#FEF9C3]',
-                ribbon: 'linear-gradient(90deg, #4F46E5 0%, #7C3AED 55%, #B45309 100%)',
-                ribbonText: '#FEF08A',
-                scene: 'moonlit-river'
-            },
-            {
-                name: 'Sương Sớm Cao Nguyên',
-                festivalNote: 'SƯƠNG SỚM • CAO NGUYÊN',
-                artBg: 'from-[#F0FDF4] via-[#F8FAFC] to-[#FEF9C3]',
-                ribbon: 'linear-gradient(90deg, #15803D 0%, #0F766E 55%, #B45309 100%)',
-                ribbonText: '#ECFDF5',
-                scene: 'misty-highland'
-            },
-            {
-                name: 'Rừng Thông Gió Núi',
-                festivalNote: 'RỪNG THÔNG • GIÓ NÚI',
-                artBg: 'from-[#ECFDF5] via-[#F0F9FF] to-[#FEF9C3]',
-                ribbon: 'linear-gradient(90deg, #065F46 0%, #047857 55%, #B45309 100%)',
-                ribbonText: '#FEF08A',
-                scene: 'pine-forest'
-            },
-            {
-                name: 'Chiều Thu Bên Cầu',
-                festivalNote: 'CHIỀU THU • BÊN CẦU',
-                artBg: 'from-[#FFFBEB] via-[#FEF3C7] to-[#FDE68A]',
-                ribbon: 'linear-gradient(90deg, #B45309 0%, #D97706 55%, #991B1B 100%)',
-                ribbonText: '#FFFBEB',
-                scene: 'autumn-bridge'
-            },
-            {
-                name: 'Đông Ấm Bếp Hồng',
-                festivalNote: 'ĐÔNG ẤM • BẾP HỒNG',
-                artBg: 'from-[#FEF2F2] via-[#FFF7ED] to-[#FEF3C7]',
-                ribbon: 'linear-gradient(90deg, #991B1B 0%, #B91C1C 55%, #B45309 100%)',
-                ribbonText: '#FEF08A',
-                scene: 'warm-hearth'
-            }
-        ];
-
-        function getDailyArtTheme(dateObj) {
-            const startOfYear = new Date(dateObj.getFullYear(), 0, 1);
-            const dayOfYear = Math.floor((dateObj - startOfYear) / 86400000);
-            const idx = ((dayOfYear % DAILY_ART_THEMES.length) + DAILY_ART_THEMES.length) % DAILY_ART_THEMES.length;
-            return DAILY_ART_THEMES[idx];
-        }
-
-        function buildSceneSvg(sceneKey) {
-            const cls = 'bloc-scene-svg w-full h-[108px] sm:h-[118px] block';
-            switch (sceneKey) {
-                case 'peach-blossom':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="295" cy="30" r="22" fill="#FDE68A" opacity="0.65"/>
-                        <path d="M0 105 Q95 72 190 96 T360 88 L360 120 L0 120 Z" fill="#FDE68A" opacity="0.45"/>
-                        <path d="M18 104 Q115 48 225 56 Q292 61 344 30" fill="none" stroke="#6D4C41" stroke-width="4.2" stroke-linecap="round"/>
-                        <path d="M124 52 Q162 24 198 20" fill="none" stroke="#6D4C41" stroke-width="2.6" stroke-linecap="round"/>
-                        <path d="M235 54 Q268 78 298 76" fill="none" stroke="#6D4C41" stroke-width="2.4" stroke-linecap="round"/>
-                        <g fill="#FB7185">
-                            <circle cx="84" cy="70" r="8"/><circle cx="136" cy="50" r="9"/><circle cx="188" cy="24" r="7.5"/>
-                            <circle cx="236" cy="54" r="9.5"/><circle cx="292" cy="74" r="8"/><circle cx="332" cy="34" r="8.5"/>
-                        </g>
-                        <g fill="#FBBF24">
-                            <circle cx="84" cy="70" r="2.6"/><circle cx="136" cy="50" r="2.8"/><circle cx="188" cy="24" r="2.4"/>
-                            <circle cx="236" cy="54" r="3"/><circle cx="292" cy="74" r="2.6"/><circle cx="332" cy="34" r="2.6"/>
-                        </g>
-                    </svg>`;
-                case 'golden-apricot':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="64" cy="32" r="24" fill="#FEF08A" opacity="0.72"/>
-                        <path d="M0 108 Q110 82 225 100 T360 92 L360 120 L0 120 Z" fill="#FEF3C7" opacity="0.6"/>
-                        <path d="M24 106 Q126 52 242 58 Q305 62 346 38" fill="none" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
-                        <path d="M152 54 Q188 26 226 22" fill="none" stroke="#5D4037" stroke-width="2.5" stroke-linecap="round"/>
-                        <g fill="#FACC15" stroke="#EAB308" stroke-width="1">
-                            <circle cx="96" cy="68" r="8.5"/><circle cx="152" cy="53" r="9.5"/><circle cx="218" cy="25" r="8"/>
-                            <circle cx="258" cy="58" r="9"/><circle cx="308" cy="54" r="8"/><circle cx="340" cy="40" r="7.5"/>
-                        </g>
-                        <circle cx="96" cy="68" r="2.4" fill="#B91C1C"/><circle cx="152" cy="53" r="2.6" fill="#B91C1C"/><circle cx="258" cy="58" r="2.6" fill="#B91C1C"/>
-                    </svg>`;
-                case 'lotus-pond':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="288" cy="28" r="20" fill="#FEF08A" opacity="0.65"/>
-                        <ellipse cx="180" cy="96" rx="176" ry="22" fill="#A7F3D0" opacity="0.45"/>
-                        <ellipse cx="82" cy="94" rx="34" ry="8.5" fill="#10B981" opacity="0.72"/>
-                        <ellipse cx="195" cy="102" rx="42" ry="10" fill="#059669" opacity="0.72"/>
-                        <ellipse cx="296" cy="92" rx="32" ry="8" fill="#10B981" opacity="0.68"/>
-                        <path d="M82 93 Q80 72 82 62" fill="none" stroke="#047857" stroke-width="2.2"/>
-                        <path d="M195 101 Q197 74 195 58" fill="none" stroke="#047857" stroke-width="2.4"/>
-                        <path d="M66 64 Q82 44 98 64 Q82 70 66 64 Z" fill="#F472B6"/>
-                        <path d="M72 64 Q82 48 92 64 Z" fill="#FBCFE8"/>
-                        <path d="M175 60 Q195 34 215 60 Q195 68 175 60 Z" fill="#EC4899"/>
-                        <path d="M182 60 Q195 40 208 60 Z" fill="#FBCFE8"/>
-                    </svg>`;
-                case 'autumn-chrysanthemum':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="76" cy="34" r="22" fill="#FDE68A" opacity="0.6"/>
-                        <path d="M0 104 Q130 88 250 102 T360 96 L360 120 L0 120 Z" fill="#FEF3C7" opacity="0.55"/>
-                        <path d="M115 104 Q112 72 116 54" fill="none" stroke="#4D7C0F" stroke-width="2.8"/>
-                        <path d="M236 104 Q240 68 236 46" fill="none" stroke="#4D7C0F" stroke-width="3"/>
-                        <g fill="#F59E0B">
-                            <circle cx="116" cy="50" r="14"/><circle cx="236" cy="42" r="16"/><circle cx="288" cy="64" r="12"/>
-                        </g>
-                        <circle cx="116" cy="50" r="5" fill="#FEF08A"/><circle cx="236" cy="42" r="6" fill="#FEF08A"/><circle cx="288" cy="64" r="4.5" fill="#FEF08A"/>
-                    </svg>`;
-                case 'bamboo-grove':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="298" cy="28" r="22" fill="#FEF08A" opacity="0.65"/>
-                        <path d="M0 106 Q140 90 270 104 T360 98 L360 120 L0 120 Z" fill="#D1FAE5" opacity="0.5"/>
-                        <g stroke="#15803D" stroke-width="5.5" stroke-linecap="round">
-                            <line x1="78" y1="112" x2="86" y2="14"/>
-                            <line x1="128" y1="112" x2="122" y2="22"/>
-                            <line x1="214" y1="112" x2="222" y2="28"/>
-                        </g>
-                        <g stroke="#14532D" stroke-width="2">
-                            <line x1="76" y1="82" x2="84" y2="82"/><line x1="79" y1="48" x2="87" y2="48"/>
-                            <line x1="121" y1="74" x2="129" y2="74"/><line x1="119" y1="42" x2="127" y2="42"/>
-                        </g>
-                        <g fill="#16A34A">
-                            <ellipse cx="102" cy="44" rx="14" ry="3.6" transform="rotate(-24 102 44)"/>
-                            <ellipse cx="144" cy="36" rx="14" ry="3.6" transform="rotate(22 144 36)"/>
-                            <ellipse cx="238" cy="46" rx="15" ry="3.8" transform="rotate(-20 238 46)"/>
-                            <ellipse cx="202" cy="58" rx="13" ry="3.4" transform="rotate(26 202 58)"/>
-                        </g>
-                    </svg>`;
-                case 'lantern-moon':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="180" cy="34" r="24" fill="#FDE047" opacity="0.72"/>
-                        <path d="M0 98 Q180 78 360 98 L360 120 L0 120 Z" fill="#FDE68A" opacity="0.4"/>
-                        <line x1="92" y1="0" x2="92" y2="34" stroke="#B45309" stroke-width="2"/>
-                        <rect x="76" y="34" width="32" height="40" rx="16" fill="#DC2626" stroke="#F59E0B" stroke-width="2"/>
-                        <line x1="92" y1="74" x2="92" y2="90" stroke="#F59E0B" stroke-width="2"/>
-                        <line x1="268" y1="0" x2="268" y2="40" stroke="#B45309" stroke-width="2"/>
-                        <rect x="252" y="40" width="32" height="40" rx="16" fill="#DC2626" stroke="#F59E0B" stroke-width="2"/>
-                        <line x1="268" y1="80" x2="268" y2="96" stroke="#F59E0B" stroke-width="2"/>
-                        <ellipse cx="180" cy="102" rx="22" ry="7" fill="#F59E0B"/>
-                    </svg>`;
-                case 'sunset-peaks':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="255" cy="46" r="26" fill="#FB923C" opacity="0.45"/>
-                        <polygon points="15,104 95,38 175,104" fill="#9A3412" opacity="0.55"/>
-                        <polygon points="120,104 215,28 310,104" fill="#7C2D12" opacity="0.65"/>
-                        <polygon points="225,104 295,52 352,104" fill="#B45309" opacity="0.5"/>
-                        <path d="M0 104 Q180 96 360 104 L360 120 L0 120 Z" fill="#FDBA74" opacity="0.4"/>
-                    </svg>`;
-                case 'silver-waterfall':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <polygon points="20,104 115,20 210,104" fill="#0F766E" opacity="0.45"/>
-                        <polygon points="145,104 245,28 345,104" fill="#115E59" opacity="0.55"/>
-                        <path d="M185 32 L202 104 L224 104 L208 32 Z" fill="#E0F2FE" opacity="0.9"/>
-                        <path d="M196 34 L212 104" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4"/>
-                        <path d="M0 102 Q180 92 360 102 L360 120 L0 120 Z" fill="#99F6E4" opacity="0.55"/>
-                    </svg>`;
-                case 'sunrise-bay':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="180" cy="64" r="24" fill="#FBBF24" opacity="0.65"/>
-                        <path d="M0 78 Q180 68 360 78 L360 120 L0 120 Z" fill="#38BDF8" opacity="0.35"/>
-                        <path d="M35 90 Q180 82 325 90" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M75 102 Q180 96 285 102" fill="none" stroke="#0369A1" stroke-width="2" stroke-linecap="round"/>
-                        <polygon points="258,74 274,48 274,74" fill="#0369A1" opacity="0.75"/>
-                    </svg>`;
-                case 'peaceful-village':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="62" cy="30" r="18" fill="#FEF08A" opacity="0.7"/>
-                        <path d="M0 102 Q180 86 360 102 L360 120 L0 120 Z" fill="#BEF264" opacity="0.4"/>
-                        <polygon points="110,74 142,50 174,74" fill="#B45309"/>
-                        <rect x="118" y="74" width="48" height="24" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
-                        <circle cx="245" cy="62" r="20" fill="#4D7C0F" opacity="0.65"/>
-                        <rect x="242" y="80" width="6" height="20" fill="#78350F"/>
-                    </svg>`;
-                case 'moonlit-river':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="285" cy="30" r="18" fill="#FEF9C3" opacity="0.85"/>
-                        <path d="M0 84 Q180 74 360 84 L360 120 L0 120 Z" fill="#A5B4FC" opacity="0.35"/>
-                        <path d="M55 94 Q180 88 305 94" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M95 105 Q180 100 265 105" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round"/>
-                        <polygon points="40,86 105,46 170,86" fill="#4338CA" opacity="0.35"/>
-                    </svg>`;
-                case 'misty-highland':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <polygon points="10,104 95,34 180,104" fill="#166534" opacity="0.5"/>
-                        <polygon points="135,104 235,24 335,104" fill="#14532D" opacity="0.55"/>
-                        <rect x="0" y="68" width="360" height="14" rx="7" fill="#FFFFFF" opacity="0.65"/>
-                        <path d="M0 102 Q180 94 360 102 L360 120 L0 120 Z" fill="#86EFAC" opacity="0.35"/>
-                    </svg>`;
-                case 'pine-forest':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="300" cy="28" r="20" fill="#FEF08A" opacity="0.65"/>
-                        <polygon points="55,98 82,42 109,98" fill="#047857" opacity="0.75"/>
-                        <polygon points="125,102 156,30 187,102" fill="#065F46" opacity="0.82"/>
-                        <polygon points="205,98 232,45 259,98" fill="#047857" opacity="0.72"/>
-                        <path d="M0 102 Q180 94 360 102 L360 120 L0 120 Z" fill="#A7F3D0" opacity="0.45"/>
-                    </svg>`;
-                case 'autumn-bridge':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="84" cy="34" r="22" fill="#FBBF24" opacity="0.55"/>
-                        <path d="M0 94 Q180 84 360 94 L360 120 L0 120 Z" fill="#FDE68A" opacity="0.45"/>
-                        <path d="M85 88 Q180 56 275 88" fill="none" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
-                        <line x1="120" y1="78" x2="120" y2="96" stroke="#78350F" stroke-width="2.5"/>
-                        <line x1="240" y1="78" x2="240" y2="96" stroke="#78350F" stroke-width="2.5"/>
-                    </svg>`;
-                case 'warm-hearth':
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <ellipse cx="180" cy="96" rx="130" ry="16" fill="#FED7AA" opacity="0.55"/>
-                        <path d="M180 26 C158 52 152 74 166 92 C172 80 176 74 180 68 C184 76 188 82 194 92 C208 74 202 52 180 26 Z" fill="#EA580C" opacity="0.85"/>
-                        <path d="M180 48 C170 62 169 76 177 90 C179 84 180 80 180 80 C181 84 182 88 183 90 C191 76 190 62 180 48 Z" fill="#FACC15"/>
-                    </svg>`;
-                default:
-                    return `<svg viewBox="0 0 360 120" class="${cls}" aria-hidden="true">
-                        <circle cx="272" cy="32" r="22" fill="#FDE68A" opacity="0.72"/>
-                        <polygon points="35,102 105,44 175,102" fill="#9CA3AF" opacity="0.55"/>
-                        <polygon points="105,102 185,32 265,102" fill="#6B7280" opacity="0.65"/>
-                        <polygon points="195,102 260,52 325,102" fill="#9CA3AF" opacity="0.5"/>
-                        <path d="M35 104 Q115 96 185 104 T325 102" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M65 112 Q145 106 215 112 T295 110" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-                    </svg>`;
-            }
-        }
-    </script>
-
-    <!-- ===================================================================== -->
     <!-- ỨNG DỤNG CHÍNH: QUẢN LÝ SỰ KIỆN, ĐỐI CHIẾU ÂM DƯƠNG & CÁC CHẾ ĐỘ XEM -->
     <!-- ===================================================================== -->
     <script>
         const App = (function () {
-            const STORAGE_KEY = 'lich_am_su_kien_gia_dinh_v1';
+            const STORAGE_KEY = 'lich_am_su_kien_v1';
             const THEME_KEY = 'lich_am_theme_v1';
 
             const DEFAULT_CATEGORIES = [
@@ -1135,7 +1162,7 @@
                         repeatYearly: true,
                         notes: 'Chuẩn bị mâm cơm cúng trưa, hương hoa và trái cây tươi.',
                         historyLogs: [
-                            { year: currentYear - 1, note: 'Gia đình sum họp đầy đủ tại nhà thờ họ.' }
+                            { year: currentYear - 1, note: 'Đã tổ chức đầy đủ và ấm cúng.' }
                         ]
                     },
                     {
@@ -1161,7 +1188,7 @@
                         originYear: Math.max(1965, currentYear - 30),
                         isLeapMonth: false,
                         repeatYearly: true,
-                        notes: 'Chụp ảnh gia đình kỷ niệm và tặng hoa tươi.',
+                        notes: 'Chụp ảnh kỷ niệm và tặng hoa tươi.',
                         historyLogs: []
                     },
                     {
@@ -1174,7 +1201,7 @@
                         originYear: null,
                         isLeapMonth: false,
                         repeatYearly: true,
-                        notes: 'Cúng giao thừa, chúc Tết ông bà và mừng tuổi đầu năm.',
+                        notes: 'Cúng giao thừa, chúc Tết và mừng tuổi đầu năm.',
                         historyLogs: []
                     }
                 ];
@@ -1343,114 +1370,98 @@
                 });
             }
 
-            function buildBlocPageHtml(dateObj) {
-                const solarYear = dateObj.getFullYear();
-                const solarMonth = dateObj.getMonth() + 1;
-                const solarDay = dateObj.getDate();
-                const solarNumStr = String(solarDay).padStart(2, '0');
-                const dayOfWeek = dateObj.getDay();
-                const isSunday = dayOfWeek === 0;
+            function buildQuickYearToolbarHtml() {
+                const canChi = LunarEngine.getYearCanChi(state.selectedYear);
+                const start = state.yearGridBase;
+                const end = start + 11;
 
-                const lunar = LunarEngine.convertSolar2Lunar(solarDay, solarMonth, solarYear);
-                const yearCanChi = LunarEngine.getYearCanChi(lunar.year);
-                const monthCanChi = LunarEngine.getMonthCanChi(lunar.month, lunar.year);
-                const dayCanChi = LunarEngine.getDayCanChiByDate(dateObj);
-                const hoangDao = LunarEngine.getHoangDaoHours(dateObj);
-
-                const lunarStr = `${String(lunar.day).padStart(2, '0')} / ${String(lunar.month).padStart(2, '0')}${lunar.isLeap ? 'N' : ''}`;
-                const art = getDailyArtTheme(dateObj);
-                const monthNamesEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-                const weekdaysVi = ['CHỦ NHẬT', 'THỨ HAI', 'THỨ BA', 'THỨ TƯ', 'THỨ NĂM', 'THỨ SÁU', 'THỨ BẢY'];
-
-                const solarColorClass = isSunday ? 'text-[#DC2626]' : 'text-[#1D4ED8]';
-                const badgeBgClass = isSunday ? 'bg-[#DC2626]' : 'bg-[#1D4ED8]';
+                let yearGridButtons = '';
+                for (let y = start; y <= end; y++) {
+                    const isSel = y === state.selectedYear;
+                    yearGridButtons += `
+                        <button type="button" data-pick-year="${y}"
+                            class="py-2 px-1 rounded-2xl text-xs font-bold transition ${isSel
+                                ? 'bg-[#991B1B] text-white shadow-xs'
+                                : 'bg-[#FCF9F2] dark:bg-[#272320] text-[#1F2937] dark:text-[#E5E7EB] hover:bg-[#FEF3C7] dark:hover:bg-[#332718]'}">
+                            ${y}
+                        </button>
+                    `;
+                }
 
                 return `
-                    <div class="flex flex-col justify-between h-full">
-                        <!-- PHẦN TRÊN: TRANH THỦY MẶC TOÀN CHIỀU NGANG -->
-                        <div class="relative bg-gradient-to-br ${art.artBg} dark:from-[#26211D] dark:via-[#1E1B18] dark:to-[#241E1A] px-3.5 sm:px-4 pt-3 pb-2 border-b border-[#E6D9BE]/70 dark:border-[#332D29]">
-                            <div class="flex items-center justify-start mb-1.5">
-                                <span class="text-[10.5px] sm:text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] bg-white/85 dark:bg-[#2E2722] px-2.5 py-0.5 rounded-full border border-[#FDE68A]/80 dark:border-[#443B34] whitespace-nowrap overflow-hidden text-left">
-                                    ✦ ${art.name}
-                                </span>
-                            </div>
+                    <div class="mb-4 pb-3.5 border-b border-[#E6D9BE]/70 dark:border-[#332D29]">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">Năm đối chiếu:</span>
+                            <div class="relative">
+                                <button id="yearPickerToggleBtn" type="button"
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-xs sm:text-sm font-bold text-[#991B1B] dark:text-[#FBBF24] hover:border-[#B45309] transition shadow-xs whitespace-nowrap">
+                                    <span>Năm ${state.selectedYear} - ${canChi}</span>
+                                    <svg class="w-3.5 h-3.5 text-[#B45309] dark:text-[#FBBF24]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/>
+                                    </svg>
+                                </button>
 
-                            <div class="bloc-scene-wrap w-full">
-                                ${buildSceneSvg(art.scene)}
-                            </div>
-                        </div>
-
-                        <!-- DẢI BĂNG MÀU TÊN THÁNG + NĂM (DƯƠNG LỊCH & TIẾNG ANH) -->
-                        <div style="background: ${art.ribbon}; color: ${art.ribbonText};"
-                             class="bloc-ribbon-bar px-3 sm:px-4 py-2 flex items-center justify-between gap-1.5 shadow-xs overflow-hidden">
-                            <span class="bloc-ribbon-vi text-[10.5px] sm:text-xs font-extrabold tracking-tight uppercase whitespace-nowrap overflow-hidden shrink-0">
-                                THÁNG ${solarMonth} ${solarYear}
-                            </span>
-                            <span class="bloc-ribbon-en font-calligraphy text-sm sm:text-base font-bold italic whitespace-nowrap overflow-hidden">
-                                ${monthNamesEn[solarMonth - 1]} ${solarYear}
-                            </span>
-                        </div>
-
-                        <!-- PHẦN THÂN DƯỚI TỜ LỊCH: SỐ NGÀY DƯƠNG LỊCH & ÂM LỊCH -->
-                        <div class="px-4 sm:px-5 pt-3.5 pb-3.5 flex-1 flex flex-col justify-between">
-                            <div class="grid grid-cols-12 items-center gap-2">
-                                <div class="col-span-6 flex flex-col items-center justify-center border-r border-dashed border-[#E6D9BE] dark:border-[#332D29] pr-2">
-                                    <div class="bloc-solar-num text-[72px] sm:text-[82px] font-extrabold leading-none tracking-tight ${solarColorClass} select-none">
-                                        ${solarNumStr}
+                                <div id="yearPickerPopover" class="hidden absolute right-0 mt-2 w-72 bg-white dark:bg-[#221F1D] border border-[#E6D9BE] dark:border-[#38322E] rounded-3xl shadow-xl p-3.5 z-50">
+                                    <div class="flex items-center justify-between mb-2.5 px-1">
+                                        <button id="yearGridPrevBtn" type="button" class="p-1.5 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#332D29] text-xs font-medium text-[#6B7280]">◀ Trước</button>
+                                        <span class="text-xs font-bold text-[#991B1B] dark:text-[#FBBF24]">${start} – ${end}</span>
+                                        <button id="yearGridNextBtn" type="button" class="p-1.5 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#332D29] text-xs font-medium text-[#6B7280]">Sau ▶</button>
                                     </div>
+                                    <div class="grid grid-cols-3 gap-1.5">${yearGridButtons}</div>
                                 </div>
-
-                                <div class="col-span-6 flex flex-col items-center justify-center text-center pl-1">
-                                    <span class="text-[10px] font-bold tracking-widest uppercase text-[#B45309] dark:text-[#FBBF24]">
-                                        ÂM LỊCH
-                                    </span>
-                                    <div class="bloc-lunar-num text-2xl sm:text-[28px] font-extrabold text-[#B45309] dark:text-[#FBBF24] mt-0.5 leading-tight">
-                                        ${lunarStr}
-                                    </div>
-
-                                    <span class="mt-2 px-3.5 py-0.5 rounded-full ${badgeBgClass} text-white text-[10.5px] font-bold tracking-wider shadow-xs">
-                                        ${weekdaysVi[dayOfWeek]}
-                                    </span>
-
-                                    <div class="mt-2 space-y-0.5 text-[11px]">
-                                        <p class="font-bold text-[#991B1B] dark:text-[#FBBF24]">
-                                            NĂM ${yearCanChi.toUpperCase()}
-                                        </p>
-                                        <p class="text-[#4B5563] dark:text-[#D1D5DB]">
-                                            Tháng ${monthCanChi}
-                                        </p>
-                                        <p class="text-[#4B5563] dark:text-[#D1D5DB]">
-                                            Ngày ${dayCanChi}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="mt-3 pt-2 border-t border-dashed border-[#E6D9BE] dark:border-[#332D29] text-center space-y-0.5">
-                                <p class="text-[11px] sm:text-xs font-medium text-[#92400E] dark:text-[#FBBF24]">
-                                    ✨ Giờ tốt: <span class="font-semibold">${hoangDao}</span>
-                                </p>
-                                <p class="bloc-footer-swipe-hint text-[10px] text-[#9CA3AF]">
-                                    Vuốt trái tăng ngày • Vuốt phải lùi ngày
-                                </p>
                             </div>
                         </div>
                     </div>
                 `;
             }
 
+            function buildDetailedEventCardHtml(ev, options = {}) {
+                const { showDateBox = true, surfaceClass = 'bg-[#FCF9F2] hover:bg-[#FFFBEB] dark:bg-[#272320] dark:hover:bg-[#2E2925]' } = options;
+                const meta = getCategoryMeta(ev.category);
+                const st = COLOR_STYLES[meta.color] || COLOR_STYLES.crimson;
+                const dObj = new Date(ev.solarYear, ev.solarMonth - 1, ev.solarDay);
+                const weekdayName = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'][dObj.getDay()];
+
+                return `
+                    <div data-open-detail="${ev.id}" data-detail-year="${ev.solarYear}"
+                        class="cursor-pointer group flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3 p-3.5 sm:p-4 rounded-3xl ${surfaceClass} border border-[#E6D9BE]/80 dark:border-[#38322E] transition">
+                        <div class="flex items-start gap-3 min-w-0 flex-1">
+                            ${showDateBox ? `
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#38322E] flex flex-col items-center justify-center shrink-0">
+                                    <span class="text-base font-extrabold leading-none text-[#991B1B] dark:text-[#FBBF24]">${String(ev.solarDay).padStart(2, '0')}</span>
+                                    <span class="text-[10px] font-semibold text-[#6B7280] mt-0.5">${weekdayName}</span>
+                                </div>
+                            ` : ''}
+                            <div class="space-y-1 min-w-0 flex-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${st.badge}">
+                                        ${meta.icon} ${meta.label}
+                                    </span>
+                                    ${ev.yearsElapsed !== null
+                                        ? `<span class="text-[11px] font-medium text-[#6B7280]">• ${ev.yearsElapsed} năm</span>`
+                                        : (!ev.repeatYearly ? `<span class="text-[11px] font-medium text-[#6B7280]">• Sự kiện 1 lần</span>` : '')
+                                    }
+                                </div>
+                                <h4 class="text-base font-bold text-[#1F2937] dark:text-[#F3F4F6] group-hover:text-[#991B1B] dark:group-hover:text-[#FBBF24] transition leading-snug">${ev.title}</h4>
+                                ${ev.notes ? `<p class="text-xs text-[#4B5563] dark:text-[#9CA3AF] leading-relaxed">${ev.notes}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between sm:block sm:text-right shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E6D9BE]/50 dark:border-[#38322E]/60">
+                            <span class="sm:hidden text-[10.5px] text-[#6B7280] dark:text-[#9CA3AF]">Đối chiếu Âm lịch</span>
+                            <span class="inline-block px-2.5 py-1 rounded-full bg-[#FEF3C7] dark:bg-[#332718] text-[#B45309] dark:text-[#FBBF24] text-[11px] font-bold">
+                                ${ev.lunarInfoText}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }
+
             function renderAll() {
-                renderHeaderYear();
                 renderBlocCalendar();
                 renderUpcomingEvents();
                 renderCategoryFilters();
                 renderViewTabs();
                 renderCalendarView();
-            }
-
-            function renderHeaderYear() {
-                const canChi = LunarEngine.getYearCanChi(state.selectedYear);
-                document.getElementById('headerYearLabel').textContent = `Năm ${state.selectedYear} - ${canChi}`;
             }
 
             function renderBlocCalendar() {
@@ -1465,14 +1476,23 @@
                 if (!wrap) return;
                 const d = state.blocDate;
                 const today = new Date();
-                const isToday = d.getDate() === today.getDate()
+                const currentMonday = getMondayOfDate(today);
+
+                const isBlocToday = d.getDate() === today.getDate()
                     && d.getMonth() === today.getMonth()
                     && d.getFullYear() === today.getFullYear();
+                const isCurrentYear = state.selectedYear === today.getFullYear();
+                const isCurrentMonth = state.activeMonth === (today.getMonth() + 1);
+                const isCurrentWeek = state.selectedWeekStart.getDate() === currentMonday.getDate()
+                    && state.selectedWeekStart.getMonth() === currentMonday.getMonth()
+                    && state.selectedWeekStart.getFullYear() === currentMonday.getFullYear();
 
-                if (isToday) {
-                    wrap.innerHTML = `<span class="app-today-btn inline-flex items-center px-2 sm:px-3 py-1.5 rounded-full bg-[#FEF3C7] dark:bg-[#332718] border border-[#FDE68A] dark:border-[#4B3C1E] text-[#B45309] dark:text-[#FBBF24] text-[10.5px] sm:text-xs font-bold whitespace-nowrap">Hôm nay</span>`;
+                const isAllCurrent = isBlocToday && isCurrentYear && isCurrentMonth && isCurrentWeek;
+
+                if (isAllCurrent) {
+                    wrap.innerHTML = `<span class="app-today-btn inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FEF3C7] dark:bg-[#332718] border border-[#FDE68A] dark:border-[#4B3C1E] text-[#B45309] dark:text-[#FBBF24] text-[10.5px] sm:text-xs font-bold whitespace-nowrap">Hôm nay</span>`;
                 } else {
-                    wrap.innerHTML = `<button type="button" data-action="back-today" class="app-today-btn inline-flex items-center gap-0.5 px-2 sm:px-3.5 py-1.5 rounded-full bg-[#FEF3C7] hover:bg-[#FDE68A] dark:bg-[#332718] dark:hover:bg-[#453520] border border-[#F59E0B]/60 text-[#991B1B] dark:text-[#FBBF24] text-[10.5px] sm:text-xs font-bold shadow-xs transition whitespace-nowrap">↺ Về hôm nay</button>`;
+                    wrap.innerHTML = `<button type="button" data-action="back-today" class="app-today-btn inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#FEF3C7] hover:bg-[#FDE68A] dark:bg-[#332718] dark:hover:bg-[#453520] border border-[#F59E0B]/60 text-[#991B1B] dark:text-[#FBBF24] text-[10.5px] sm:text-xs font-bold shadow-xs transition whitespace-nowrap">↺ Về hôm nay</button>`;
                 }
             }
 
@@ -1533,7 +1553,7 @@
                                         ${ev.title}
                                     </span>
                                 </div>
-                                ${ev.notes ? `<p class="text-xs text-[#6B7280] dark:text-[#9CA3AF] truncate">${ev.notes}</p>` : ''}
+                                ${ev.notes ? `<p class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">${ev.notes}</p>` : ''}
                             </div>
                             <div class="text-left sm:text-right shrink-0">
                                 <div class="text-xs font-bold text-[#991B1B] dark:text-[#FBBF24]">
@@ -1609,20 +1629,24 @@
                 const todayKey = formatDateKey(new Date());
 
                 let daysHtml = '';
+                let totalWeekEvents = 0;
                 for (let i = 0; i < 7; i++) {
                     const d = addDays(start, i);
                     const key = formatDateKey(d);
-                    const lunar = LunarEngine.convertSolar2Lunar(d.getDate(), d.getMonth() + 1, d.getFullYear());
                     const dayEvents = allOccs.filter(ev => ev.dateKey === key);
+                    if (dayEvents.length === 0) continue;
+
+                    totalWeekEvents += dayEvents.length;
+                    const lunar = LunarEngine.convertSolar2Lunar(d.getDate(), d.getMonth() + 1, d.getFullYear());
                     const isToday = key === todayKey;
                     const isSun = i === 6;
 
                     daysHtml += `
-                        <div class="p-3.5 rounded-3xl border ${isToday
+                        <div class="p-3.5 sm:p-4 rounded-3xl border ${isToday
                             ? 'bg-[#FFFBEB] dark:bg-[#2E2518] border-[#F59E0B]'
                             : 'bg-[#FCF9F2] dark:bg-[#272320] border-[#E6D9BE]/80 dark:border-[#38322E]'} transition">
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2.5">
+                            <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#E6D9BE]/60 dark:border-[#38322E]">
+                                <div class="flex items-center gap-2 flex-wrap">
                                     <span class="text-xs font-bold uppercase tracking-wide ${isSun ? 'text-[#DC2626]' : 'text-[#6B7280] dark:text-[#9CA3AF]'}">${dayNames[i]}</span>
                                     <span class="text-base font-extrabold ${isSun ? 'text-[#DC2626]' : 'text-[#1F2937] dark:text-[#F3F4F6]'}">
                                         ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}
@@ -1634,24 +1658,22 @@
                                 </span>
                             </div>
 
-                            ${dayEvents.length > 0 ? `
-                                <div class="mt-2.5 space-y-1.5">
-                                    ${dayEvents.map(ev => {
-                                        const meta = getCategoryMeta(ev.category);
-                                        const st = COLOR_STYLES[meta.color] || COLOR_STYLES.crimson;
-                                        return `
-                                            <div data-open-detail="${ev.id}" data-detail-year="${ev.solarYear}"
-                                                class="cursor-pointer flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white dark:bg-[#1E1B18] border border-[#E6D9BE]/70 dark:border-[#332D29] hover:border-[#B45309] transition">
-                                                <div class="flex items-center gap-2 min-w-0 flex-1">
-                                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${st.badge}">${meta.icon} ${meta.label}</span>
-                                                    <span class="text-xs sm:text-sm font-bold truncate">${ev.title}</span>
-                                                </div>
-                                                <span class="text-[11px] text-[#6B7280] shrink-0">Chi tiết ›</span>
-                                            </div>
-                                        `;
-                                    }).join('')}
-                                </div>
-                            ` : `<p class="mt-1.5 text-[11px] text-[#9CA3AF]">Không có sự kiện</p>`}
+                            <div class="space-y-2.5">
+                                ${dayEvents.map(ev => buildDetailedEventCardHtml(ev, {
+                                    showDateBox: false,
+                                    surfaceClass: 'bg-white hover:bg-[#FFFBEB] dark:bg-[#1E1B18] dark:hover:bg-[#2E2925]'
+                                })).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if (!daysHtml) {
+                    daysHtml = `
+                        <div class="text-center py-8 px-4 rounded-3xl bg-[#FCF9F2] dark:bg-[#272320] border border-dashed border-[#E6D9BE] dark:border-[#38322E]">
+                            <p class="text-xs sm:text-sm text-[#6B7280] dark:text-[#9CA3AF]">
+                                Không có sự kiện nào trong tuần này.
+                            </p>
                         </div>
                     `;
                 }
@@ -1661,77 +1683,36 @@
                         <button type="button" id="weekPrevBtn" class="w-9 h-9 rounded-full border border-[#E6D9BE] dark:border-[#38322E] flex items-center justify-center hover:bg-[#F7F1E5] dark:hover:bg-[#272320] text-sm font-bold">◀</button>
                         <div class="text-center">
                             <h3 class="font-heading text-base sm:text-lg font-bold text-[#991B1B] dark:text-[#FBBF24]">Lịch Tuần</h3>
-                            <p class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">${labelRange}</p>
+                            <p class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">${labelRange} • ${totalWeekEvents} sự kiện</p>
                         </div>
                         <button type="button" id="weekNextBtn" class="w-9 h-9 rounded-full border border-[#E6D9BE] dark:border-[#38322E] flex items-center justify-center hover:bg-[#F7F1E5] dark:hover:bg-[#272320] text-sm font-bold">▶</button>
                     </div>
-                    <div class="space-y-2.5">${daysHtml}</div>
+                    <div class="space-y-3">${daysHtml}</div>
                 `;
             }
 
             function renderMonthView(container) {
                 const yr = state.selectedYear;
                 const mo = state.activeMonth;
-                const yearCanChi = LunarEngine.getYearCanChi(yr);
-
                 const occs = getFilteredOccurrencesForYear(yr)
                     .filter(ev => ev.solarMonth === mo)
                     .sort((a, b) => a.solarDay - b.solarDay);
 
-                let listHtml = '';
-                if (occs.length === 0) {
-                    listHtml = `
-                        <div class="text-center py-10 px-4 rounded-3xl bg-[#FCF9F2] dark:bg-[#272320] border border-dashed border-[#E6D9BE] dark:border-[#38322E]">
-                            <p class="text-sm text-[#6B7280] dark:text-[#9CA3AF]">
-                                Không có sự kiện nào trong Tháng ${mo}/${yr} khớp với bộ lọc hiện tại.
-                            </p>
-                        </div>
-                    `;
-                } else {
-                    listHtml = occs.map(ev => {
-                        const meta = getCategoryMeta(ev.category);
-                        const st = COLOR_STYLES[meta.color] || COLOR_STYLES.crimson;
-                        const dObj = new Date(ev.solarYear, ev.solarMonth - 1, ev.solarDay);
-                        const weekdayName = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'][dObj.getDay()];
-                        return `
-                            <div data-open-detail="${ev.id}" data-detail-year="${ev.solarYear}"
-                                class="cursor-pointer group flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3 p-3.5 sm:p-4 rounded-3xl bg-[#FCF9F2] hover:bg-[#FFFBEB] dark:bg-[#272320] dark:hover:bg-[#2E2925] border border-[#E6D9BE]/80 dark:border-[#38322E] transition">
-                                <div class="flex items-start gap-3 min-w-0 flex-1">
-                                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#38322E] flex flex-col items-center justify-center shrink-0">
-                                        <span class="text-base font-extrabold leading-none text-[#991B1B] dark:text-[#FBBF24]">${String(ev.solarDay).padStart(2, '0')}</span>
-                                        <span class="text-[10px] font-semibold text-[#6B7280] mt-0.5">${weekdayName}</span>
-                                    </div>
-                                    <div class="space-y-1 min-w-0 flex-1">
-                                        <div class="flex items-center gap-2 flex-wrap">
-                                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${st.badge}">
-                                                ${meta.icon} ${meta.label}
-                                            </span>
-                                            ${ev.yearsElapsed !== null
-                                                ? `<span class="text-[11px] font-medium text-[#6B7280]">• ${ev.yearsElapsed} năm</span>`
-                                                : (!ev.repeatYearly ? `<span class="text-[11px] font-medium text-[#6B7280]">• Sự kiện 1 lần</span>` : '')
-                                            }
-                                        </div>
-                                        <h4 class="text-base font-bold text-[#1F2937] dark:text-[#F3F4F6] group-hover:text-[#991B1B] dark:group-hover:text-[#FBBF24] transition">${ev.title}</h4>
-                                        ${ev.notes ? `<p class="text-xs text-[#4B5563] dark:text-[#9CA3AF] leading-relaxed">${ev.notes}</p>` : ''}
-                                    </div>
-                                </div>
-                                <div class="flex items-center justify-between sm:block sm:text-right shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E6D9BE]/50 dark:border-[#38322E]/60">
-                                    <span class="sm:hidden text-[10.5px] text-[#6B7280] dark:text-[#9CA3AF]">Đối chiếu Âm lịch</span>
-                                    <span class="inline-block px-2.5 py-1 rounded-full bg-[#FEF3C7] dark:bg-[#332718] text-[#B45309] dark:text-[#FBBF24] text-[11px] font-bold">
-                                        ${ev.lunarInfoText}
-                                    </span>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
-                }
+                const listHtml = occs.length === 0
+                    ? `<div class="text-center py-8 px-4 rounded-3xl bg-[#FCF9F2] dark:bg-[#272320] border border-dashed border-[#E6D9BE] dark:border-[#38322E]">
+                        <p class="text-xs sm:text-sm text-[#6B7280] dark:text-[#9CA3AF]">
+                            Không có sự kiện nào trong Tháng ${mo}/${yr} khớp với bộ lọc hiện tại.
+                        </p>
+                       </div>`
+                    : occs.map(ev => buildDetailedEventCardHtml(ev, { showDateBox: true })).join('');
 
                 container.innerHTML = `
+                    ${buildQuickYearToolbarHtml()}
                     <div class="flex items-center justify-between gap-2 mb-5">
                         <button type="button" id="monthPrevBtn" class="w-9 h-9 rounded-full border border-[#E6D9BE] dark:border-[#38322E] flex items-center justify-center hover:bg-[#F7F1E5] dark:hover:bg-[#272320] text-sm font-bold">◀</button>
                         <div class="text-center">
                             <h3 class="font-heading text-base sm:text-xl font-bold text-[#991B1B] dark:text-[#FBBF24]">
-                                Tháng ${mo} Năm ${yr} (${yearCanChi})
+                                Tháng ${mo}
                             </h3>
                             <p class="text-xs text-[#6B7280] dark:text-[#9CA3AF] mt-0.5">${occs.length} sự kiện trong tháng</p>
                         </div>
@@ -1747,49 +1728,51 @@
                 const allOccs = getFilteredOccurrencesForYear(yr);
 
                 let monthsCards = '';
+                let activeMonthsCount = 0;
                 for (let m = 1; m <= 12; m++) {
                     const mOccs = allOccs
                         .filter(ev => ev.solarMonth === m)
                         .sort((a, b) => a.solarDay - b.solarDay);
+                    if (mOccs.length === 0) continue;
 
+                    activeMonthsCount++;
                     monthsCards += `
-                        <div data-jump-month="${m}"
-                            class="cursor-pointer p-3.5 rounded-3xl bg-[#FCF9F2] hover:bg-[#FFFBEB] dark:bg-[#272320] dark:hover:bg-[#2E2925] border border-[#E6D9BE]/80 dark:border-[#38322E] transition flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between pb-2 mb-2 border-b border-[#E6D9BE]/60 dark:border-[#38322E]">
-                                    <span class="font-heading text-xs sm:text-sm font-bold text-[#991B1B] dark:text-[#FBBF24]">Tháng ${m}</span>
-                                    <span class="text-[11px] font-semibold text-[#6B7280]">${mOccs.length} sự kiện</span>
-                                </div>
-                                ${mOccs.length === 0
-                                    ? `<p class="text-[11px] text-[#9CA3AF] py-2">Chưa có sự kiện</p>`
-                                    : `<ul class="space-y-1.5">
-                                        ${mOccs.slice(0, 4).map(ev => {
-                                            const meta = getCategoryMeta(ev.category);
-                                            return `
-                                                <li class="text-xs flex items-center justify-between gap-1.5">
-                                                    <span class="truncate font-medium">${meta.icon} ${ev.title}</span>
-                                                    <span class="text-[11px] font-bold text-[#B45309] dark:text-[#FBBF24] shrink-0">${String(ev.solarDay).padStart(2, '0')}/${String(ev.solarMonth).padStart(2, '0')}</span>
-                                                </li>
-                                            `;
-                                        }).join('')}
-                                        ${mOccs.length > 4 ? `<li class="text-[11px] text-[#6B7280] font-medium">+ ${mOccs.length - 4} sự kiện khác...</li>` : ''}
-                                    </ul>`
-                                }
+                        <div class="p-3.5 sm:p-4 rounded-3xl bg-[#FCF9F2]/70 dark:bg-[#272320]/70 border border-[#E6D9BE]/80 dark:border-[#38322E]">
+                            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-[#E6D9BE]/70 dark:border-[#38322E]">
+                                <button type="button" data-jump-month="${m}"
+                                    class="font-heading text-sm sm:text-base font-bold text-[#991B1B] dark:text-[#FBBF24] hover:underline text-left">
+                                    Tháng ${m}/${yr}
+                                </button>
+                                <span class="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#38322E] text-[11px] font-semibold text-[#6B7280]">
+                                    ${mOccs.length} sự kiện
+                                </span>
+                            </div>
+                            <div class="space-y-2.5">
+                                ${mOccs.map(ev => buildDetailedEventCardHtml(ev, {
+                                    showDateBox: true,
+                                    surfaceClass: 'bg-white hover:bg-[#FFFBEB] dark:bg-[#1E1B18] dark:hover:bg-[#2E2925]'
+                                })).join('')}
                             </div>
                         </div>
                     `;
                 }
 
                 container.innerHTML = `
+                    ${buildQuickYearToolbarHtml()}
                     <div class="text-center mb-5">
                         <h3 class="font-heading text-lg sm:text-xl font-bold text-[#991B1B] dark:text-[#FBBF24]">
                             Tổng Hợp Sự Kiện Năm ${yr} (${yearCanChi})
                         </h3>
                         <p class="text-xs text-[#6B7280] dark:text-[#9CA3AF] mt-0.5">
-                            Tổng cộng ${allOccs.length} sự kiện • Chạm vào từng tháng để xem chi tiết
+                            ${allOccs.length} sự kiện trong ${activeMonthsCount} tháng • Chạm vào từng sự kiện để xem chi tiết
                         </p>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${monthsCards}</div>
+                    ${monthsCards
+                        ? `<div class="space-y-4">${monthsCards}</div>`
+                        : `<div class="text-center py-10 px-4 rounded-3xl bg-[#FCF9F2] dark:bg-[#272320] border border-dashed border-[#E6D9BE] dark:border-[#38322E]">
+                            <p class="text-sm text-[#6B7280] dark:text-[#9CA3AF]">Không có sự kiện nào trong năm ${yr} khớp với bộ lọc hiện tại.</p>
+                           </div>`
+                    }
                 `;
             }
 
@@ -1853,10 +1836,11 @@
                     .filter(ev => ev.dateKey === state.selectedGridDateStr);
 
                 container.innerHTML = `
+                    ${buildQuickYearToolbarHtml()}
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <button type="button" id="monthPrevBtn" class="w-9 h-9 rounded-full border border-[#E6D9BE] dark:border-[#38322E] flex items-center justify-center hover:bg-[#F7F1E5] dark:hover:bg-[#272320] text-sm font-bold">◀</button>
                         <h3 class="font-heading text-base sm:text-lg font-bold text-[#991B1B] dark:text-[#FBBF24]">
-                            Lưới Lịch Tháng ${mo}/${yr}
+                            Tháng ${mo}
                         </h3>
                         <button type="button" id="monthNextBtn" class="w-9 h-9 rounded-full border border-[#E6D9BE] dark:border-[#38322E] flex items-center justify-center hover:bg-[#F7F1E5] dark:hover:bg-[#272320] text-sm font-bold">▶</button>
                     </div>
@@ -1868,57 +1852,22 @@
                     <div class="grid grid-cols-7 gap-1 sm:gap-1.5">${cellsHtml}</div>
 
                     <div class="mt-4 pt-3.5 border-t border-dashed border-[#E6D9BE] dark:border-[#332D29]">
-                        <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
                             <span class="text-xs font-bold text-[#991B1B] dark:text-[#FBBF24]">
                                 Ngày ${String(selectedDateObj.getDate()).padStart(2, '0')}/${String(selectedDateObj.getMonth() + 1).padStart(2, '0')}/${selectedDateObj.getFullYear()} • Âm lịch ${String(selectedLunar.day).padStart(2, '0')}/${String(selectedLunar.month).padStart(2, '0')}${selectedLunar.isLeap ? 'N' : ''}
                             </span>
-                            <button type="button" id="quickAddForSelectedDayBtn" class="text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] hover:underline">
+                            <button type="button" id="quickAddForSelectedDayBtn" class="text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] hover:underline shrink-0">
                                 + Thêm vào ngày này
                             </button>
                         </div>
                         ${selectedEvents.length === 0
                             ? `<p class="text-xs text-[#9CA3AF]">Không có sự kiện nào trong ngày này.</p>`
-                            : `<div class="space-y-1.5">
-                                ${selectedEvents.map(ev => {
-                                    const meta = getCategoryMeta(ev.category);
-                                    const st = COLOR_STYLES[meta.color] || COLOR_STYLES.crimson;
-                                    return `
-                                        <div data-open-detail="${ev.id}" data-detail-year="${ev.solarYear}"
-                                            class="cursor-pointer flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE]/80 dark:border-[#38322E] hover:border-[#B45309] transition">
-                                            <div class="flex items-center gap-2 min-w-0 flex-1">
-                                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${st.badge}">${meta.icon} ${meta.label}</span>
-                                                <span class="text-xs sm:text-sm font-bold truncate">${ev.title}</span>
-                                            </div>
-                                            <span class="text-[11px] text-[#6B7280] shrink-0">Xem ›</span>
-                                        </div>
-                                    `;
-                                }).join('')}
+                            : `<div class="space-y-2.5">
+                                ${selectedEvents.map(ev => buildDetailedEventCardHtml(ev, { showDateBox: false })).join('')}
                             </div>`
                         }
                     </div>
                 `;
-            }
-
-            function renderYearPickerGrid() {
-                const grid = document.getElementById('yearPickerGrid');
-                const rangeLabel = document.getElementById('yearGridRangeLabel');
-                const start = state.yearGridBase;
-                const end = start + 11;
-                rangeLabel.textContent = `${start} – ${end}`;
-
-                let html = '';
-                for (let y = start; y <= end; y++) {
-                    const isSel = y === state.selectedYear;
-                    html += `
-                        <button type="button" data-pick-year="${y}"
-                            class="py-2 px-1 rounded-2xl text-xs font-bold transition ${isSel
-                                ? 'bg-[#991B1B] text-white shadow-xs'
-                                : 'bg-[#FCF9F2] dark:bg-[#272320] text-[#1F2937] dark:text-[#E5E7EB] hover:bg-[#FEF3C7] dark:hover:bg-[#332718]'}">
-                            ${y}
-                        </button>
-                    `;
-                }
-                grid.innerHTML = html;
             }
 
             function bindBlocSwipeEvents() {
@@ -2197,22 +2146,22 @@
 
                 document.getElementById('detailEventBody').innerHTML = `
                     <div class="p-3.5 rounded-3xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE]/80 dark:border-[#38322E] space-y-1.5">
-                        <div class="flex justify-between text-xs">
-                            <span class="text-[#6B7280]">Lịch gốc:</span>
-                            <span class="font-bold text-[#B45309] dark:text-[#FBBF24]">${lunarFormatted}</span>
+                        <div class="flex justify-between gap-2 text-xs">
+                            <span class="text-[#6B7280] shrink-0">Lịch gốc:</span>
+                            <span class="font-bold text-[#B45309] dark:text-[#FBBF24] text-right">${lunarFormatted}</span>
                         </div>
-                        <div class="flex justify-between text-xs">
-                            <span class="text-[#6B7280]">Ngày Dương năm ${yr}:</span>
-                            <span class="font-bold text-[#991B1B] dark:text-[#FBBF24]">${solarFormatted}</span>
+                        <div class="flex justify-between gap-2 text-xs">
+                            <span class="text-[#6B7280] shrink-0">Ngày Dương năm ${yr}:</span>
+                            <span class="font-bold text-[#991B1B] dark:text-[#FBBF24] text-right">${solarFormatted}</span>
                         </div>
-                        <div class="flex justify-between text-xs">
-                            <span class="text-[#6B7280]">Chu kỳ lặp:</span>
-                            <span class="font-semibold">${ev.repeatYearly !== false ? '🔁 Lặp lại hằng năm' : '📌 Sự kiện 1 lần'}</span>
+                        <div class="flex justify-between gap-2 text-xs">
+                            <span class="text-[#6B7280] shrink-0">Chu kỳ lặp:</span>
+                            <span class="font-semibold text-right">${ev.repeatYearly !== false ? '🔁 Lặp lại hằng năm' : '📌 Sự kiện 1 lần'}</span>
                         </div>
                         ${ev.originYear ? `
-                            <div class="flex justify-between text-xs">
-                                <span class="text-[#6B7280]">Năm gốc:</span>
-                                <span class="font-semibold">${ev.originYear}${occ && occ.yearsElapsed !== null ? ` (Kỷ niệm ${occ.yearsElapsed} năm)` : ''}</span>
+                            <div class="flex justify-between gap-2 text-xs">
+                                <span class="text-[#6B7280] shrink-0">Năm gốc:</span>
+                                <span class="font-semibold text-right">${ev.originYear}${occ && occ.yearsElapsed !== null ? ` (Kỷ niệm ${occ.yearsElapsed} năm)` : ''}</span>
                             </div>
                         ` : ''}
                     </div>
@@ -2231,22 +2180,22 @@
                                 ? `<p class="text-xs text-[#9CA3AF]">Chưa có ghi chép nhật ký nào.</p>`
                                 : logs.map((lg, i) => `
                                     <div class="flex items-start justify-between gap-2 p-3 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE]/70 dark:border-[#38322E] text-xs">
-                                        <div>
+                                        <div class="min-w-0 flex-1">
                                             <span class="font-bold text-[#991B1B] dark:text-[#FBBF24]">Năm ${lg.year}:</span>
                                             <span class="text-[#374151] dark:text-[#D1D5DB] ml-1">${lg.note}</span>
                                         </div>
-                                        <button type="button" data-delete-log-idx="${i}" class="text-[#9CA3AF] hover:text-[#DC2626] font-bold px-1">✕</button>
+                                        <button type="button" data-delete-log-idx="${i}" class="text-[#9CA3AF] hover:text-[#DC2626] font-bold px-1 shrink-0">✕</button>
                                     </div>
                                 `).join('')
                             }
                         </div>
 
-                        <form id="addHistoryLogForm" class="flex gap-2">
+                        <form id="addHistoryLogForm" class="flex gap-1.5 min-w-0">
                             <input id="logYearInput" type="number" min="1900" max="2100" value="${yr}"
-                                class="w-20 px-2.5 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-xs font-semibold" />
-                            <input id="logNoteInput" type="text" required placeholder="Ghi nhanh kỷ niệm / chuẩn bị năm nay..."
-                                class="flex-1 px-3 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-xs focus:outline-none focus:border-[#B45309]" />
-                            <button type="submit" class="px-3.5 py-2 rounded-2xl bg-[#991B1B] text-white text-xs font-semibold shrink-0">Lưu</button>
+                                class="w-16 sm:w-20 px-2 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-xs font-semibold shrink-0" />
+                            <input id="logNoteInput" type="text" required placeholder="Ghi nhanh kỷ niệm..."
+                                class="flex-1 min-w-0 px-3 py-2 rounded-2xl bg-[#FCF9F2] dark:bg-[#272320] border border-[#E6D9BE] dark:border-[#38322E] text-xs focus:outline-none focus:border-[#B45309]" />
+                            <button type="submit" class="px-3 py-2 rounded-2xl bg-[#991B1B] text-white text-xs font-semibold shrink-0">Lưu</button>
                         </form>
                     </div>
                 `;
@@ -2321,49 +2270,56 @@
                         const now = new Date();
                         state.blocDate = now;
                         state.selectedYear = now.getFullYear();
+                        state.yearGridBase = Math.floor(now.getFullYear() / 12) * 12;
                         state.activeMonth = now.getMonth() + 1;
                         state.selectedWeekStart = getMondayOfDate(now);
                         state.selectedGridDateStr = formatDateKey(now);
                         renderAll();
                         showToast('Đã quay về ngày hôm nay');
+                        return;
                     }
-                });
 
-                const yearBtn = document.getElementById('yearPickerToggleBtn');
-                const yearPopover = document.getElementById('yearPickerPopover');
-                yearBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    state.yearGridBase = Math.floor(state.selectedYear / 12) * 12;
-                    renderYearPickerGrid();
-                    yearPopover.classList.toggle('hidden');
-                });
+                    const yearToggle = e.target.closest('#yearPickerToggleBtn');
+                    if (yearToggle) {
+                        e.stopPropagation();
+                        const pop = document.getElementById('yearPickerPopover');
+                        if (pop) pop.classList.toggle('hidden');
+                        return;
+                    }
 
-                document.getElementById('yearGridPrevBtn').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    state.yearGridBase -= 12;
-                    renderYearPickerGrid();
-                });
+                    if (e.target.closest('#yearGridPrevBtn')) {
+                        e.stopPropagation();
+                        state.yearGridBase -= 12;
+                        renderCalendarView();
+                        const pop = document.getElementById('yearPickerPopover');
+                        if (pop) pop.classList.remove('hidden');
+                        return;
+                    }
 
-                document.getElementById('yearGridNextBtn').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    state.yearGridBase += 12;
-                    renderYearPickerGrid();
-                });
+                    if (e.target.closest('#yearGridNextBtn')) {
+                        e.stopPropagation();
+                        state.yearGridBase += 12;
+                        renderCalendarView();
+                        const pop = document.getElementById('yearPickerPopover');
+                        if (pop) pop.classList.remove('hidden');
+                        return;
+                    }
 
-                document.getElementById('yearPickerGrid').addEventListener('click', (e) => {
-                    const btn = e.target.closest('[data-pick-year]');
-                    if (!btn) return;
-                    const yr = Number(btn.dataset.pickYear);
-                    state.selectedYear = yr;
-                    state.blocDate = new Date(yr, state.blocDate.getMonth(), Math.min(state.blocDate.getDate(), new Date(yr, state.blocDate.getMonth() + 1, 0).getDate()));
-                    state.selectedWeekStart = getMondayOfDate(new Date(yr, state.activeMonth - 1, 1));
-                    yearPopover.classList.add('hidden');
-                    renderAll();
-                });
+                    const pickYearBtn = e.target.closest('[data-pick-year]');
+                    if (pickYearBtn) {
+                        const yr = Number(pickYearBtn.dataset.pickYear);
+                        state.selectedYear = yr;
+                        state.yearGridBase = Math.floor(yr / 12) * 12;
+                        state.blocDate = new Date(yr, state.blocDate.getMonth(), Math.min(state.blocDate.getDate(), new Date(yr, state.blocDate.getMonth() + 1, 0).getDate()));
+                        state.selectedWeekStart = getMondayOfDate(new Date(yr, state.activeMonth - 1, 1));
+                        state.selectedGridDateStr = `${yr}-${String(state.activeMonth).padStart(2, '0')}-01`;
+                        renderAll();
+                        return;
+                    }
 
-                document.addEventListener('click', (e) => {
-                    if (!yearPopover.contains(e.target) && !yearBtn.contains(e.target)) {
-                        yearPopover.classList.add('hidden');
+                    const pop = document.getElementById('yearPickerPopover');
+                    if (pop && !pop.contains(e.target)) {
+                        pop.classList.add('hidden');
                     }
                 });
 
@@ -2402,37 +2358,43 @@
                         if (state.activeMonth === 1) {
                             state.activeMonth = 12;
                             state.selectedYear -= 1;
-                            renderHeaderYear();
+                            state.yearGridBase = Math.floor(state.selectedYear / 12) * 12;
                         } else {
                             state.activeMonth -= 1;
                         }
                         state.selectedGridDateStr = `${state.selectedYear}-${String(state.activeMonth).padStart(2, '0')}-01`;
                         renderCalendarView();
+                        renderHeaderTodayStatus();
                     } else if (e.target.id === 'monthNextBtn') {
                         if (state.activeMonth === 12) {
                             state.activeMonth = 1;
                             state.selectedYear += 1;
-                            renderHeaderYear();
+                            state.yearGridBase = Math.floor(state.selectedYear / 12) * 12;
                         } else {
                             state.activeMonth += 1;
                         }
                         state.selectedGridDateStr = `${state.selectedYear}-${String(state.activeMonth).padStart(2, '0')}-01`;
                         renderCalendarView();
+                        renderHeaderTodayStatus();
                     } else if (e.target.id === 'weekPrevBtn') {
                         state.selectedWeekStart = addDays(state.selectedWeekStart, -7);
                         renderCalendarView();
+                        renderHeaderTodayStatus();
                     } else if (e.target.id === 'weekNextBtn') {
                         state.selectedWeekStart = addDays(state.selectedWeekStart, 7);
                         renderCalendarView();
+                        renderHeaderTodayStatus();
                     } else if (e.target.closest('[data-jump-month]')) {
                         const m = Number(e.target.closest('[data-jump-month]').dataset.jumpMonth);
                         state.activeMonth = m;
                         state.viewMode = 'month';
                         renderViewTabs();
                         renderCalendarView();
+                        renderHeaderTodayStatus();
                     } else if (e.target.closest('[data-grid-date]')) {
                         state.selectedGridDateStr = e.target.closest('[data-grid-date]').dataset.gridDate;
                         renderCalendarView();
+                        renderHeaderTodayStatus();
                     } else if (e.target.id === 'quickAddForSelectedDayBtn') {
                         openEventModal(null, parseDateKey(state.selectedGridDateStr));
                     } else if (e.target.closest('[data-open-detail]')) {
@@ -2582,6 +2544,73 @@
             }
 
             return { init };
+        })();
+
+        (function setupAppIconAndManifest() {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                // Nền đỏ son bo góc chuẩn biểu tượng ứng dụng
+                const grad = ctx.createLinearGradient(0, 0, 512, 512);
+                grad.addColorStop(0, '#B91C1C');
+                grad.addColorStop(1, '#7F1D1D');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.roundRect(0, 0, 512, 512, 112);
+                ctx.fill();
+
+                // Viền chỉ vàng kim tinh tế
+                ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
+                ctx.lineWidth = 10;
+                ctx.beginPath();
+                ctx.roundRect(24, 24, 464, 464, 94);
+                ctx.stroke();
+
+                // Biểu tượng vầng trăng khuyết vàng ấm
+                ctx.save();
+                ctx.fillStyle = '#FDE68A';
+                ctx.beginPath();
+                ctx.arc(248, 266, 126, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(304, 210, 112, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // Ngôi sao nhỏ điểm nhấn
+                ctx.fillStyle = '#FBBF24';
+                ctx.beginPath();
+                ctx.arc(348, 166, 16, 0, Math.PI * 2);
+                ctx.fill();
+
+                const pngUrl = canvas.toDataURL('image/png');
+                const appleIcon = document.getElementById('appleTouchIcon');
+                if (appleIcon) appleIcon.href = pngUrl;
+
+                const manifestObj = {
+                    name: 'Lịch Âm & Sự Kiện',
+                    short_name: 'Lịch Âm',
+                    description: 'Đối chiếu Âm – Dương chuẩn Việt Nam & Quản lý Sự Kiện',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#FCF9F2',
+                    theme_color: '#991B1B',
+                    icons: [
+                        { src: pngUrl, sizes: '192x192', type: 'image/png' },
+                        { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestLink = document.getElementById('appManifestLink');
+                if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+            } catch (e) {
+                console.warn('Không thể khởi tạo manifest biểu tượng ứng dụng:', e);
+            }
         })();
 
         document.addEventListener('DOMContentLoaded', () => App.init());

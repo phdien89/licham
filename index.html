@@ -404,11 +404,11 @@
 
                     <!-- XẤP GIẤY LỊCH BLOC (HỖ TRỢ TRƯỢT NGANG QUA LẠI ĐỔI NGÀY) -->
                     <div id="blocBookStack" class="bloc-paper-round relative overflow-hidden rounded-[28px] bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] shadow-soft cursor-grab active:cursor-grabbing w-full">
-                        <!-- Lớp trang ngày mới nằm cố định phía dưới khi trượt -->
-                        <div id="blocUnderPage" class="hidden absolute inset-0 z-0 flex-col justify-between bg-white dark:bg-[#1E1B18] w-full h-full pointer-events-none"></div>
+                        <!-- Lớp trang ngày mới trượt nối tiếp mượt mà cùng chiều ngón tay -->
+                        <div id="blocUnderPage" class="hidden absolute inset-0 z-10 bg-white dark:bg-[#1E1B18] w-full h-full pointer-events-none will-change-transform"></div>
 
-                        <!-- Tờ lịch hiện tại ở lớp trên có hiệu ứng trượt mượt mà -->
-                        <div id="blocPaperInner" class="relative z-10 bg-white dark:bg-[#1E1B18] w-full will-change-transform"></div>
+                        <!-- Tờ lịch hiện tại -->
+                        <div id="blocPaperInner" class="relative z-20 bg-white dark:bg-[#1E1B18] w-full will-change-transform"></div>
                     </div>
 
                     <!-- Hoa văn sóng nước nhũ vàng ở đáy khánh lịch (Chỉ hiện khi màn hình ngang) -->
@@ -1432,7 +1432,7 @@
             },
 
             /* =============================================================== */
-            /* HIỆU ỨNG TRƯỢT CHỈ ÁP DỤNG TRÊN TỜ LỊCH NGÀY & ĐỒNG BỘ CÓ CHỌN LỌC */
+            /* HIỆU ỨNG TRƯỢT NỐI TIẾP 2 TRANG MƯỢT MÀ ĐÚNG CHIỀU NGÓN TAY     */
             /* =============================================================== */
             bindBlocSwipeEvents() {
                 const stack = document.getElementById('blocBookStack');
@@ -1444,55 +1444,70 @@
                 let isAnimating = false;
                 let startX = 0;
                 let startY = 0;
+                let startTime = 0;
                 let currentDx = 0;
                 let directionLocked = null;
                 let previewDelta = 0;
 
-                const resetDragVisuals = (animateBack = false) => {
-                    if (animateBack) {
-                        paper.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease';
-                    } else {
-                        paper.style.transition = 'none';
+                const cleanupLayers = () => {
+                    paper.style.transition = 'none';
+                    paper.style.transform = 'translate3d(0, 0, 0)';
+                    underPage.style.transition = 'none';
+                    underPage.style.transform = 'translate3d(0, 0, 0)';
+                    underPage.classList.add('hidden');
+                    underPage.innerHTML = '';
+                    previewDelta = 0;
+                };
+
+                const snapBack = () => {
+                    isAnimating = true;
+                    const width = stack.offsetWidth || 380;
+                    const ease = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
+                    paper.style.transition = ease;
+                    paper.style.transform = 'translate3d(0, 0, 0)';
+
+                    if (previewDelta !== 0) {
+                        const restingX = previewDelta === 1 ? width : -width;
+                        underPage.style.transition = ease;
+                        underPage.style.transform = `translate3d(${restingX}px, 0, 0)`;
                     }
-                    paper.style.transform = 'translateX(0px)';
-                    paper.style.opacity = '1';
 
                     setTimeout(() => {
-                        if (!isDragging && !isAnimating) {
-                            underPage.classList.add('hidden');
-                            underPage.innerHTML = '';
-                            previewDelta = 0;
-                        }
-                    }, animateBack ? 260 : 0);
+                        cleanupLayers();
+                        isAnimating = false;
+                    }, 245);
                 };
 
                 const completeSlide = (delta) => {
                     isAnimating = true;
                     const width = stack.offsetWidth || 380;
-                    const exitX = delta > 0 ? width : -width;
+                    // Vuốt trái (delta = +1) -> trang cũ thoát sang trái (-width), trang mới trượt từ +width về 0
+                    // Vuốt phải (delta = -1) -> trang cũ thoát sang phải (+width), trang mới trượt từ -width về 0
+                    const exitX = delta === 1 ? -width : width;
+                    const enterFromX = delta === 1 ? width : -width;
 
                     if (previewDelta !== delta) {
                         const d = this.state.blocDate;
                         const targetDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() + delta);
                         underPage.innerHTML = buildBlocPageHtml(targetDate);
+                        underPage.style.transition = 'none';
+                        underPage.style.transform = `translate3d(${enterFromX}px, 0, 0)`;
                         underPage.classList.remove('hidden');
-                        underPage.classList.add('flex');
+                        void underPage.offsetWidth;
                     }
 
-                    paper.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease';
-                    paper.style.transform = `translateX(${exitX}px)`;
-                    paper.style.opacity = '0.25';
+                    const ease = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
+                    paper.style.transition = ease;
+                    paper.style.transform = `translate3d(${exitX}px, 0, 0)`;
+
+                    underPage.style.transition = ease;
+                    underPage.style.transform = 'translate3d(0, 0, 0)';
 
                     setTimeout(() => {
                         this.stepBlocDay(delta);
-                        paper.style.transition = 'none';
-                        paper.style.transform = 'translateX(0px)';
-                        paper.style.opacity = '1';
-                        underPage.classList.add('hidden');
-                        underPage.innerHTML = '';
-                        previewDelta = 0;
+                        cleanupLayers();
                         isAnimating = false;
-                    }, 240);
+                    }, 245);
                 };
 
                 const onStart = (clientX, clientY, target) => {
@@ -1501,10 +1516,12 @@
                     isDragging = true;
                     startX = clientX;
                     startY = clientY;
+                    startTime = Date.now();
                     currentDx = 0;
                     directionLocked = null;
                     previewDelta = 0;
                     paper.style.transition = 'none';
+                    underPage.style.transition = 'none';
                 };
 
                 const onMove = (clientX, clientY, eventObj) => {
@@ -1513,7 +1530,7 @@
                     const dy = clientY - startY;
 
                     if (!directionLocked) {
-                        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+                        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
                         directionLocked = Math.abs(dx) >= Math.abs(dy) ? 'horizontal' : 'vertical';
                     }
 
@@ -1525,35 +1542,36 @@
                     if (eventObj && eventObj.cancelable) eventObj.preventDefault();
                     currentDx = dx;
 
-                    // Vuốt qua trái (dx < 0) => tiến ngày (+1); Vuốt qua phải (dx > 0) => lùi ngày (-1)
+                    // Vuốt trái (dx < 0) => tiến ngày (+1); Vuốt phải (dx > 0) => lùi ngày (-1)
                     const delta = dx < 0 ? 1 : -1;
+                    const width = stack.offsetWidth || 380;
+
                     if (previewDelta !== delta) {
                         previewDelta = delta;
                         const d = this.state.blocDate;
                         const nextPreviewDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() + delta);
                         underPage.innerHTML = buildBlocPageHtml(nextPreviewDate);
                         underPage.classList.remove('hidden');
-                        underPage.classList.add('flex');
                     }
 
-                    const width = stack.offsetWidth || 380;
-                    const ratio = Math.min(1, Math.abs(dx) / width);
-                    paper.style.transform = `translateX(${dx}px)`;
-                    paper.style.opacity = String(1 - ratio * 0.35);
+                    const underX = (delta === 1 ? width : -width) + dx;
+                    paper.style.transform = `translate3d(${dx}px, 0, 0)`;
+                    underPage.style.transform = `translate3d(${underX}px, 0, 0)`;
                 };
 
                 const onEnd = () => {
                     if (!isDragging || isAnimating) return;
                     isDragging = false;
                     if (directionLocked !== 'horizontal') {
-                        resetDragVisuals(false);
+                        cleanupLayers();
                         return;
                     }
-                    if (Math.abs(currentDx) > 55) {
-                        // Vuốt trái (< 0) -> tiến (+1 ngày); Vuốt phải (> 0) -> lùi (-1 ngày)
+                    const elapsed = Math.max(1, Date.now() - startTime);
+                    const velocity = Math.abs(currentDx) / elapsed;
+                    if (Math.abs(currentDx) > 38 || (Math.abs(currentDx) > 18 && velocity > 0.35)) {
                         completeSlide(currentDx < 0 ? 1 : -1);
                     } else {
-                        resetDragVisuals(true);
+                        snapBack();
                     }
                 };
 
@@ -1570,7 +1588,7 @@
                 }, { passive: false });
 
                 stack.addEventListener('touchend', onEnd);
-                stack.addEventListener('touchcancel', () => resetDragVisuals(true));
+                stack.addEventListener('touchcancel', () => snapBack());
 
                 stack.addEventListener('mousedown', (e) => {
                     if (e.button === 0) onStart(e.clientX, e.clientY, e.target);

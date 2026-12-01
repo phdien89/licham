@@ -90,9 +90,6 @@
             }
             .layout-bloc-col {
                 grid-column: span 3 / span 3 !important;
-                position: sticky !important;
-                top: 112px !important;
-                max-height: calc(100vh - 126px) !important;
                 max-width: none !important;
             }
             .layout-content-col {
@@ -178,6 +175,49 @@
                 font-size: 10px !important;
             }
         }
+
+        /* Màn hình ngang cao (Máy tính / Laptop): ghim cố định cột lịch ngày vừa khít khung nhìn */
+        @media (orientation: landscape) and (min-height: 621px) {
+            .layout-bloc-col {
+                position: sticky !important;
+                top: 112px !important;
+                max-height: calc(100vh - 126px) !important;
+            }
+        }
+
+        /* Màn hình ngang thấp (Điện thoại xoay ngang): cho phép cuộn tự nhiên cả thanh tiêu đề lẫn cột lịch ngày */
+        @media (orientation: landscape) and (max-height: 620px) {
+            .app-sticky-header {
+                position: relative !important;
+            }
+            .app-header-inner {
+                padding-top: 0.45rem !important;
+                padding-bottom: 0.45rem !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 0.5rem !important;
+            }
+            .app-header-row2 {
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+                border-top: none !important;
+            }
+            .app-subtitle {
+                display: none !important;
+            }
+            .layout-bloc-col {
+                position: static !important;
+                max-height: none !important;
+                grid-column: span 4 / span 4 !important;
+            }
+            .layout-content-col {
+                grid-column: span 8 / span 8 !important;
+            }
+            .bloc-khanh-svg {
+                max-height: 110px !important;
+            }
+        }
     </style>
 </head>
 <body class="text-[#1F2937] dark:text-[#F3F4F6] antialiased min-h-screen flex flex-col font-sans selection:bg-[#991B1B] selection:text-white">
@@ -185,8 +225,8 @@
     <!-- ===================================================================== -->
     <!-- THANH TIÊU ĐỀ (HEADER 2 HÀNG GỌN GÀNG, TÊN ỨNG DỤNG 1 DÒNG)            -->
     <!-- ===================================================================== -->
-    <header class="sticky top-0 z-30 bg-[#FDF8F0]/90 dark:bg-[#161412]/90 backdrop-blur-md border-b border-[#E6D9BE]/80 dark:border-[#2E2925]">
-        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3">
+    <header class="app-sticky-header sticky top-0 z-30 bg-[#FDF8F0]/90 dark:bg-[#161412]/90 backdrop-blur-md border-b border-[#E6D9BE]/80 dark:border-[#2E2925]">
+        <div class="app-header-inner max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3">
             <!-- Hàng 1: Thương hiệu 1 dòng bên trái + Nút Sáng/Tối & Cài đặt bên phải -->
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -200,7 +240,7 @@
                         <h1 class="font-heading text-[16px] sm:text-[22px] font-bold tracking-tight text-[#991B1B] dark:text-[#FBBF24] leading-none whitespace-nowrap">
                             Lịch Âm &amp; Sự Kiện Gia Đình
                         </h1>
-                        <p class="text-[10.5px] sm:text-xs text-[#6B7280] dark:text-[#9CA3AF] mt-1 whitespace-nowrap">
+                        <p class="app-subtitle text-[10.5px] sm:text-xs text-[#6B7280] dark:text-[#9CA3AF] mt-1 whitespace-nowrap">
                             Đối chiếu Âm – Dương chuẩn Việt Nam
                         </p>
                     </div>
@@ -228,7 +268,7 @@
             </div>
 
             <!-- Hàng 2: Bộ chọn năm bên trái + Nút Thêm sự kiện bên phải -->
-            <div class="flex items-center justify-between gap-2 mt-2.5 pt-2.5 border-t border-[#E6D9BE]/60 dark:border-[#2E2925]">
+            <div class="app-header-row2 flex items-center justify-between gap-2 mt-2.5 pt-2.5 border-t border-[#E6D9BE]/60 dark:border-[#2E2925]">
                 <div class="relative">
                     <button id="yearPickerToggleBtn" type="button"
                         class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 dark:bg-[#221F1D] border border-[#E6D9BE] dark:border-[#38322E] text-xs sm:text-sm font-semibold text-[#991B1B] dark:text-[#FBBF24] hover:border-[#B45309] transition shadow-xs">
@@ -1202,7 +1242,7 @@
                                 ✨ Giờ tốt: <span class="font-semibold">${hoangDao}</span>
                             </p>
                             <p class="text-[10px] text-[#9CA3AF]">
-                                Vuốt phải tăng ngày • Vuốt trái lùi ngày
+                                Vuốt trái tăng ngày • Vuốt phải lùi ngày
                             </p>
                         </div>
                     </div>
@@ -1485,7 +1525,8 @@
                     if (eventObj && eventObj.cancelable) eventObj.preventDefault();
                     currentDx = dx;
 
-                    const delta = dx > 0 ? 1 : -1;
+                    // Vuốt qua trái (dx < 0) => tiến ngày (+1); Vuốt qua phải (dx > 0) => lùi ngày (-1)
+                    const delta = dx < 0 ? 1 : -1;
                     if (previewDelta !== delta) {
                         previewDelta = delta;
                         const d = this.state.blocDate;
@@ -1509,7 +1550,8 @@
                         return;
                     }
                     if (Math.abs(currentDx) > 55) {
-                        completeSlide(currentDx > 0 ? 1 : -1);
+                        // Vuốt trái (< 0) -> tiến (+1 ngày); Vuốt phải (> 0) -> lùi (-1 ngày)
+                        completeSlide(currentDx < 0 ? 1 : -1);
                     } else {
                         resetDragVisuals(true);
                     }

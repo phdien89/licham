@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch Âm &amp; Sự Kiện Gia Đình Việt Nam</title>
+    <!-- Google Fonts: Inter (Nội dung chuẩn), Merriweather (Tiêu đề chữ đứng trang trọng) & Charm (Thư pháp lịch bloc) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Merriweather', 'Georgia', 'serif'],
+                        calligraphy: ['Charm', 'cursive', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -6px rgba(153, 27, 27, 0.08), 0 4px 12px -2px rgba(180, 83, 9, 0.05)',
+                        'soft-dark': '0 12px 32px -6px rgba(0, 0, 0, 0.5)',
+                        'bloc': '0 22px 48px -12px rgba(127, 29, 29, 0.24), 0 8px 20px -6px rgba(180, 83, 9, 0.14)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Nền giấy gió ấm áp dịu mắt */
+        body {
+            background-color: #FDF8F0;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(251, 191, 36, 0.10) 0%, transparent 42%),
+                radial-gradient(circle at 88% 14%, rgba(220, 38, 38, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.08) 0%, transparent 50%),
+                radial-gradient(#E8DEC8 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        html.dark body {
+            background-color: #161412;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(217, 119, 6, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(185, 28, 28, 0.07) 0%, transparent 45%),
+                radial-gradient(#282420 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
+        }
+
+        /* Hiệu ứng xuất hiện nhẹ nhàng */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-view {
+            animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Họa tiết vân gấm đỏ son truyền thống cho khánh lịch */
+        .brocade-red-bg {
+            background-color: #B91C1C;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.22), transparent 68%),
+                radial-gradient(rgba(253, 224, 71, 0.16) 1px, transparent 1px),
+                linear-gradient(180deg, #DC2626 0%, #B91C1C 45%, #881337 100%);
+            background-size: 100% 100%, 14px 14px, 100% 100%;
+        }
+
+        /* Thanh cuộn tinh gọn */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(180, 83, 9, 0.22); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(180, 83, 9, 0.38); }
+
+        #blocBookStack {
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Phân tách bố cục chuẩn theo hướng màn hình Dọc (Portrait) vs Ngang (Landscape) */
+        @media (orientation: landscape) {
+            .layout-main-grid {
+                grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+            }
+            .layout-bloc-col {
+                grid-column: span 3 / span 3 !important;
+                position: sticky !important;
+                top: 112px !important;
+                max-height: calc(100vh - 126px) !important;
+                max-width: none !important;
+            }
+            .layout-content-col {
+                grid-column: span 9 / span 9 !important;
+            }
+            .landscape-only-block {
+                display: block !important;
+            }
+            .landscape-only-flex {
+                display: flex !important;
+            }
+            .portrait-only-flex {
+                display: none !important;
+            }
+            .portrait-only-inline {
+                display: none !important;
+            }
+            .bloc-khanh-shell {
+                border-top-left-radius: 1rem !important;
+                border-top-right-radius: 1rem !important;
+                border-bottom-left-radius: 1.75rem !important;
+                border-bottom-right-radius: 1.75rem !important;
+                padding: 0.5rem !important;
+                border: 2px solid rgba(245, 158, 11, 0.7) !important;
+                box-shadow: 0 22px 48px -12px rgba(127, 29, 29, 0.24), 0 8px 20px -6px rgba(180, 83, 9, 0.14) !important;
+                background-color: #B91C1C !important;
+                background-image:
+                    radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.22), transparent 68%),
+                    radial-gradient(rgba(253, 224, 71, 0.16) 1px, transparent 1px),
+                    linear-gradient(180deg, #DC2626 0%, #B91C1C 45%, #881337 100%) !important;
+                background-size: 100% 100%, 14px 14px, 100% 100% !important;
+            }
+            .bloc-paper-round {
+                border-radius: 1rem !important;
+            }
+            .bloc-khanh-svg {
+                max-height: min(124px, 17vh) !important;
+            }
+            .bloc-scene-wrap {
+                min-height: 70px !important;
+            }
+            .bloc-scene-box {
+                height: 68px !important;
+            }
+            .bloc-calli-text {
+                font-size: 18px !important;
+            }
+            .bloc-seal-box {
+                width: 1.25rem !important;
+                height: 1.25rem !important;
+                font-size: 10px !important;
+            }
+            .bloc-ribbon-bar {
+                padding: 0.25rem 0.625rem !important;
+            }
+            .bloc-ribbon-vi {
+                font-size: 11px !important;
+            }
+            .bloc-ribbon-en {
+                font-size: 1rem !important;
+            }
+            .bloc-body-pad {
+                padding: 0.5rem 0.625rem !important;
+            }
+            .bloc-solar-num {
+                font-size: 52px !important;
+            }
+            .bloc-lunar-num {
+                font-size: 1.125rem !important;
+            }
+            .bloc-weekday-pill {
+                font-size: 9.5px !important;
+                padding: 0.125rem 0.625rem !important;
+            }
+            .bloc-canchi-box {
+                font-size: 10px !important;
+            }
+            .bloc-footer-box {
+                margin-top: 0.5rem !important;
+                padding-top: 0.375rem !important;
+            }
+            .bloc-hoangdao-text {
+                font-size: 10px !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-[#1F2937] dark:text-[#F3F4F6] antialiased min-h-screen flex flex-col font-sans selection:bg-[#991B1B] selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- THANH TIÊU ĐỀ (HEADER 2 HÀNG GỌN GÀNG, TÊN ỨNG DỤNG 1 DÒNG)            -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-[#FDF8F0]/90 dark:bg-[#161412]/90 backdrop-blur-md border-b border-[#E6D9BE]/80 dark:border-[#2E2925]">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3">
+            <!-- Hàng 1: Thương hiệu 1 dòng bên trái + Nút Sáng/Tối & Cài đặt bên phải -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#B91C1C] to-[#7F1D1D] flex items-center justify-center text-[#FDE68A] shadow-sm shrink-0">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 4v2m-1-1h2"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="font-heading text-[16px] sm:text-[22px] font-bold tracking-tight text-[#991B1B] dark:text-[#FBBF24] leading-none whitespace-nowrap">
+                            Lịch Âm &amp; Sự Kiện Gia Đình
+                        </h1>
+                        <p class="text-[10.5px] sm:text-xs text-[#6B7280] dark:text-[#9CA3AF] mt-1 whitespace-nowrap">
+                            Đối chiếu Âm – Dương chuẩn Việt Nam
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Nút Chế độ Sáng/Tối và Cài đặt sao lưu -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button id="themeToggleBtn" type="button" title="Chuyển chế độ Sáng / Tối"
+                        class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/95 dark:bg-[#221F1D] border border-[#E6D9BE] dark:border-[#38322E] flex items-center justify-center text-[#374151] dark:text-[#FBBF24] hover:border-[#B45309] transition shadow-xs">
+                        <svg id="themeIconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                        <svg id="themeIconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </button>
+
+                    <button id="openDataModalBtn" type="button" title="Sao lưu &amp; Quản lý dữ liệu"
+                        class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/95 dark:bg-[#221F1D] border border-[#E6D9BE] dark:border-[#38322E] flex items-center justify-center text-[#374151] dark:text-[#D1D5DB] hover:border-[#B45309] transition shadow-xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hàng 2: Bộ chọn năm bên trái + Nút Thêm sự kiện bên phải -->
+            <div class="flex items-center justify-between gap-2 mt-2.5 pt-2.5 border-t border-[#E6D9BE]/60 dark:border-[#2E2925]">
+                <div class="relative">
+                    <button id="yearPickerToggleBtn" type="button"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 dark:bg-[#221F1D] border border-[#E6D9BE] dark:border-[#38322E] text-xs sm:text-sm font-semibold text-[#991B1B] dark:text-[#FBBF24] hover:border-[#B45309] transition shadow-xs">
+                        <span id="headerYearLabel">Năm 2026 - Bính Ngọ</span>
+                        <svg class="w-3.5 h-3.5 text-[#B45309] dark:text-[#FBBF24]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/>
+                        </svg>
+                    </button>
+
+                    <!-- Popover chọn năm -->
+                    <div id="yearPickerPopover" class="hidden absolute left-0 mt-2 w-72 bg-white dark:bg-[#221F1D] border border-[#E6D9BE] dark:border-[#38322E] rounded-3xl shadow-xl p-3.5 z-50">
+                        <div class="flex items-center justify-between mb-2.5 px-1">
+                            <button id="yearGridPrevBtn" type="button" class="p-1.5 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#332D29] text-xs font-medium text-[#6B7280]">◀ Trước</button>
+                            <span id="yearGridRangeLabel" class="text-xs font-bold text-[#991B1B] dark:text-[#FBBF24]">2020 – 2031</span>
+                            <button id="yearGridNextBtn" type="button" class="p-1.5 rounded-full hover:bg-[#F3ECE0] dark:hover:bg-[#332D29] text-xs font-medium text-[#6B7280]">Sau ▶</button>
+                        </div>
+                        <div id="yearPickerGrid" class="grid grid-cols-3 gap-1.5"></div>
+                    </div>
+                </div>
+
+                <button id="openAddEventBtn" type="button"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#B91C1C] to-[#991B1B] hover:from-[#991B1B] hover:to-[#7F1D1D] text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    <span>Thêm sự kiện</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- KHU VỰC NỘI DUNG CHÍNH                                                -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4">
+        <div class="layout-main-grid grid grid-cols-1 gap-6 items-start">
+
+            <!-- ============================================================= -->
+            <!-- CỘT TRÁI: MÀN HÌNH DỌC TOÀN CHIỀU NGANG / NGANG 1/4 CHIỀU NGANG -->
+            <!-- ============================================================= -->
+            <aside class="layout-bloc-col flex flex-col w-full mx-auto">
+
+                <!-- 1. ĐẦU KHÁNH LỊCH TREO TƯỜNG CHỮ "PHÚC" (CHỈ HIỆN KHI MÀN HÌNH NGANG) -->
+                <div class="landscape-only-block hidden relative z-10 -mb-1.5 shrink-0">
+                    <svg viewBox="0 0 420 218" class="bloc-khanh-svg w-full h-auto drop-shadow-md block" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="khanhRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#DC2626"/>
+                                <stop offset="52%" stop-color="#B91C1C"/>
+                                <stop offset="100%" stop-color="#991B1B"/>
+                            </linearGradient>
+                            <linearGradient id="khanhGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FEF08A"/>
+                                <stop offset="45%" stop-color="#F59E0B"/>
+                                <stop offset="100%" stop-color="#B45309"/>
+                            </linearGradient>
+                            <radialGradient id="khanhHaloGrad" cx="50%" cy="48%" r="52%">
+                                <stop offset="0%" stop-color="#FFFBEB"/>
+                                <stop offset="55%" stop-color="#FEF3C7"/>
+                                <stop offset="100%" stop-color="#FDE68A"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Dây treo khánh lịch -->
+                        <path d="M168 38 Q210 4 252 38" fill="none" stroke="#991B1B" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="210" cy="18" r="4.5" fill="#F59E0B" stroke="#7F1D1D" stroke-width="1.5"/>
+
+                        <!-- Thân đầu khánh uốn lượn cổ điển -->
+                        <path d="M26 164
+                                 C10 150, 10 116, 32 102
+                                 C22 72, 54 44, 118 46
+                                 C152 24, 268 24, 302 46
+                                 C366 44, 398 72, 388 102
+                                 C410 116, 410 150, 394 164
+                                 L388 214 L32 214 Z"
+                              fill="url(#khanhRedGrad)" stroke="url(#khanhGoldGrad)" stroke-width="3.5"/>
+
+                        <!-- Viền chỉ vàng chạy trong -->
+                        <path d="M35 159
+                                 C21 147, 21 119, 41 106
+                                 C32 80, 60 54, 121 55
+                                 C154 35, 266 35, 299 55
+                                 C360 54, 388 80, 379 106
+                                 C399 119, 399 147, 385 159
+                                 L380 206 L40 206 Z"
+                              fill="none" stroke="#FDE68A" stroke-width="1.3" stroke-opacity="0.85"/>
+
+                        <!-- Vầng hào quang kem vàng phía sau chữ Phúc -->
+                        <path d="M46 112 C42 82, 72 60, 128 62 C162 42, 258 42, 292 62 C348 60, 378 82, 374 112 C340 124, 80 124, 46 112 Z"
+                              fill="url(#khanhHaloGrad)" opacity="0.95"/>
+
+                        <!-- Thuyền buồm Thuận Buồm Xuôi Gió bên trái -->
+                        <g transform="translate(56, 66)">
+                            <path d="M12 36 Q28 42 46 36 L42 43 Q28 47 15 43 Z" fill="#B45309"/>
+                            <path d="M22 35 L22 10 L35 33 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="0.8"/>
+                            <path d="M30 35 L30 6 L44 33 Z" fill="#7DD3FC" stroke="#0284C7" stroke-width="0.8"/>
+                            <path d="M14 35 L14 15 L21 34 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="0.8"/>
+                            <path d="M4 44 Q18 39 30 44 T54 44" fill="none" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Thuyền buồm Thuận Buồm Xuôi Gió bên phải -->
+                        <g transform="translate(306, 66)">
+                            <path d="M12 36 Q28 42 46 36 L42 43 Q28 47 15 43 Z" fill="#B45309"/>
+                            <path d="M28 35 L28 6 L14 33 Z" fill="#7DD3FC" stroke="#0284C7" stroke-width="0.8"/>
+                            <path d="M36 35 L36 10 L23 33 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="0.8"/>
+                            <path d="M44 35 L44 15 L37 34 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="0.8"/>
+                            <path d="M4 44 Q18 39 30 44 T54 44" fill="none" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Huy hiệu tròn trung tâm chứa đại tự PHÚC -->
+                        <circle cx="210" cy="96" r="46" fill="#991B1B" stroke="url(#khanhGoldGrad)" stroke-width="4"/>
+                        <circle cx="210" cy="96" r="39" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="3 2"/>
+                        <text x="210" y="112" text-anchor="middle" font-family="'Charm', cursive, serif" font-size="48" font-weight="700" fill="#B91C1C" stroke="#F59E0B" stroke-width="0.7">Phúc</text>
+
+                        <!-- Dải chữ vàng THUẬN BUỒM XUÔI GIÓ -->
+                        <text x="210" y="156" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#FEF08A">✦ THUẬN BUỒM XUÔI GIÓ ✦</text>
+
+                        <!-- Họa tiết hoa văn đối xứng phần cổ khánh -->
+                        <path d="M75 182 Q140 168 210 182 Q280 168 345 182" fill="none" stroke="#FDE68A" stroke-width="1.2" stroke-opacity="0.75"/>
+                        <circle cx="210" cy="182" r="4" fill="#FDE68A"/>
+                    </svg>
+                </div>
+
+                <!-- 2. KHỐI LỊCH BLOC CHÍNH (MÀN HÌNH DỌC CẮT GỌN FULL NGANG, NGANG CÓ KHÁNH ĐỎ) -->
+                <div class="bloc-khanh-shell relative rounded-[28px] flex flex-col w-full">
+
+                    <!-- Thanh khuy đồng treo bloc lịch & dòng chữ AN KHANG THỊNH VƯỢNG (Chỉ hiện khi màn hình ngang) -->
+                    <div class="landscape-only-flex hidden items-center justify-between px-3 pb-1 text-[#FEF08A] shrink-0">
+                        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FEF08A] to-[#B45309] border border-[#7F1D1D] shadow-inner"></span>
+                        <span class="text-[9.5px] font-bold tracking-[0.16em] uppercase drop-shadow-xs">❖ An Khang Thịnh Vượng ❖</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FEF08A] to-[#B45309] border border-[#7F1D1D] shadow-inner"></span>
+                    </div>
+
+                    <!-- XẤP GIẤY LỊCH BLOC (HỖ TRỢ TRƯỢT NGANG QUA LẠI ĐỔI NGÀY) -->
+                    <div id="blocBookStack" class="bloc-paper-round relative overflow-hidden rounded-[28px] bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] shadow-soft cursor-grab active:cursor-grabbing w-full">
+                        <!-- Lớp trang ngày mới nằm cố định phía dưới khi trượt -->
+                        <div id="blocUnderPage" class="hidden absolute inset-0 z-0 flex-col justify-between bg-white dark:bg-[#1E1B18] w-full h-full pointer-events-none"></div>
+
+                        <!-- Tờ lịch hiện tại ở lớp trên có hiệu ứng trượt mượt mà -->
+                        <div id="blocPaperInner" class="relative z-10 bg-white dark:bg-[#1E1B18] w-full will-change-transform"></div>
+                    </div>
+
+                    <!-- Hoa văn sóng nước nhũ vàng ở đáy khánh lịch (Chỉ hiện khi màn hình ngang) -->
+                    <div class="landscape-only-block hidden pt-1 px-3 shrink-0">
+                        <svg viewBox="0 0 360 22" class="w-full h-3 opacity-85" aria-hidden="true">
+                            <path d="M10 14 Q55 3 100 14 T190 14 T280 14 T350 14" fill="none" stroke="#FDE68A" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M35 18 Q80 9 125 18 T215 18 T325 18" fill="none" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- ============================================================= -->
+            <!-- CỘT PHẢI: MÀN HÌNH DỌC 1 CỘT / MÀN HÌNH NGANG 3/4 CHIỀU NGANG  -->
+            <!-- ============================================================= -->
+            <section class="layout-content-col space-y-5 w-full">
+
+                <!-- 1. THẺ SỰ KIỆN SẮP TỚI (TIÊU ĐỀ 1 DÒNG GỌN ĐẸP) -->
+                <div class="relative overflow-hidden bg-white/95 dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] p-4 sm:p-5 shadow-soft dark:shadow-soft-dark">
+                    <!-- Nhành mai trang trí mềm mại ở góc -->
+                    <svg viewBox="0 0 120 80" class="w-24 h-16 absolute -right-2 -bottom-2 opacity-20 pointer-events-none" aria-hidden="true">
+                        <path d="M110 75 Q75 45 25 25" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="52" cy="36" r="7" fill="#F43F5E"/>
+                        <circle cx="52" cy="36" r="2.5" fill="#FDE047"/>
+                        <circle cx="80" cy="52" r="6" fill="#FB7185"/>
+                        <circle cx="80" cy="52" r="2" fill="#FDE047"/>
+                        <circle cx="30" cy="27" r="5" fill="#FDA4AF"/>
+                    </svg>
+
+                    <div class="flex items-center justify-between gap-2 mb-3.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#FEF3C7] dark:bg-[#332718] text-[#B45309] dark:text-[#FBBF24] flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <h2 class="font-heading text-[16.5px] sm:text-xl font-bold tracking-tight text-[#991B1B] dark:text-[#FBBF24] leading-none whitespace-nowrap">
+                                    Sự Kiện Sắp Tới
+                                </h2>
+                                <p class="text-[11px] sm:text-xs text-[#6B7280] dark:text-[#9CA3AF] mt-1 whitespace-nowrap">
+                                    Đối chiếu trong 14 ngày tới
+                                </p>
+                            </div>
+                        </div>
+                        <span id="upcomingCountBadge" class="px-3 py-1 rounded-full bg-[#991B1B] text-white text-[11px] sm:text-xs font-semibold shadow-xs whitespace-nowrap shrink-0">
+                            0 sự kiện
+                        </span>
+                    </div>
+
+                    <div id="upcomingEventsList" class="space-y-2.5 relative z-10"></div>
+                </div>
+
+                <!-- 2. THANH CHUYỂN TAB (4 CHẾ ĐỘ), TÌM KIẾM & LỌC PHÂN LOẠI -->
+                <div class="bg-white/95 dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] p-4 sm:p-5 shadow-soft dark:shadow-soft-dark space-y-3.5">
+                    <!-- Hàng 1: 4 nút Tab đồng bộ -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-[#FAF4E8] dark:bg-[#161412] border border-[#E6D9BE]/80 dark:border-[#2E2925]">
+                        <button type="button" data-tab="week" class="view-tab-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                            <span>Lịch Tuần</span>
+                        </button>
+                        <button type="button" data-tab="month" class="view-tab-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                            <span>Lịch Tháng</span>
+                        </button>
+                        <button type="button" data-tab="year" class="view-tab-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                            <span>Lịch Năm</span>
+                        </button>
+                        <button type="button" data-tab="grid" class="view-tab-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                            <span>Lưới Lịch</span>
+                        </button>
+                    </div>
+
+                    <!-- Hàng 2: Ô tìm kiếm sự kiện -->
+                    <div class="relative">
+                        <svg class="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="searchEventInput" type="text" placeholder="Tìm kiếm tên ngày giỗ, sinh nhật, kỷ niệm, ghi chú..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#FAF4E8]/70 dark:bg-[#161412] border border-[#E6D9BE] dark:border-[#332D29] text-xs sm:text-sm text-[#1F2937] dark:text-[#F3F4F6] placeholder-[#9CA3AF] focus:outline-none focus:border-[#B45309] transition">
+                    </div>
+
+                    <!-- Hàng 3: Chip lọc phân loại -->
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-xs text-[#6B7280] dark:text-[#9CA3AF] mr-1">Phân loại:</span>
+                        <button type="button" data-cat="all" class="cat-filter-btn px-3 py-1 rounded-full text-xs font-medium border transition">Tất cả</button>
+                        <button type="button" data-cat="gio" class="cat-filter-btn px-3 py-1 rounded-full text-xs font-medium border transition">🕯️ Ngày giỗ</button>
+                        <button type="button" data-cat="sinhnhat" class="cat-filter-btn px-3 py-1 rounded-full text-xs font-medium border transition">🎂 Sinh nhật</button>
+                        <button type="button" data-cat="kyniem" class="cat-filter-btn px-3 py-1 rounded-full text-xs font-medium border transition">💞 Kỷ niệm</button>
+                        <button type="button" data-cat="letet" class="cat-filter-btn px-3 py-1 rounded-full text-xs font-medium border transition">🏮 Lễ Tết / Khác</button>
+                    </div>
+                </div>
+
+                <!-- 3. KHUNG HIỂN THỊ NỘI DUNG TƯƠNG ỨNG VỚI TAB ĐANG CHỌN -->
+                <div id="mainViewContainer" class="bg-white/95 dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] p-4 sm:p-5 shadow-soft dark:shadow-soft-dark min-h-[300px]"></div>
+
+                <!-- 4. CHÂN TRANG TRÍCH NGUỒN THUẬT TOÁN LỊCH ÂM VIỆT NAM -->
+                <footer class="px-4 py-3 rounded-2xl bg-white/70 dark:bg-[#1E1B18]/80 border border-[#E6D9BE]/80 dark:border-[#332D29] text-center space-y-1">
+                    <p class="text-[11px] sm:text-xs font-medium text-[#6B7280] dark:text-[#9CA3AF]">
+                        Thuật toán tính toán Lịch Âm Việt Nam (múi giờ UTC+7) tham khảo từ công trình nghiên cứu của
+                        <span class="font-semibold text-[#991B1B] dark:text-[#FBBF24]">TS. Hồ Ngọc Đức</span>.
+                    </p>
+                    <p class="text-[10px] text-[#9CA3AF]">
+                        Ứng dụng Quản Lý Lịch Âm &amp; Sự Kiện Gia Đình Việt Nam • Lưu trữ an toàn cục bộ trên trình duyệt
+                    </p>
+                </footer>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: THÊM / CHỈNH SỬA SỰ KIỆN GIA ĐÌNH                            -->
+    <!-- ===================================================================== -->
+    <div id="eventFormModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E6D9BE] dark:border-[#332D29]">
+                <h3 id="eventModalTitle" class="font-heading text-lg sm:text-xl font-bold text-[#991B1B] dark:text-[#FBBF24]">
+                    Thêm Sự Kiện Gia Đình
+                </h3>
+                <button type="button" data-close-modal="eventFormModal" class="w-8 h-8 rounded-full hover:bg-[#FAF4E8] dark:hover:bg-[#2E2925] flex items-center justify-center text-[#6B7280]">✕</button>
+            </div>
+
+            <form id="eventForm" class="space-y-4 mt-4">
+                <input type="hidden" id="eventIdInput">
+
+                <div>
+                    <label class="block text-xs font-semibold text-[#374151] dark:text-[#D1D5DB] mb-1">Tên sự kiện *</label>
+                    <input id="eventTitleInput" type="text" required placeholder="VD: Giỗ Ông Nội, Sinh nhật Mẹ, Kỷ niệm ngày cưới..."
+                        class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF4E8]/60 dark:bg-[#161412] border border-[#E6D9BE] dark:border-[#332D29] text-sm focus:outline-none focus:border-[#B45309]">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#374151] dark:text-[#D1D5DB] mb-1">Phân loại</label>
+                        <select id="eventCategoryInput" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF4E8]/60 dark:bg-[#161412] border border-[#E6D9BE] dark:border-[#332D29] text-sm focus:outline-none focus:border-[#B45309]">
+                            <option value="gio">🕯️ Ngày giỗ</option>
+                            <option value="sinhnhat">🎂 Sinh nhật</option>
+                            <option value="kyniem">💞 Kỷ niệm</option>
+                            <option value="letet">🏮 Lễ Tết / Khác</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-[#374151] dark:text-[#D1D5DB] mb-1">Loại lịch tính ngày</label>
+                        <select id="eventCalendarTypeInput" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF4E8]/60 dark:bg-[#161412] border border-[#E6D9BE] dark:border-[#332D29] text-sm focus:outline-none focus:border-[#B45309]">
+                            <option value="lunar">🌙 Âm lịch (Tự đổi hằng năm)</option>
+                            <option value="solar">☀️ Dương lịch</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#374151] dark:text-[#D1D5DB] mb-1">Ngày *</label>
+                        <input id="eventDayInput" type="number" min="1" max="31" required
+                            class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF4E8]/60 dark:bg-[#161412] border border-[#E6D9BE] dark:border-[#332D29] text-sm focus:outline-none focus:border-[#B45309]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#374151] dark:text-[#D1D5DB] mb-1">Tháng *</label>
+                        <input id="eventMonthInput" type="number" min="1" max="12" required
+                            class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF4E8]/60 dark:bg-[#161412] border border-[#E6D9BE] dark:border-[#332D29] text-sm focus:outline-none focus:border-[#B45309]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#374151] dark:text-[#D1D5DB] mb-1">Năm gốc</label>
+                        <input id="eventOriginYearInput" type="number" min="1900" max="2100" placeholder="VD: 1990"
+                            class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF4E8]/60 dark:bg-[#161412] border border-[#E6D9BE] dark:border-[#332D29] text-sm focus:outline-none focus:border-[#B45309]">
+                    </div>
+                </div>
+
+                <div id="lunarLeapOptionWrap" class="flex items-center gap-2">
+                    <input id="eventIsLeapMonthInput" type="checkbox" class="w-4 h-4 rounded accent-[#991B1B]">
+                    <label for="eventIsLeapMonthInput" class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                        Tháng Âm lịch nhuận (nếu trùng tháng nhuận trong năm)
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-[#374151] dark:text-[#D1D5DB] mb-1">Ghi chú &amp; Chuẩn bị</label>
+                    <textarea id="eventNotesInput" rows="3" placeholder="Ghi chú món cúng, địa điểm họp mặt gia đình, lời nhắc..."
+                        class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF4E8]/60 dark:bg-[#161412] border border-[#E6D9BE] dark:border-[#332D29] text-sm focus:outline-none focus:border-[#B45309]"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" data-close-modal="eventFormModal" class="px-4 py-2 rounded-full border border-[#E6D9BE] dark:border-[#332D29] text-xs sm:text-sm font-medium">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs sm:text-sm font-semibold shadow-sm">Lưu sự kiện</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: LỊCH SỬ & NHẬT KÝ SỰ KIỆN QUA CÁC NĂM                        -->
+    <!-- ===================================================================== -->
+    <div id="historyModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E6D9BE] dark:border-[#332D29]">
+                <div>
+                    <h3 id="historyModalTitle" class="font-heading text-lg sm:text-xl font-bold text-[#991B1B] dark:text-[#FBBF24]">Nhật Ký Qua Các Năm</h3>
+                    <p id="historyModalSubtitle" class="text-xs text-[#6B7280] dark:text-[#9CA3AF] mt-0.5"></p>
+                </div>
+                <button type="button" data-close-modal="historyModal" class="w-8 h-8 rounded-full hover:bg-[#FAF4E8] dark:hover:bg-[#2E2925] flex items-center justify-center text-[#6B7280]">✕</button>
+            </div>
+
+            <form id="addHistoryLogForm" class="mt-4 p-3.5 rounded-2xl bg-[#FAF4E8]/70 dark:bg-[#161412] border border-[#E6D9BE] dark:border-[#332D29] space-y-2.5">
+                <div class="flex items-center gap-2">
+                    <label class="text-xs font-semibold">Năm ghi nhận:</label>
+                    <input id="historyYearInput" type="number" min="1950" max="2100" required class="w-24 px-2.5 py-1 rounded-xl bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] text-xs font-semibold">
+                </div>
+                <textarea id="historyNoteInput" rows="2" required placeholder="Ghi lại kỷ niệm, người tham dự hoặc việc đã làm trong năm này..."
+                    class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] text-xs focus:outline-none focus:border-[#B45309]"></textarea>
+                <div class="flex justify-end">
+                    <button type="submit" class="px-4 py-1.5 rounded-full bg-[#991B1B] text-white text-xs font-semibold">Lưu nhật ký năm</button>
+                </div>
+            </form>
+
+            <div id="historyLogsList" class="mt-4 space-y-2.5"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: SAO LƯU, KHÔI PHỤC & DỮ LIỆU MẪU                            -->
+    <!-- ===================================================================== -->
+    <div id="dataModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E6D9BE] dark:border-[#332D29]">
+                <h3 class="font-heading text-lg sm:text-xl font-bold text-[#991B1B] dark:text-[#FBBF24]">Quản Lý &amp; Sao Lưu Dữ Liệu</h3>
+                <button type="button" data-close-modal="dataModal" class="w-8 h-8 rounded-full hover:bg-[#FAF4E8] dark:hover:bg-[#2E2925] flex items-center justify-center text-[#6B7280]">✕</button>
+            </div>
+
+            <p class="text-xs text-[#6B7280] dark:text-[#9CA3AF] leading-relaxed">
+                Toàn bộ danh sách ngày giỗ, sinh nhật và kỷ niệm của gia đình được lưu trữ an toàn ngay trên thiết bị này. Bạn có thể xuất tệp JSON để sao lưu hoặc chuyển sang máy khác.
+            </p>
+
+            <div class="space-y-2.5">
+                <button id="exportJsonBtn" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-[#FAF4E8] dark:bg-[#2A2521] border border-[#E6D9BE] dark:border-[#38322E] text-xs sm:text-sm font-semibold text-[#991B1B] dark:text-[#FBBF24] hover:border-[#B45309] transition flex items-center justify-center gap-2">
+                    <span>⬇️ Tải xuống tệp sao lưu (.JSON)</span>
+                </button>
+
+                <label class="w-full py-2.5 px-4 rounded-2xl bg-[#FAF4E8] dark:bg-[#2A2521] border border-[#E6D9BE] dark:border-[#38322E] text-xs sm:text-sm font-semibold text-[#1F2937] dark:text-[#E5E7EB] hover:border-[#B45309] transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>⬆️ Khôi phục từ tệp (.JSON)</span>
+                    <input id="importJsonInput" type="file" accept=".json" class="hidden">
+                </label>
+
+                <button id="resetSampleDataBtn" type="button" class="w-full py-2.5 px-4 rounded-2xl border border-dashed border-[#E6D9BE] dark:border-[#38322E] text-xs text-[#6B7280] hover:text-[#991B1B] transition">
+                    Nạp lại bộ sự kiện gia đình mẫu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HỘP XÁC NHẬN & THÔNG BÁO TOAST -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#1E1B18] border border-[#E6D9BE] dark:border-[#332D29] rounded-[28px] max-w-sm w-full p-5 shadow-2xl space-y-4">
+            <h4 id="confirmTitle" class="text-base font-bold text-[#991B1B] dark:text-[#FBBF24]">Xác nhận</h4>
+            <p id="confirmMessage" class="text-xs sm:text-sm text-[#4B5563] dark:text-[#D1D5DB]"></p>
+            <div class="flex justify-end gap-2">
+                <button id="confirmCancelBtn" type="button" class="px-4 py-1.5 rounded-full border border-[#E6D9BE] dark:border-[#332D29] text-xs font-medium">Hủy</button>
+                <button id="confirmOkBtn" type="button" class="px-4 py-1.5 rounded-full bg-[#991B1B] text-white text-xs font-semibold">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-[#1F2937] dark:bg-[#FBBF24] text-white dark:text-[#161412] text-xs font-semibold shadow-lg transition"></div>
+
+    <!-- ===================================================================== -->
+    <!-- MÃ NGUỒN JAVASCRIPT: LỊCH ÂM HỒ NGỌC ĐỨC, NGHỆ THUẬT 365 NGÀY & UI     -->
+    <!-- ===================================================================== -->
+    <script>
+        /* =================================================================== */
+        /* 1. DỊCH VỤ LƯU TRỮ LOCALSTORAGE AN TOÀN                             */
+        /* =================================================================== */
+        const StorageService = {
+            KEY_EVENTS: 'vn_family_lunar_events_v3',
+            KEY_THEME: 'vn_family_lunar_theme_v3',
+
+            getEvents() {
+                try {
+                    const raw = localStorage.getItem(this.KEY_EVENTS);
+                    return raw ? JSON.parse(raw) : null;
+                } catch (e) {
+                    return null;
+                }
+            },
+            saveEvents(events) {
+                try {
+                    localStorage.setItem(this.KEY_EVENTS, JSON.stringify(events));
+                } catch (e) {}
+            },
+            getTheme() {
+                try {
+                    return localStorage.getItem(this.KEY_THEME) || 'light';
+                } catch (e) {
+                    return 'light';
+                }
+            },
+            saveTheme(theme) {
+                try {
+                    localStorage.setItem(this.KEY_THEME, theme);
+                } catch (e) {}
+            }
+        };
+
+        /* =================================================================== */
+        /* 2. THUẬT TOÁN LỊCH ÂM VIỆT NAM CHUẨN XÁC (MÚI GIỜ UTC+7)            */
+        /* =================================================================== */
+        const LunarEngine = (() => {
+            const PI = Math.PI;
+            const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+            const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+            const GIO_HD = [
+                '110100101100', '001101001011', '110011010010', '101100110100',
+                '001011001101', '010010110011', '110100101100', '001101001011',
+                '110011010010', '101100110100', '001011001101', '010010110011'
+            ];
+
+            function INT(d) { return Math.floor(d); }
+
+            function jdFromDate(dd, mm, yy) {
+                const a = INT((14 - mm) / 12);
+                const y = yy + 4800 - a;
+                const m = mm + 12 * a - 3;
+                let jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+                if (jd < 2299161) {
+                    jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+                }
+                return jd;
+            }
+
+            function jdToDate(jd) {
+                let a, b, c;
+                if (jd > 2299160) {
+                    a = jd + 32044;
+                    b = INT((4 * a + 3) / 146097);
+                    c = a - INT((b * 146097) / 4);
+                } else {
+                    b = 0;
+                    c = jd + 32082;
+                }
+                const d = INT((4 * c + 3) / 1461);
+                const e = c - INT((1461 * d) / 4);
+                const m = INT((5 * e + 2) / 153);
+                const day = e - INT((153 * m + 2) / 5) + 1;
+                const month = m + 3 - 12 * INT(m / 10);
+                const year = b * 100 + d - 4800 + INT(m / 10);
+                return [day, month, year];
+            }
+
+            function newMoon(k) {
+                const T = k / 1236.85;
+                const T2 = T * T;
+                const T3 = T2 * T;
+                const dr = PI / 180;
+                let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+                Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+                const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+                const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+                const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+                let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+                C1 -= 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+                C1 -= 0.0004 * Math.sin(dr * 3 * Mpr);
+                C1 += 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+                C1 -= 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+                C1 -= 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+                C1 += 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+                const deltat = (T < -11)
+                    ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+                    : -0.000278 + 0.000265 * T + 0.000262 * T2;
+                return Jd1 + C1 - deltat;
+            }
+
+            function getNewMoonDay(k, timeZone) {
+                return INT(newMoon(k) + 0.5 + timeZone / 24);
+            }
+
+            function sunLongitude(jdn) {
+                const T = (jdn - 2451545.0) / 36525;
+                const T2 = T * T;
+                const dr = PI / 180;
+                const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+                const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+                let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+                DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+                let L = (L0 + DL) * dr;
+                L -= PI * 2 * INT(L / (PI * 2));
+                return L;
+            }
+
+            function getSunLongitude(dayNumber, timeZone) {
+                return INT(sunLongitude(dayNumber - 0.5 - timeZone / 24) / PI * 6);
+            }
+
+            function getLunarMonth11(yy, timeZone) {
+                const off = jdFromDate(31, 12, yy) - 2415021;
+                const k = INT(off / 29.530588853);
+                let nm = getNewMoonDay(k, timeZone);
+                if (getSunLongitude(nm, timeZone) >= 9) {
+                    nm = getNewMoonDay(k - 1, timeZone);
+                }
+                return nm;
+            }
+
+            function getLeapMonthOffset(a11, timeZone) {
+                const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+                let last = 0;
+                let i = 1;
+                let arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+                do {
+                    last = arc;
+                    i++;
+                    arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+                } while (arc !== last && i < 14);
+                return i - 1;
+            }
+
+            function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+                const dayNumber = jdFromDate(dd, mm, yy);
+                const k = INT((dayNumber - 2415021.076998695) / 29.530588853);
+                let monthStart = getNewMoonDay(k + 1, timeZone);
+                if (monthStart > dayNumber) {
+                    monthStart = getNewMoonDay(k, timeZone);
+                }
+                let a11 = getLunarMonth11(yy, timeZone);
+                let b11 = a11;
+                let lunarYear;
+                if (a11 >= monthStart) {
+                    lunarYear = yy;
+                    a11 = getLunarMonth11(yy - 1, timeZone);
+                } else {
+                    lunarYear = yy + 1;
+                    b11 = getLunarMonth11(yy + 1, timeZone);
+                }
+                const lunarDay = dayNumber - monthStart + 1;
+                const diff = INT((monthStart - a11) / 29);
+                let lunarLeap = 0;
+                let lunarMonth = diff + 11;
+                if (b11 - a11 > 365) {
+                    const leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+                    if (diff >= leapMonthDiff) {
+                        lunarMonth = diff + 10;
+                        if (diff === leapMonthDiff) lunarLeap = 1;
+                    }
+                }
+                if (lunarMonth > 12) lunarMonth -= 12;
+                if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+
+                return {
+                    day: lunarDay,
+                    month: lunarMonth,
+                    year: lunarYear,
+                    leap: lunarLeap === 1,
+                    jd: dayNumber
+                };
+            }
+
+            function convertLunar2Solar(lunarDay, lunarMonth, lunarYear, lunarLeap = false, timeZone = 7) {
+                let a11, b11;
+                if (lunarMonth < 11) {
+                    a11 = getLunarMonth11(lunarYear - 1, timeZone);
+                    b11 = getLunarMonth11(lunarYear, timeZone);
+                } else {
+                    a11 = getLunarMonth11(lunarYear, timeZone);
+                    b11 = getLunarMonth11(lunarYear + 1, timeZone);
+                }
+                const k = INT(0.5 + (a11 - 2415021.076998695) / 29.530588853);
+                let off = lunarMonth - 11;
+                if (off < 0) off += 12;
+                if (b11 - a11 > 365) {
+                    const leapOff = getLeapMonthOffset(a11, timeZone);
+                    let leapMonth = leapOff - 2;
+                    if (leapMonth < 0) leapMonth += 12;
+                    if (lunarLeap && lunarMonth !== leapMonth) return null;
+                    if (lunarLeap || off >= leapOff) off += 1;
+                }
+                const monthStart = getNewMoonDay(k + off, timeZone);
+                const solarArr = jdToDate(monthStart + lunarDay - 1);
+                return new Date(solarArr[2], solarArr[1] - 1, solarArr[0]);
+            }
+
+            function getYearCanChi(year) {
+                return `${CAN[(year + 6) % 10]} ${CHI[(year + 8) % 12]}`;
+            }
+
+            function getMonthCanChi(lunarMonth, lunarYear) {
+                const canIdx = (lunarYear * 12 + lunarMonth + 3) % 10;
+                const chiIdx = (lunarMonth + 1) % 12;
+                return `${CAN[canIdx]} ${CHI[chiIdx]}`;
+            }
+
+            function getDayCanChi(jd) {
+                return `${CAN[(jd + 9) % 10]} ${CHI[(jd + 1) % 12]}`;
+            }
+
+            function getGioHoangDao(jd) {
+                const chiOfDay = (jd + 1) % 12;
+                const pattern = GIO_HD[chiOfDay];
+                const result = [];
+                for (let i = 0; i < 12; i++) {
+                    if (pattern[i] === '1') result.push(CHI[i]);
+                }
+                return result.join(', ');
+            }
+
+            return {
+                convertSolar2Lunar,
+                convertLunar2Solar,
+                getYearCanChi,
+                getMonthCanChi,
+                getDayCanChi,
+                getGioHoangDao
+            };
+        })();
+
+        /* =================================================================== */
+        /* 3. HỆ THỐNG NGHỆ THUẬT LỊCH BLOC 365 NGÀY ĐỘC BẢN                   */
+        /* =================================================================== */
+        function getDailyArtTheme(dateObj) {
+            const startOfYear = new Date(dateObj.getFullYear(), 0, 0);
+            const diff = dateObj - startOfYear;
+            const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const lunar = LunarEngine.convertSolar2Lunar(dateObj.getDate(), dateObj.getMonth() + 1, dateObj.getFullYear());
+
+            const calligraphies = [
+                { line1: 'Vạn Sự', line2: 'Như Ý', seal: 'Phúc' },
+                { line1: 'Tâm An', line2: 'Vạn Sự An', seal: 'An' },
+                { line1: 'Gia Đạo', line2: 'Bình An', seal: 'Hòa' },
+                { line1: 'Phúc Lộc', line2: 'Thọ Toàn', seal: 'Lộc' },
+                { line1: 'Cát Tường', line2: 'Như Ý', seal: 'Cát' },
+                { line1: 'Thuận Buồm', line2: 'Xuôi Gió', seal: 'Thuận' },
+                { line1: 'Xuân Sang', line2: 'Phú Quý', seal: 'Xuân' },
+                { line1: 'Đức Lưu', line2: 'Quang Huy', seal: 'Đức' }
+            ];
+
+            const palettes = [
+                {
+                    name: 'Đào Thắm Đón Xuân',
+                    artBg: 'from-[#FFF1F2] via-[#FFFBEB] to-[#FEF2F2]',
+                    ribbon: 'linear-gradient(90deg, #D97706 0%, #FDE68A 35%, #F59E0B 70%, #B45309 100%)',
+                    ribbonText: '#451A03',
+                    pillBg: 'bg-[#FFF1F2] dark:bg-[#2A1A1D]',
+                    pillBorder: 'border-[#FECDD3] dark:border-[#4C2229]',
+                    scene: 'peach'
+                },
+                {
+                    name: 'Sen Hồng Tịnh Tâm',
+                    artBg: 'from-[#FDF2F8] via-[#FFFBEB] to-[#ECFDF5]',
+                    ribbon: 'linear-gradient(90deg, #C084FC 0%, #FBCFE8 35%, #F59E0B 75%, #B45309 100%)',
+                    ribbonText: '#3B0764',
+                    pillBg: 'bg-[#FDF2F8] dark:bg-[#291A24]',
+                    pillBorder: 'border-[#FBCFE8] dark:border-[#4A253E]',
+                    scene: 'lotus'
+                },
+                {
+                    name: 'Cúc Vàng Thu Sang',
+                    artBg: 'from-[#FFFBEB] via-[#FEF3C7]/70 to-[#FFF7ED]',
+                    ribbon: 'linear-gradient(90deg, #CA8A04 0%, #FEF08A 35%, #EAB308 70%, #A16207 100%)',
+                    ribbonText: '#422006',
+                    pillBg: 'bg-[#FFFBEB] dark:bg-[#2A2316]',
+                    pillBorder: 'border-[#FDE68A] dark:border-[#4B3C1E]',
+                    scene: 'chrysanthemum'
+                },
+                {
+                    name: 'Trúc Xanh Quân Tử',
+                    artBg: 'from-[#ECFDF5] via-[#FFFBEB] to-[#F0FDF4]',
+                    ribbon: 'linear-gradient(90deg, #059669 0%, #A7F3D0 35%, #D97706 75%, #92400E 100%)',
+                    ribbonText: '#064E3B',
+                    pillBg: 'bg-[#ECFDF5] dark:bg-[#172822]',
+                    pillBorder: 'border-[#A7F3D0] dark:border-[#24463A]',
+                    scene: 'bamboo'
+                },
+                {
+                    name: 'Trăng Rằm & Hoa Đăng',
+                    artBg: 'from-[#EEF2FF] via-[#FFFBEB] to-[#FEF3C7]',
+                    ribbon: 'linear-gradient(90deg, #4338CA 0%, #C7D2FE 35%, #F59E0B 75%, #B45309 100%)',
+                    ribbonText: '#1E1B4B',
+                    pillBg: 'bg-[#EEF2FF] dark:bg-[#1C1F33]',
+                    pillBorder: 'border-[#C7D2FE] dark:border-[#303659]',
+                    scene: 'lantern'
+                },
+                {
+                    name: 'Non Nước Hữu Tình',
+                    artBg: 'from-[#F0F9FF] via-[#FFFBEB] to-[#ECFEFF]',
+                    ribbon: 'linear-gradient(90deg, #0284C7 0%, #BAE6FD 35%, #D97706 75%, #92400E 100%)',
+                    ribbonText: '#0C4A6E',
+                    pillBg: 'bg-[#F0F9FF] dark:bg-[#162530]',
+                    pillBorder: 'border-[#BAE6FD] dark:border-[#233E52]',
+                    scene: 'landscape'
+                }
+            ];
+
+            let palette = palettes[dayOfYear % palettes.length];
+            let calli = calligraphies[(dayOfYear * 3 + dateObj.getMonth()) % calligraphies.length];
+            let festivalNote = '';
+
+            if (lunar.month === 1 && lunar.day <= 5) {
+                palette = palettes[0];
+                calli = { line1: 'Cung Chúc', line2: 'Tân Xuân', seal: 'Tết' };
+                festivalNote = lunar.day === 1 ? 'MÙNG 1 TẾT NGUYÊN ĐÁN' : `MÙNG ${lunar.day} TẾT NGUYÊN ĐÁN`;
+            } else if (lunar.day === 15 && lunar.month === 8) {
+                palette = palettes[4];
+                calli = { line1: 'Trung Thu', line2: 'Đoàn Viên', seal: 'Trăng' };
+                festivalNote = 'TẾT TRUNG THU • RẰM THÁNG TÁM';
+            } else if (lunar.day === 15 && lunar.month === 4) {
+                palette = palettes[1];
+                calli = { line1: 'Phật Đản', line2: 'An Lạc', seal: 'Tâm' };
+                festivalNote = 'LỄ PHẬT ĐẢN • RẰM THÁNG TƯ';
+            } else if (lunar.day === 10 && lunar.month === 3) {
+                palette = palettes[5];
+                calli = { line1: 'Uống Nước', line2: 'Nhớ Nguồn', seal: 'Hùng' };
+                festivalNote = 'GIỖ TỔ HÙNG VƯƠNG (10/3 ÂL)';
+            } else if (lunar.day === 1) {
+                festivalNote = 'NGÀY MÙNG 1 ĐẦU THÁNG ÂM LỊCH';
+            } else if (lunar.day === 15) {
+                festivalNote = 'NGÀY RẰM TRĂNG TRÒN ÂM LỊCH';
+            }
+
+            return { palette, calli, festivalNote };
+        }
+
+        function buildSceneSvg(scene) {
+            if (scene === 'peach') {
+                return `<svg viewBox="0 0 220 135" class="w-full h-full">
+                    <circle cx="155" cy="36" r="22" fill="#FDE68A" opacity="0.65"/>
+                    <path d="M8 122 Q68 84 128 52 Q158 38 186 22" fill="none" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M78 78 Q106 88 134 82" fill="none" stroke="#78350F" stroke-width="2.2" stroke-linecap="round"/>
+                    <g transform="translate(88,68)"><circle r="10" fill="#FB7185"/><circle cx="-6" cy="-4" r="6" fill="#FDA4AF"/><circle cx="6" cy="-4" r="6" fill="#FDA4AF"/><circle r="3.5" fill="#FDE047"/></g>
+                    <g transform="translate(132,48)"><circle r="11" fill="#F43F5E"/><circle cx="-7" cy="-3" r="6.5" fill="#FDA4AF"/><circle cx="7" cy="-3" r="6.5" fill="#FDA4AF"/><circle r="4" fill="#FDE047"/></g>
+                    <g transform="translate(166,30)"><circle r="8" fill="#FB7185"/><circle r="3" fill="#FDE047"/></g>
+                    <g transform="translate(115,84)"><circle r="7.5" fill="#FDA4AF"/><circle r="2.5" fill="#FDE047"/></g>
+                    <path d="M44 38 Q52 30 60 36 Q52 36 44 38 Z" fill="#1F2937"/>
+                    <path d="M62 28 Q70 20 78 26 Q70 26 62 28 Z" fill="#1F2937"/>
+                </svg>`;
+            }
+            if (scene === 'lotus') {
+                return `<svg viewBox="0 0 220 135" class="w-full h-full">
+                    <circle cx="164" cy="35" r="20" fill="#FEF08A" opacity="0.75"/>
+                    <ellipse cx="75" cy="112" rx="42" ry="11" fill="#10B981" opacity="0.35"/>
+                    <ellipse cx="145" cy="116" rx="34" ry="9" fill="#059669" opacity="0.28"/>
+                    <path d="M75 112 L75 68 M132 114 L132 82" stroke="#047857" stroke-width="2.5" stroke-linecap="round"/>
+                    <g transform="translate(75,64)">
+                        <ellipse cx="0" cy="-12" rx="8" ry="18" fill="#F472B6"/>
+                        <ellipse cx="-11" cy="-8" rx="7" ry="16" transform="rotate(-24)" fill="#F9A8D4"/>
+                        <ellipse cx="11" cy="-8" rx="7" ry="16" transform="rotate(24)" fill="#F9A8D4"/>
+                        <ellipse cx="-18" cy="-2" rx="6" ry="13" transform="rotate(-46)" fill="#FBCFE8"/>
+                        <ellipse cx="18" cy="-2" rx="6" ry="13" transform="rotate(46)" fill="#FBCFE8"/>
+                    </g>
+                    <g transform="translate(132,78)">
+                        <ellipse cx="0" cy="-9" rx="6" ry="14" fill="#EC4899"/>
+                        <ellipse cx="-8" cy="-6" rx="5" ry="12" transform="rotate(-22)" fill="#F9A8D4"/>
+                        <ellipse cx="8" cy="-6" rx="5" ry="12" transform="rotate(22)" fill="#F9A8D4"/>
+                    </g>
+                </svg>`;
+            }
+            if (scene === 'chrysanthemum') {
+                return `<svg viewBox="0 0 220 135" class="w-full h-full">
+                    <circle cx="52" cy="34" r="19" fill="#FDE68A" opacity="0.7"/>
+                    <path d="M68 126 Q74 88 86 58 M124 126 Q126 96 134 74" fill="none" stroke="#15803D" stroke-width="2.6" stroke-linecap="round"/>
+                    <g transform="translate(86,54)">
+                        <circle r="18" fill="#FBBF24"/>
+                        <circle r="13" fill="#F59E0B"/>
+                        <circle r="7" fill="#B45309"/>
+                    </g>
+                    <g transform="translate(134,72)">
+                        <circle r="14" fill="#FDE047"/>
+                        <circle r="9" fill="#F59E0B"/>
+                        <circle r="4.5" fill="#92400E"/>
+                    </g>
+                    <ellipse cx="64" cy="92" rx="12" ry="5" transform="rotate(-25 64 92)" fill="#22C55E" opacity="0.7"/>
+                    <ellipse cx="104" cy="98" rx="11" ry="5" transform="rotate(20 104 98)" fill="#16A34A" opacity="0.7"/>
+                </svg>`;
+            }
+            if (scene === 'bamboo') {
+                return `<svg viewBox="0 0 220 135" class="w-full h-full">
+                    <circle cx="158" cy="40" r="24" fill="#FEF3C7" opacity="0.8"/>
+                    <line x1="56" y1="128" x2="56" y2="14" stroke="#15803D" stroke-width="3.6" stroke-linecap="round"/>
+                    <line x1="82" y1="128" x2="86" y2="24" stroke="#16A34A" stroke-width="2.8" stroke-linecap="round"/>
+                    <line x1="49" y1="46" x2="63" y2="46" stroke="#14532D" stroke-width="2"/>
+                    <line x1="49" y1="84" x2="63" y2="84" stroke="#14532D" stroke-width="2"/>
+                    <path d="M56 46 Q82 32 104 38 Q82 48 56 46 Z" fill="#22C55E"/>
+                    <path d="M56 46 Q34 30 16 36 Q34 46 56 46 Z" fill="#16A34A"/>
+                    <path d="M84 64 Q112 50 132 56 Q110 66 84 64 Z" fill="#4ADE80"/>
+                    <path d="M56 84 Q80 72 98 78 Q80 86 56 84 Z" fill="#15803D"/>
+                </svg>`;
+            }
+            if (scene === 'lantern') {
+                return `<svg viewBox="0 0 220 135" class="w-full h-full">
+                    <circle cx="158" cy="38" r="22" fill="#FDE047" opacity="0.85"/>
+                    <path d="M126 44 Q152 38 178 44" fill="none" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="68" y1="8" x2="68" y2="32" stroke="#B45309" stroke-width="2"/>
+                    <rect x="52" y="32" width="32" height="38" rx="14" fill="#DC2626" stroke="#F59E0B" stroke-width="2"/>
+                    <line x1="68" y1="32" x2="68" y2="70" stroke="#FDE047" stroke-width="1.2"/>
+                    <line x1="68" y1="70" x2="68" y2="88" stroke="#F59E0B" stroke-width="2.5"/>
+                    <line x1="112" y1="8" x2="112" y2="24" stroke="#B45309" stroke-width="1.8"/>
+                    <rect x="100" y="24" width="24" height="28" rx="10" fill="#EA580C" stroke="#FDE047" stroke-width="1.6"/>
+                    <line x1="112" y1="52" x2="112" y2="66" stroke="#F59E0B" stroke-width="2"/>
+                </svg>`;
+            }
+            return `<svg viewBox="0 0 220 135" class="w-full h-full">
+                <circle cx="164" cy="34" r="18" fill="#FDE68A" opacity="0.85"/>
+                <path d="M12 114 L58 58 L98 114 Z" fill="#94A3B8" opacity="0.45"/>
+                <path d="M56 114 L112 44 L168 114 Z" fill="#64748B" opacity="0.38"/>
+                <path d="M124 114 L164 68 L206 114 Z" fill="#94A3B8" opacity="0.42"/>
+                <path d="M14 116 Q66 108 118 116 T208 116" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M28 124 Q82 117 136 124 T202 124" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        function buildBlocPageHtml(dateObj) {
+            const solarDay = dateObj.getDate();
+            const solarMonth = dateObj.getMonth() + 1;
+            const solarYear = dateObj.getFullYear();
+            const dayOfWeek = dateObj.getDay();
+            const isSunday = dayOfWeek === 0;
+
+            const today = new Date();
+            const isToday = solarDay === today.getDate() && solarMonth === (today.getMonth() + 1) && solarYear === today.getFullYear();
+
+            const lunar = LunarEngine.convertSolar2Lunar(solarDay, solarMonth, solarYear);
+            const yearCanChi = LunarEngine.getYearCanChi(lunar.year);
+            const monthCanChi = LunarEngine.getMonthCanChi(lunar.month, lunar.year);
+            const dayCanChi = LunarEngine.getDayCanChi(lunar.jd);
+            const hoangDao = LunarEngine.getGioHoangDao(lunar.jd);
+
+            const art = getDailyArtTheme(dateObj);
+            const monthNamesVi = ['MỘT', 'HAI', 'BA', 'TƯ', 'NĂM', 'SÁU', 'BẢY', 'TÁM', 'CHÍN', 'MƯỜI', 'MƯỜI MỘT', 'MƯỜI HAI'];
+            const monthNamesEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            const weekdaysVi = ['CHỦ NHẬT', 'THỨ HAI', 'THỨ BA', 'THỨ TƯ', 'THỨ NĂM', 'THỨ SÁU', 'THỨ BẢY'];
+
+            const solarNumStr = String(solarDay).padStart(2, '0');
+            const lunarStr = `${String(lunar.day).padStart(2, '0')} / ${String(lunar.month).padStart(2, '0')}${lunar.leap ? ' Nhuận' : ''}`;
+            const solarColorClass = isSunday ? 'text-[#DC2626] dark:text-[#F87171]' : 'text-[#1D4ED8] dark:text-[#60A5FA]';
+            const badgeBgClass = isSunday ? 'bg-[#DC2626]' : 'bg-[#1D4ED8]';
+
+            return `
+                <div class="flex flex-col justify-between">
+                    <!-- PHẦN TRÊN: TRANH THỦY MẶC & CÂU THƯ PHÁP (CHỈ HIỆN KHI MÀN HÌNH NGANG) -->
+                    <div class="landscape-only-block hidden relative bg-gradient-to-br ${art.palette.artBg} dark:from-[#26211D] dark:via-[#1E1B18] dark:to-[#241E1A] px-2.5 pt-2 pb-1.5 border-b border-[#E6D9BE]/70 dark:border-[#332D29]">
+                        <div class="flex items-center justify-between gap-1.5 mb-1">
+                            <span class="px-2 py-0.5 rounded-lg bg-[#B91C1C] text-[#FEF08A] text-[11px] font-extrabold tracking-wider shadow-xs">
+                                ${solarYear}
+                            </span>
+                            <span class="text-[9.5px] font-semibold text-[#92400E] dark:text-[#FBBF24] bg-white/80 dark:bg-[#2E2722] px-2 py-0.5 rounded-full border border-[#FDE68A]/80 dark:border-[#443B34] truncate">
+                                ✦ ${art.palette.name}
+                            </span>
+                            ${isToday
+                                ? `<span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] dark:bg-[#332718] text-[#B45309] dark:text-[#FBBF24] text-[9.5px] font-bold shrink-0">Hôm nay</span>`
+                                : `<button type="button" data-action="back-today" class="px-2 py-0.5 rounded-full bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-[9.5px] font-semibold shadow-xs transition shrink-0">Về hôm nay</button>`
+                            }
+                        </div>
+
+                        <div class="bloc-scene-wrap grid grid-cols-12 items-center gap-1.5 min-h-[72px]">
+                            <div class="bloc-scene-box col-span-7 h-[70px]">
+                                ${buildSceneSvg(art.palette.scene)}
+                            </div>
+                            <div class="col-span-5 flex flex-col items-center justify-center text-center pr-0.5">
+                                <p class="bloc-calli-text font-calligraphy text-[18px] font-bold text-[#991B1B] dark:text-[#FBBF24] leading-tight">
+                                    ${art.calli.line1}
+                                </p>
+                                <p class="bloc-calli-text font-calligraphy text-[18px] font-bold text-[#991B1B] dark:text-[#FBBF24] leading-tight -mt-1">
+                                    ${art.calli.line2}
+                                </p>
+                                <span class="bloc-seal-box mt-1 inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#B91C1C] text-[#FEF08A] font-calligraphy text-[10px] font-bold border border-[#F59E0B] shadow-xs">
+                                    ${art.calli.seal}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DẢI BĂNG VÀNG TÊN THÁNG (HIỂN THỊ TRÊN CẢ MÀN HÌNH DỌC LẪN NGANG) -->
+                    <div style="background: ${art.palette.ribbon}; color: ${art.palette.ribbonText};"
+                         class="bloc-ribbon-bar px-4 py-2.5 flex items-center justify-between shadow-xs">
+                        <span class="bloc-ribbon-vi text-xs sm:text-sm font-extrabold tracking-wider uppercase">
+                            THÁNG ${monthNamesVi[solarMonth - 1]}
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span class="bloc-ribbon-en font-calligraphy text-lg sm:text-xl font-bold italic">
+                                ${monthNamesEn[solarMonth - 1]}
+                            </span>
+                            ${!isToday
+                                ? `<button type="button" data-action="back-today" class="portrait-only-inline px-2.5 py-0.5 rounded-full bg-[#991B1B] text-white text-[10px] font-semibold shadow-xs">Về hôm nay</button>`
+                                : ``
+                            }
+                        </div>
+                    </div>
+
+                    <!-- PHẦN THÂN DƯỚI TỜ LỊCH: SỐ NGÀY DƯƠNG LỊCH & ÂM LỊCH -->
+                    <div class="bloc-body-pad px-4 sm:px-6 pt-4 pb-3.5">
+                        <div class="portrait-only-flex flex items-center justify-between mb-3 px-3 py-1.5 rounded-2xl ${art.palette.pillBg} border ${art.palette.pillBorder}">
+                            <span class="text-xs font-semibold text-[#92400E] dark:text-[#FBBF24]">✦ ${art.palette.name}</span>
+                            <span class="font-calligraphy text-base font-bold text-[#991B1B] dark:text-[#FBBF24]">“${art.calli.line1} ${art.calli.line2}”</span>
+                        </div>
+
+                        <div class="grid grid-cols-12 items-center gap-2">
+                            <!-- Cột trái: Số ngày Dương lịch cỡ lớn -->
+                            <div class="col-span-6 flex flex-col items-center justify-center border-r border-dashed border-[#E6D9BE] dark:border-[#332D29] pr-2">
+                                <div class="bloc-solar-num text-[76px] sm:text-[92px] font-extrabold leading-none tracking-tight ${solarColorClass} select-none">
+                                    ${solarNumStr}
+                                </div>
+                                <p class="mt-1.5 text-[10.5px] sm:text-xs font-semibold text-center text-[#6B7280] dark:text-[#9CA3AF] uppercase tracking-wide leading-tight">
+                                    ${art.festivalNote || `${art.calli.line1} • ${art.calli.line2}`}
+                                </p>
+                            </div>
+
+                            <!-- Cột phải: Số ngày Âm lịch + Huy hiệu Thứ + Can Chi -->
+                            <div class="col-span-6 flex flex-col items-center justify-center text-center pl-2">
+                                <span class="text-[10px] font-bold tracking-widest uppercase text-[#B45309] dark:text-[#FBBF24]">
+                                    ÂM LỊCH
+                                </span>
+                                <div class="bloc-lunar-num text-2xl sm:text-3xl font-extrabold text-[#B45309] dark:text-[#FBBF24] mt-0.5 leading-tight">
+                                    ${lunarStr}
+                                </div>
+
+                                <span class="bloc-weekday-pill mt-1.5 px-3.5 py-0.5 rounded-full ${badgeBgClass} text-white text-[11px] font-bold tracking-wider shadow-xs">
+                                    ${weekdaysVi[dayOfWeek]}
+                                </span>
+
+                                <div class="bloc-canchi-box mt-2 space-y-0.5 text-xs leading-tight">
+                                    <p class="font-bold text-[#991B1B] dark:text-[#FBBF24]">
+                                        NĂM ${yearCanChi.toUpperCase()}
+                                    </p>
+                                    <p class="text-[#4B5563] dark:text-[#D1D5DB]">
+                                        Tháng ${monthCanChi}
+                                    </p>
+                                    <p class="text-[#4B5563] dark:text-[#D1D5DB]">
+                                        Ngày ${dayCanChi}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chân tờ lịch: Giờ Hoàng Đạo & Gợi ý vuốt -->
+                        <div class="bloc-footer-box mt-3.5 pt-2.5 border-t border-dashed border-[#E6D9BE] dark:border-[#332D29] text-center space-y-0.5">
+                            <p class="bloc-hoangdao-text text-xs font-medium text-[#92400E] dark:text-[#FBBF24] leading-snug">
+                                ✨ Giờ tốt: <span class="font-semibold">${hoangDao}</span>
+                            </p>
+                            <p class="text-[10px] text-[#9CA3AF]">
+                                Vuốt phải tăng ngày • Vuốt trái lùi ngày
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =================================================================== */
+        /* 4. DỮ LIỆU MẪU GIA ĐÌNH VIỆT NAM                                    */
+        /* =================================================================== */
+        const SAMPLE_EVENTS_TEMPLATE = [
+            {
+                id: 'evt_sample_1',
+                title: 'Giỗ Bà Ngoại',
+                category: 'gio',
+                calendarType: 'lunar',
+                day: 23,
+                month: 10,
+                originYear: 2015,
+                isLeapMonth: false,
+                notes: 'Chuẩn bị mâm cơm cúng trưa, đặt xôi gấc và gà luộc.',
+                historyLogs: [
+                    { year: 2025, note: 'Cả gia đình con cháu về đông đủ tại nhà thờ họ.' }
+                ]
+            },
+            {
+                id: 'evt_sample_2',
+                title: 'Sinh nhật Bố',
+                category: 'sinhnhat',
+                calendarType: 'solar',
+                day: 15,
+                month: 12,
+                originYear: 1968,
+                isLeapMonth: false,
+                notes: 'Đặt bánh kem ít ngọt và tổ chức bữa tối ấm cúng.',
+                historyLogs: []
+            },
+            {
+                id: 'evt_sample_3',
+                title: 'Tết Nguyên Đán (Mùng 1 Tết)',
+                category: 'letet',
+                calendarType: 'lunar',
+                day: 1,
+                month: 1,
+                originYear: null,
+                isLeapMonth: false,
+                notes: 'Cúng giao thừa, chúc Tết ông bà và mừng tuổi đầu năm.',
+                historyLogs: []
+            },
+            {
+                id: 'evt_sample_4',
+                title: 'Kỷ niệm ngày cưới Bố Mẹ',
+                category: 'kyniem',
+                calendarType: 'solar',
+                day: 20,
+                month: 11,
+                originYear: 1995,
+                isLeapMonth: false,
+                notes: 'Chụp ảnh gia đình kỷ niệm và tặng hoa tươi.',
+                historyLogs: []
+            }
+        ];
+
+        /* =================================================================== */
+        /* 5. BỘ ĐIỀU KHIỂN ỨNG DỤNG CHÍNH (APP CONTROLLER)                    */
+        /* =================================================================== */
+        const AppController = {
+            state: {
+                blocDate: new Date(),
+                selectedYear: new Date().getFullYear(),
+                selectedMonth: new Date().getMonth() + 1,
+                weekStartDate: null,
+                yearGridStart: Math.floor(new Date().getFullYear() / 12) * 12,
+                activeTab: 'month',
+                searchQuery: '',
+                selectedCategory: 'all',
+                events: [],
+                activeHistoryEventId: null
+            },
+
+            init() {
+                this.applySavedTheme();
+
+                const savedEvents = StorageService.getEvents();
+                if (savedEvents && Array.isArray(savedEvents) && savedEvents.length > 0) {
+                    this.state.events = savedEvents;
+                } else {
+                    this.state.events = JSON.parse(JSON.stringify(SAMPLE_EVENTS_TEMPLATE));
+                    StorageService.saveEvents(this.state.events);
+                }
+
+                this.state.weekStartDate = this.getMondayOfWeek(this.state.blocDate);
+
+                this.bindGlobalEvents();
+                this.bindBlocSwipeEvents();
+                this.renderAll();
+            },
+
+            applySavedTheme() {
+                const theme = StorageService.getTheme();
+                const htmlEl = document.documentElement;
+                const moonIcon = document.getElementById('themeIconMoon');
+                const sunIcon = document.getElementById('themeIconSun');
+                if (theme === 'dark') {
+                    htmlEl.classList.add('dark');
+                    moonIcon.classList.add('hidden');
+                    sunIcon.classList.remove('hidden');
+                } else {
+                    htmlEl.classList.remove('dark');
+                    moonIcon.classList.remove('hidden');
+                    sunIcon.classList.add('hidden');
+                }
+            },
+
+            toggleTheme() {
+                const isDark = document.documentElement.classList.contains('dark');
+                const nextTheme = isDark ? 'light' : 'dark';
+                StorageService.saveTheme(nextTheme);
+                this.applySavedTheme();
+            },
+
+            getMondayOfWeek(dateObj) {
+                const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+                const day = d.getDay();
+                const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+                return new Date(d.setDate(diff));
+            },
+
+            formatDateVi(dateObj) {
+                const dd = String(dateObj.getDate()).padStart(2, '0');
+                const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+                return `${dd}/${mm}/${dateObj.getFullYear()}`;
+            },
+
+            getCategoryMeta(cat) {
+                const map = {
+                    gio: { label: '🕯️ Ngày giỗ', bg: 'bg-[#FEF3C7] dark:bg-[#332718]', text: 'text-[#92400E] dark:text-[#FBBF24]', dot: 'bg-[#D97706]' },
+                    sinhnhat: { label: '🎂 Sinh nhật', bg: 'bg-[#FCE7F3] dark:bg-[#331B28]', text: 'text-[#9D174D] dark:text-[#F472B6]', dot: 'bg-[#EC4899]' },
+                    kyniem: { label: '💞 Kỷ niệm', bg: 'bg-[#FFE4E6] dark:bg-[#331A1E]', text: 'text-[#991B1B] dark:text-[#FB7185]', dot: 'bg-[#E11D48]' },
+                    letet: { label: '🏮 Lễ Tết / Khác', bg: 'bg-[#E0F2FE] dark:bg-[#172836]', text: 'text-[#075985] dark:text-[#38BDF8]', dot: 'bg-[#0284C7]' }
+                };
+                return map[cat] || map.letet;
+            },
+
+            resolveEventOccurrencesForYear(targetYear) {
+                const occurrences = [];
+                for (const ev of this.state.events) {
+                    let solarDate = null;
+                    let lunarInfoText = '';
+
+                    if (ev.calendarType === 'solar') {
+                        solarDate = new Date(targetYear, ev.month - 1, ev.day);
+                        if (solarDate.getMonth() + 1 !== ev.month) continue;
+                        const l = LunarEngine.convertSolar2Lunar(ev.day, ev.month, targetYear);
+                        lunarInfoText = `${String(l.day).padStart(2, '0')}/${String(l.month).padStart(2, '0')} âm lịch`;
+                    } else {
+                        solarDate = LunarEngine.convertLunar2Solar(ev.day, ev.month, targetYear, Boolean(ev.isLeapMonth));
+                        if (!solarDate && ev.isLeapMonth) {
+                            solarDate = LunarEngine.convertLunar2Solar(ev.day, ev.month, targetYear, false);
+                        }
+                        if (!solarDate) continue;
+                        lunarInfoText = `${String(ev.day).padStart(2, '0')}/${String(ev.month).padStart(2, '0')}${ev.isLeapMonth ? ' nhuận' : ''} âm lịch`;
+                    }
+
+                    const yearsElapsed = (ev.originYear && targetYear >= ev.originYear) ? (targetYear - ev.originYear) : null;
+                    occurrences.push({
+                        ...ev,
+                        solarDate,
+                        solarYear: solarDate.getFullYear(),
+                        solarMonth: solarDate.getMonth() + 1,
+                        solarDay: solarDate.getDate(),
+                        lunarInfoText,
+                        yearsElapsed
+                    });
+                }
+                return occurrences.sort((a, b) => a.solarDate - b.solarDate);
+            },
+
+            getFilteredOccurrences(targetYear) {
+                const all = this.resolveEventOccurrencesForYear(targetYear);
+                const q = this.state.searchQuery.trim().toLowerCase();
+                return all.filter(item => {
+                    const matchCat = this.state.selectedCategory === 'all' || item.category === this.state.selectedCategory;
+                    const matchQuery = !q || item.title.toLowerCase().includes(q) || (item.notes && item.notes.toLowerCase().includes(q));
+                    return matchCat && matchQuery;
+                });
+            },
+
+            /* =============================================================== */
+            /* HIỆU ỨNG TRƯỢT CHỈ ÁP DỤNG TRÊN TỜ LỊCH NGÀY & ĐỒNG BỘ CÓ CHỌN LỌC */
+            /* =============================================================== */
+            bindBlocSwipeEvents() {
+                const stack = document.getElementById('blocBookStack');
+                const paper = document.getElementById('blocPaperInner');
+                const underPage = document.getElementById('blocUnderPage');
+                if (!stack || !paper || !underPage) return;
+
+                let isDragging = false;
+                let isAnimating = false;
+                let startX = 0;
+                let startY = 0;
+                let currentDx = 0;
+                let directionLocked = null;
+                let previewDelta = 0;
+
+                const resetDragVisuals = (animateBack = false) => {
+                    if (animateBack) {
+                        paper.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease';
+                    } else {
+                        paper.style.transition = 'none';
+                    }
+                    paper.style.transform = 'translateX(0px)';
+                    paper.style.opacity = '1';
+
+                    setTimeout(() => {
+                        if (!isDragging && !isAnimating) {
+                            underPage.classList.add('hidden');
+                            underPage.innerHTML = '';
+                            previewDelta = 0;
+                        }
+                    }, animateBack ? 260 : 0);
+                };
+
+                const completeSlide = (delta) => {
+                    isAnimating = true;
+                    const width = stack.offsetWidth || 380;
+                    const exitX = delta > 0 ? width : -width;
+
+                    if (previewDelta !== delta) {
+                        const d = this.state.blocDate;
+                        const targetDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() + delta);
+                        underPage.innerHTML = buildBlocPageHtml(targetDate);
+                        underPage.classList.remove('hidden');
+                        underPage.classList.add('flex');
+                    }
+
+                    paper.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease';
+                    paper.style.transform = `translateX(${exitX}px)`;
+                    paper.style.opacity = '0.25';
+
+                    setTimeout(() => {
+                        this.stepBlocDay(delta);
+                        paper.style.transition = 'none';
+                        paper.style.transform = 'translateX(0px)';
+                        paper.style.opacity = '1';
+                        underPage.classList.add('hidden');
+                        underPage.innerHTML = '';
+                        previewDelta = 0;
+                        isAnimating = false;
+                    }, 240);
+                };
+
+                const onStart = (clientX, clientY, target) => {
+                    if (isAnimating) return;
+                    if (target && target.closest('button')) return;
+                    isDragging = true;
+                    startX = clientX;
+                    startY = clientY;
+                    currentDx = 0;
+                    directionLocked = null;
+                    previewDelta = 0;
+                    paper.style.transition = 'none';
+                };
+
+                const onMove = (clientX, clientY, eventObj) => {
+                    if (!isDragging || isAnimating) return;
+                    const dx = clientX - startX;
+                    const dy = clientY - startY;
+
+                    if (!directionLocked) {
+                        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+                        directionLocked = Math.abs(dx) >= Math.abs(dy) ? 'horizontal' : 'vertical';
+                    }
+
+                    if (directionLocked === 'vertical') {
+                        isDragging = false;
+                        return;
+                    }
+
+                    if (eventObj && eventObj.cancelable) eventObj.preventDefault();
+                    currentDx = dx;
+
+                    const delta = dx > 0 ? 1 : -1;
+                    if (previewDelta !== delta) {
+                        previewDelta = delta;
+                        const d = this.state.blocDate;
+                        const nextPreviewDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() + delta);
+                        underPage.innerHTML = buildBlocPageHtml(nextPreviewDate);
+                        underPage.classList.remove('hidden');
+                        underPage.classList.add('flex');
+                    }
+
+                    const width = stack.offsetWidth || 380;
+                    const ratio = Math.min(1, Math.abs(dx) / width);
+                    paper.style.transform = `translateX(${dx}px)`;
+                    paper.style.opacity = String(1 - ratio * 0.35);
+                };
+
+                const onEnd = () => {
+                    if (!isDragging || isAnimating) return;
+                    isDragging = false;
+                    if (directionLocked !== 'horizontal') {
+                        resetDragVisuals(false);
+                        return;
+                    }
+                    if (Math.abs(currentDx) > 55) {
+                        completeSlide(currentDx > 0 ? 1 : -1);
+                    } else {
+                        resetDragVisuals(true);
+                    }
+                };
+
+                stack.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) {
+                        onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+                    }
+                }, { passive: true });
+
+                stack.addEventListener('touchmove', (e) => {
+                    if (e.touches.length === 1) {
+                        onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+                    }
+                }, { passive: false });
+
+                stack.addEventListener('touchend', onEnd);
+                stack.addEventListener('touchcancel', () => resetDragVisuals(true));
+
+                stack.addEventListener('mousedown', (e) => {
+                    if (e.button === 0) onStart(e.clientX, e.clientY, e.target);
+                });
+                window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY, e));
+                window.addEventListener('mouseup', onEnd);
+            },
+
+            stepBlocDay(delta) {
+                const prevDate = this.state.blocDate;
+                const prevMonday = this.getMondayOfWeek(prevDate).getTime();
+                const prevMonth = prevDate.getMonth() + 1;
+                const prevYear = prevDate.getFullYear();
+
+                const nextDate = new Date(prevDate.getFullYear(), prevDate.getMonth(), prevDate.getDate() + delta);
+                this.state.blocDate = nextDate;
+                this.renderCalendarBlockCard();
+
+                const nextMonday = this.getMondayOfWeek(nextDate).getTime();
+                const nextMonth = nextDate.getMonth() + 1;
+                const nextYear = nextDate.getFullYear();
+
+                const weekChanged = prevMonday !== nextMonday;
+                const monthChanged = prevMonth !== nextMonth || prevYear !== nextYear;
+                const yearChanged = prevYear !== nextYear;
+
+                if (yearChanged) {
+                    this.state.selectedYear = nextYear;
+                    this.state.yearGridStart = Math.floor(nextYear / 12) * 12;
+                    this.renderHeaderYear();
+                    this.renderUpcomingEvents();
+                }
+                if (monthChanged) {
+                    this.state.selectedMonth = nextMonth;
+                }
+                if (weekChanged) {
+                    this.state.weekStartDate = new Date(nextMonday);
+                }
+
+                if (
+                    (this.state.activeTab === 'week' && weekChanged) ||
+                    ((this.state.activeTab === 'month' || this.state.activeTab === 'grid') && monthChanged) ||
+                    (this.state.activeTab === 'year' && yearChanged)
+                ) {
+                    this.renderMainViews();
+                }
+            },
+
+            /* =============================================================== */
+            /* RENDER TỪNG THÀNH PHẦN GIAO DIỆN                                */
+            /* =============================================================== */
+            renderAll() {
+                this.renderHeaderYear();
+                this.renderCalendarBlockCard();
+                this.renderUpcomingEvents();
+                this.renderTabButtons();
+                this.renderCategoryButtons();
+                this.renderMainViews();
+            },
+
+            renderHeaderYear() {
+                const y = this.state.selectedYear;
+                const canChi = LunarEngine.getYearCanChi(y);
+                document.getElementById('headerYearLabel').textContent = `Năm ${y} - ${canChi}`;
+
+                const start = this.state.yearGridStart;
+                document.getElementById('yearGridRangeLabel').textContent = `${start} – ${start + 11}`;
+                const grid = document.getElementById('yearPickerGrid');
+                grid.innerHTML = '';
+                for (let yr = start; yr < start + 12; yr++) {
+                    const isSelected = yr === y;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `py-2 px-1 rounded-2xl text-center transition border ${
+                        isSelected
+                            ? 'bg-[#991B1B] text-white border-[#991B1B] font-bold'
+                            : 'bg-[#FAF4E8]/70 dark:bg-[#161412] border-transparent hover:border-[#B45309] text-[#1F2937] dark:text-[#E5E7EB]'
+                    }`;
+                    btn.innerHTML = `
+                        <div class="text-xs font-bold">${yr}</div>
+                        <div class="text-[10px] opacity-80">${LunarEngine.getYearCanChi(yr)}</div>
+                    `;
+                    btn.addEventListener('click', () => {
+                        this.state.selectedYear = yr;
+                        this.state.blocDate = new Date(yr, this.state.blocDate.getMonth(), Math.min(28, this.state.blocDate.getDate()));
+                        this.state.weekStartDate = this.getMondayOfWeek(this.state.blocDate);
+                        document.getElementById('yearPickerPopover').classList.add('hidden');
+                        this.renderAll();
+                    });
+                    grid.appendChild(btn);
+                }
+            },
+
+            renderCalendarBlockCard() {
+                const paper = document.getElementById('blocPaperInner');
+                if (!paper) return;
+                paper.innerHTML = buildBlocPageHtml(this.state.blocDate);
+            },
+
+            renderUpcomingEvents() {
+                const container = document.getElementById('upcomingEventsList');
+                const badge = document.getElementById('upcomingCountBadge');
+                const today = new Date();
+                const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                const endWindow = new Date(startOfToday.getTime() + 14 * 86400000);
+
+                const candidateYears = Array.from(new Set([startOfToday.getFullYear(), endWindow.getFullYear()]));
+                let upcoming = [];
+                for (const yr of candidateYears) {
+                    const list = this.resolveEventOccurrencesForYear(yr);
+                    for (const item of list) {
+                        if (item.solarDate >= startOfToday && item.solarDate <= endWindow) {
+                            const diffDays = Math.round((item.solarDate - startOfToday) / 86400000);
+                            upcoming.push({ ...item, diffDays });
+                        }
+                    }
+                }
+                upcoming.sort((a, b) => a.diffDays - b.diffDays);
+
+                badge.textContent = `${upcoming.length} sự kiện`;
+
+                if (upcoming.length === 0) {
+                    container.innerHTML = `
+                        <div class="py-4 px-4 rounded-2xl bg-[#FAF4E8]/70 dark:bg-[#161412] border border-dashed border-[#E6D9BE] dark:border-[#332D29] text-center">
+                            <p class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                                Không có ngày giỗ hay kỷ niệm nào trong 14 ngày tới. Gia đạo thảnh thơi, bình an!
+                            </p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = upcoming.map(ev => {
+                    const meta = this.getCategoryMeta(ev.category);
+                    const countdownBadge = ev.diffDays === 0
+                        ? `<span class="px-2.5 py-0.5 rounded-full bg-[#991B1B] text-white text-[10px] font-bold">HÔM NAY</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-full bg-[#FEF3C7] dark:bg-[#332718] text-[#B45309] dark:text-[#FBBF24] text-[10px] font-bold">Còn ${ev.diffDays} ngày</span>`;
+
+                    return `
+                        <div class="p-3.5 rounded-2xl bg-[#FAF4E8]/80 dark:bg-[#161412] border border-[#E6D9BE]/80 dark:border-[#332D29] flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:border-[#B45309] transition">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    ${countdownBadge}
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${meta.bg} ${meta.text}">${meta.label}</span>
+                                    <span class="text-sm font-bold text-[#1F2937] dark:text-[#F3F4F6]">${ev.title}</span>
+                                </div>
+                                ${ev.notes ? `<p class="text-xs text-[#6B7280] dark:text-[#9CA3AF] line-clamp-1">${ev.notes}</p>` : ''}
+                            </div>
+                            <div class="text-left sm:text-right shrink-0">
+                                <div class="text-xs font-bold text-[#991B1B] dark:text-[#FBBF24]">
+                                    ${String(ev.solarDay).padStart(2, '0')}/${String(ev.solarMonth).padStart(2, '0')} (${ev.lunarInfoText})
+                                </div>
+                                ${ev.yearsElapsed !== null ? `<div class="text-[10px] text-[#6B7280]">Kỷ niệm ${ev.yearsElapsed} năm</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            },
+
+            renderTabButtons() {
+                document.querySelectorAll('.view-tab-btn').forEach(btn => {
+                    const isActive = btn.dataset.tab === this.state.activeTab;
+                    btn.className = `view-tab-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
+                        isActive
+                            ? 'bg-[#991B1B] text-white shadow-xs'
+                            : 'text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#991B1B] dark:hover:text-[#FBBF24]'
+                    }`;
+                });
+            },
+
+            renderCategoryButtons() {
+                document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                    const isActive = btn.dataset.cat === this.state.selectedCategory;
+                    btn.className = `cat-filter-btn px-3 py-1 rounded-full text-xs font-medium border transition ${
+                        isActive
+                            ? 'bg-[#991B1B] text-white border-[#991B1B]'
+                            : 'bg-[#FAF4E8]/70 dark:bg-[#161412] text-[#4B5563] dark:text-[#D1D5DB] border-[#E6D9BE] dark:border-[#332D29] hover:border-[#B45309]'
+                    }`;
+                });
+            },
+
+            renderMainViews() {
+                const container = document.getElementById('mainViewContainer');
+                const tab = this.state.activeTab;
+
+                if (tab === 'week') {
+                    this.renderWeekView(container);
+                } else if (tab === 'month') {
+                    this.renderMonthView(container);
+                } else if (tab === 'year') {
+                    this.renderYearView(container);
+                } else {
+                    this.renderGridView(container);
+                }
+            },
+
+            renderEventCardHtml(ev) {
+                const meta = this.getCategoryMeta(ev.category);
+                const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+                const today = new Date();
+                const isToday = ev.solarDay === today.getDate() && ev.solarMonth === (today.getMonth() + 1) && ev.solarYear === today.getFullYear();
+
+                return `
+                    <div class="p-4 rounded-2xl bg-[#FAF4E8]/65 dark:bg-[#161412] border border-[#E6D9BE] dark:border-[#332D29] hover:border-[#B45309] transition flex flex-col sm:flex-row gap-3.5 justify-between">
+                        <div class="flex gap-3.5 items-start">
+                            <div class="w-24 shrink-0 sm:border-r border-[#E6D9BE] dark:border-[#332D29] sm:pr-3">
+                                <div class="text-sm font-extrabold text-[#1F2937] dark:text-[#F3F4F6]">
+                                    ${String(ev.solarDay).padStart(2, '0')}/${String(ev.solarMonth).padStart(2, '0')}/${ev.solarYear}
+                                </div>
+                                <div class="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                                    ${weekdays[ev.solarDate.getDay()]}
+                                </div>
+                                <div class="text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] mt-0.5">
+                                    ${ev.lunarInfoText}
+                                </div>
+                                ${isToday ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#991B1B] text-white text-[10px] font-bold">Hôm nay</span>` : ''}
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${meta.bg} ${meta.text}">
+                                        ${meta.label}
+                                    </span>
+                                    ${ev.yearsElapsed !== null ? `<span class="text-[11px] font-medium text-[#6B7280]">• ${ev.yearsElapsed} năm</span>` : ''}
+                                </div>
+                                <h4 class="text-base font-bold text-[#1F2937] dark:text-[#F3F4F6]">${ev.title}</h4>
+                                ${ev.notes ? `<p class="text-xs text-[#4B5563] dark:text-[#9CA3AF] leading-relaxed">${ev.notes}</p>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="flex sm:flex-col items-center justify-end gap-1.5 shrink-0">
+                            <button type="button" data-action="history" data-id="${ev.id}" title="Nhật ký qua các năm"
+                                class="p-2 rounded-xl hover:bg-white dark:hover:bg-[#221F1D] text-[#6B7280] hover:text-[#B45309] transition">
+                                📜
+                            </button>
+                            <button type="button" data-action="edit" data-id="${ev.id}" title="Chỉnh sửa sự kiện"
+                                class="p-2 rounded-xl hover:bg-white dark:hover:bg-[#221F1D] text-[#6B7280] hover:text-[#1D4ED8] transition">
+                                ✏️
+                            </button>
+                            <button type="button" data-action="delete" data-id="${ev.id}" title="Xóa sự kiện"
+                                class="p-2 rounded-xl hover:bg-white dark:hover:bg-[#221F1D] text-[#6B7280] hover:text-[#DC2626] transition">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderWeekView(container) {
+                const start = this.state.weekStartDate || this.getMondayOfWeek(this.state.blocDate);
+                const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+                const years = Array.from(new Set([start.getFullYear(), end.getFullYear()]));
+                let weekEvents = [];
+                for (const yr of years) {
+                    weekEvents = weekEvents.concat(
+                        this.getFilteredOccurrences(yr).filter(ev => ev.solarDate >= start && ev.solarDate <= end)
+                    );
+                }
+
+                container.innerHTML = `
+                    <div class="animate-view space-y-4">
+                        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E6D9BE] dark:border-[#332D29]">
+                            <button type="button" id="prevWeekBtn" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#E6D9BE] dark:border-[#332D29] hover:border-[#B45309] flex items-center justify-center text-xs font-bold shrink-0">◀</button>
+                            <div class="text-center min-w-0">
+                                <h3 class="font-heading text-[15px] sm:text-lg font-bold text-[#991B1B] dark:text-[#FBBF24] leading-snug">
+                                    Tuần ${this.formatDateVi(start)} – ${this.formatDateVi(end)}
+                                </h3>
+                                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-[#FEF3C7] dark:bg-[#332718] text-[#B45309] dark:text-[#FBBF24] text-[11px] font-semibold">
+                                    ${weekEvents.length} sự kiện trong tuần
+                                </span>
+                            </div>
+                            <button type="button" id="nextWeekBtn" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#E6D9BE] dark:border-[#332D29] hover:border-[#B45309] flex items-center justify-center text-xs font-bold shrink-0">▶</button>
+                        </div>
+
+                        ${weekEvents.length > 0
+                            ? `<div class="space-y-3">${weekEvents.map(ev => this.renderEventCardHtml(ev)).join('')}</div>`
+                            : `<div class="py-12 text-center space-y-2">
+                                <div class="text-3xl">🌸</div>
+                                <p class="text-sm font-medium text-[#6B7280] dark:text-[#9CA3AF]">Tuần này gia đình chưa có sự kiện nào được ghi nhận.</p>
+                               </div>`
+                        }
+                    </div>
+                `;
+
+                document.getElementById('prevWeekBtn').addEventListener('click', () => {
+                    this.state.weekStartDate = new Date(start.getFullYear(), start.getMonth(), start.getDate() - 7);
+                    this.renderMainViews();
+                });
+                document.getElementById('nextWeekBtn').addEventListener('click', () => {
+                    this.state.weekStartDate = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 7);
+                    this.renderMainViews();
+                });
+            },
+
+            renderMonthView(container) {
+                const y = this.state.selectedYear;
+                const m = this.state.selectedMonth;
+                const monthEvents = this.getFilteredOccurrences(y).filter(ev => ev.solarMonth === m);
+
+                container.innerHTML = `
+                    <div class="animate-view space-y-4">
+                        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E6D9BE] dark:border-[#332D29]">
+                            <button type="button" id="prevMonthBtn" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#E6D9BE] dark:border-[#332D29] hover:border-[#B45309] flex items-center justify-center text-xs font-bold shrink-0">◀</button>
+                            <div class="text-center min-w-0">
+                                <h3 class="font-heading text-[15px] sm:text-lg font-bold text-[#991B1B] dark:text-[#FBBF24] leading-snug">
+                                    Tháng ${m} Năm ${y} (${LunarEngine.getYearCanChi(y)})
+                                </h3>
+                                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-[#FEF3C7] dark:bg-[#332718] text-[#B45309] dark:text-[#FBBF24] text-[11px] font-semibold">
+                                    ${monthEvents.length} sự kiện trong tháng
+                                </span>
+                            </div>
+                            <button type="button" id="nextMonthBtn" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#E6D9BE] dark:border-[#332D29] hover:border-[#B45309] flex items-center justify-center text-xs font-bold shrink-0">▶</button>
+                        </div>
+
+                        ${monthEvents.length > 0
+                            ? `<div class="space-y-3">${monthEvents.map(ev => this.renderEventCardHtml(ev)).join('')}</div>`
+                            : `<div class="py-12 text-center space-y-2">
+                                <div class="text-3xl">🏮</div>
+                                <p class="text-sm font-medium text-[#6B7280] dark:text-[#9CA3AF]">Tháng ${m}/${y} chưa có sự kiện nào phù hợp bộ lọc.</p>
+                               </div>`
+                        }
+                    </div>
+                `;
+
+                document.getElementById('prevMonthBtn').addEventListener('click', () => {
+                    if (this.state.selectedMonth === 1) {
+                        this.state.selectedMonth = 12;
+                        this.state.selectedYear -= 1;
+                        this.renderHeaderYear();
+                    } else {
+                        this.state.selectedMonth -= 1;
+                    }
+                    this.renderMainViews();
+                });
+
+                document.getElementById('nextMonthBtn').addEventListener('click', () => {
+                    if (this.state.selectedMonth === 12) {
+                        this.state.selectedMonth = 1;
+                        this.state.selectedYear += 1;
+                        this.renderHeaderYear();
+                    } else {
+                        this.state.selectedMonth += 1;
+                    }
+                    this.renderMainViews();
+                });
+            },
+
+            renderYearView(container) {
+                const y = this.state.selectedYear;
+                const yearEvents = this.getFilteredOccurrences(y);
+
+                container.innerHTML = `
+                    <div class="animate-view space-y-4">
+                        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E6D9BE] dark:border-[#332D29]">
+                            <h3 class="font-heading text-[15px] sm:text-lg font-bold text-[#991B1B] dark:text-[#FBBF24] leading-snug">
+                                Toàn Bộ Sự Kiện Năm ${y} (${LunarEngine.getYearCanChi(y)})
+                            </h3>
+                            <span class="px-3 py-1 rounded-full bg-[#FEF3C7] dark:bg-[#332718] text-[#B45309] dark:text-[#FBBF24] text-xs font-semibold whitespace-nowrap shrink-0">
+                                ${yearEvents.length} sự kiện
+                            </span>
+                        </div>
+
+                        ${yearEvents.length > 0
+                            ? `<div class="space-y-3">${yearEvents.map(ev => this.renderEventCardHtml(ev)).join('')}</div>`
+                            : `<div class="py-12 text-center text-sm text-[#6B7280]">Chưa có sự kiện nào trong năm ${y}.</div>`
+                        }
+                    </div>
+                `;
+            },
+
+            renderGridView(container) {
+                const y = this.state.selectedYear;
+                const m = this.state.selectedMonth;
+                const firstDay = new Date(y, m - 1, 1);
+                const daysInMonth = new Date(y, m, 0).getDate();
+                const startOffset = (firstDay.getDay() + 6) % 7;
+                const monthEvents = this.getFilteredOccurrences(y).filter(ev => ev.solarMonth === m);
+
+                const today = new Date();
+                const dayNames = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+
+                const selectedBlocDay = (this.state.blocDate.getFullYear() === y && (this.state.blocDate.getMonth() + 1) === m)
+                    ? this.state.blocDate.getDate()
+                    : null;
+                const selectedDayEvents = selectedBlocDay
+                    ? monthEvents.filter(ev => ev.solarDay === selectedBlocDay)
+                    : [];
+
+                let cellsHtml = '';
+                for (let i = 0; i < startOffset; i++) {
+                    cellsHtml += `<div class="h-[54px] sm:h-[64px] rounded-xl sm:rounded-2xl bg-[#FAF4E8]/35 dark:bg-[#161412]/40"></div>`;
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const lunar = LunarEngine.convertSolar2Lunar(day, m, y);
+                    const dayEvs = monthEvents.filter(ev => ev.solarDay === day);
+                    const isToday = day === today.getDate() && m === (today.getMonth() + 1) && y === today.getFullYear();
+                    const isSelectedBloc = day === selectedBlocDay;
+                    const isSunday = new Date(y, m - 1, day).getDay() === 0;
+                    const isSpecialLunar = lunar.day === 1 || lunar.day === 15;
+
+                    const lunarLabel = lunar.day === 1 ? `${lunar.day}/${lunar.month}` : `${lunar.day}`;
+                    const dotsHtml = dayEvs.slice(0, 3).map(ev => {
+                        const meta = this.getCategoryMeta(ev.category);
+                        return `<span class="w-1.5 h-1.5 rounded-full ${meta.dot}"></span>`;
+                    }).join('');
+
+                    cellsHtml += `
+                        <button type="button" data-grid-day="${day}"
+                            class="h-[54px] sm:h-[64px] p-1.5 sm:p-2 rounded-xl sm:rounded-2xl border flex flex-col justify-between transition relative ${
+                                isSelectedBloc
+                                    ? 'bg-[#FEF3C7] dark:bg-[#332718] border-[#B45309] ring-1 ring-[#B45309] shadow-xs'
+                                    : isToday
+                                        ? 'bg-[#FFF1F2] dark:bg-[#2A1A1D] border-[#991B1B]'
+                                        : 'bg-[#FAF4E8]/75 dark:bg-[#161412] border-[#E6D9BE]/80 dark:border-[#2E2925] hover:border-[#B45309]'
+                            }">
+                            <div class="flex items-center justify-between w-full leading-none">
+                                <span class="text-xs sm:text-sm font-bold ${isSunday ? 'text-[#DC2626]' : 'text-[#1F2937] dark:text-[#F3F4F6]'}">${day}</span>
+                                ${isToday ? `<span class="w-1.5 h-1.5 rounded-full bg-[#991B1B]"></span>` : ``}
+                            </div>
+
+                            <div class="flex items-end justify-between w-full leading-none gap-0.5">
+                                <div class="flex items-center gap-0.5 min-h-[6px]">${dotsHtml}</div>
+                                <span class="text-[9.5px] sm:text-[10px] font-semibold tracking-tighter ${
+                                    isSpecialLunar
+                                        ? 'text-[#B91C1C] dark:text-[#FBBF24] font-bold'
+                                        : 'text-[#8C7A6B] dark:text-[#9CA3AF]'
+                                }">${lunarLabel}</span>
+                            </div>
+                        </button>
+                    `;
+                }
+
+                container.innerHTML = `
+                    <div class="animate-view space-y-3.5">
+                        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E6D9BE] dark:border-[#332D29]">
+                            <button type="button" id="gridPrevMonthBtn" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#E6D9BE] dark:border-[#332D29] hover:border-[#B45309] flex items-center justify-center text-xs font-bold shrink-0">◀</button>
+                            <h3 class="font-heading text-[15px] sm:text-lg font-bold text-[#991B1B] dark:text-[#FBBF24] leading-snug text-center">
+                                Lưới Lịch Tháng ${m}/${y}
+                            </h3>
+                            <button type="button" id="gridNextMonthBtn" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#E6D9BE] dark:border-[#332D29] hover:border-[#B45309] flex items-center justify-center text-xs font-bold shrink-0">▶</button>
+                        </div>
+
+                        <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center">
+                            ${dayNames.map((n, idx) => `<div class="text-[11px] font-bold py-1 ${idx === 6 ? 'text-[#DC2626]' : 'text-[#6B7280]'}">${n}</div>`).join('')}
+                        </div>
+
+                        <div class="grid grid-cols-7 gap-1 sm:gap-1.5">
+                            ${cellsHtml}
+                        </div>
+
+                        <!-- Chú thích màu & Chi tiết sự kiện ngày đang chọn trên lưới -->
+                        <div class="pt-3 border-t border-dashed border-[#E6D9BE] dark:border-[#332D29] space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[#6B7280] dark:text-[#9CA3AF]">
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#D97706]"></span>Ngày giỗ</span>
+                                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#EC4899]"></span>Sinh nhật</span>
+                                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#E11D48]"></span>Kỷ niệm</span>
+                                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#0284C7]"></span>Lễ Tết</span>
+                                </div>
+                                <span>Chạm vào ngày để xem</span>
+                            </div>
+
+                            ${selectedBlocDay && selectedDayEvents.length > 0
+                                ? `<div class="space-y-2 pt-1">${selectedDayEvents.map(ev => this.renderEventCardHtml(ev)).join('')}</div>`
+                                : ``
+                            }
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('gridPrevMonthBtn').addEventListener('click', () => {
+                    if (this.state.selectedMonth === 1) {
+                        this.state.selectedMonth = 12;
+                        this.state.selectedYear -= 1;
+                        this.renderHeaderYear();
+                    } else {
+                        this.state.selectedMonth -= 1;
+                    }
+                    this.renderMainViews();
+                });
+
+                document.getElementById('gridNextMonthBtn').addEventListener('click', () => {
+                    if (this.state.selectedMonth === 12) {
+                        this.state.selectedMonth = 1;
+                        this.state.selectedYear += 1;
+                        this.renderHeaderYear();
+                    } else {
+                        this.state.selectedMonth += 1;
+                    }
+                    this.renderMainViews();
+                });
+
+                container.querySelectorAll('[data-grid-day]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const d = Number(btn.dataset.gridDay);
+                        this.state.blocDate = new Date(y, m - 1, d);
+                        this.renderCalendarBlockCard();
+                        this.renderMainViews();
+                    });
+                });
+            },
+
+            /* =============================================================== */
+            /* SỰ KIỆN TƯƠNG TÁC, MODAL & QUẢN LÝ SỰ KIỆN                      */
+            /* =============================================================== */
+            showToast(msg) {
+                const el = document.getElementById('toastNotification');
+                el.textContent = msg;
+                el.classList.remove('hidden');
+                clearTimeout(this._toastTimer);
+                this._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+            },
+
+            showConfirm(title, message, onConfirm) {
+                const modal = document.getElementById('confirmModal');
+                document.getElementById('confirmTitle').textContent = title;
+                document.getElementById('confirmMessage').textContent = message;
+                modal.classList.remove('hidden');
+
+                const okBtn = document.getElementById('confirmOkBtn');
+                const cancelBtn = document.getElementById('confirmCancelBtn');
+
+                const cleanup = () => modal.classList.add('hidden');
+                okBtn.onclick = () => { cleanup(); onConfirm(); };
+                cancelBtn.onclick = cleanup;
+            },
+
+            openEventModal(eventObj = null) {
+                const modal = document.getElementById('eventFormModal');
+                const titleEl = document.getElementById('eventModalTitle');
+
+                if (eventObj) {
+                    titleEl.textContent = 'Chỉnh Sửa Sự Kiện';
+                    document.getElementById('eventIdInput').value = eventObj.id;
+                    document.getElementById('eventTitleInput').value = eventObj.title;
+                    document.getElementById('eventCategoryInput').value = eventObj.category;
+                    document.getElementById('eventCalendarTypeInput').value = eventObj.calendarType;
+                    document.getElementById('eventDayInput').value = eventObj.day;
+                    document.getElementById('eventMonthInput').value = eventObj.month;
+                    document.getElementById('eventOriginYearInput').value = eventObj.originYear || '';
+                    document.getElementById('eventIsLeapMonthInput').checked = Boolean(eventObj.isLeapMonth);
+                    document.getElementById('eventNotesInput').value = eventObj.notes || '';
+                } else {
+                    titleEl.textContent = 'Thêm Sự Kiện Gia Đình';
+                    const d = this.state.blocDate;
+                    const l = LunarEngine.convertSolar2Lunar(d.getDate(), d.getMonth() + 1, d.getFullYear());
+                    document.getElementById('eventIdInput').value = '';
+                    document.getElementById('eventTitleInput').value = '';
+                    document.getElementById('eventCategoryInput').value = 'gio';
+                    document.getElementById('eventCalendarTypeInput').value = 'lunar';
+                    document.getElementById('eventDayInput').value = l.day;
+                    document.getElementById('eventMonthInput').value = l.month;
+                    document.getElementById('eventOriginYearInput').value = '';
+                    document.getElementById('eventIsLeapMonthInput').checked = l.leap;
+                    document.getElementById('eventNotesInput').value = '';
+                }
+
+                this.syncLeapOptionVisibility();
+                modal.classList.remove('hidden');
+            },
+
+            syncLeapOptionVisibility() {
+                const calType = document.getElementById('eventCalendarTypeInput').value;
+                const wrap = document.getElementById('lunarLeapOptionWrap');
+                if (calType === 'lunar') wrap.classList.remove('hidden');
+                else wrap.classList.add('hidden');
+            },
+
+            openHistoryModal(eventId) {
+                const ev = this.state.events.find(item => item.id === eventId);
+                if (!ev) return;
+                this.state.activeHistoryEventId = eventId;
+                document.getElementById('historyModalTitle').textContent = ev.title;
+                document.getElementById('historyModalSubtitle').textContent =
+                    `Ngày ${String(ev.day).padStart(2, '0')}/${String(ev.month).padStart(2, '0')} (${ev.calendarType === 'lunar' ? 'Âm lịch' : 'Dương lịch'})`;
+                document.getElementById('historyYearInput').value = this.state.selectedYear;
+                document.getElementById('historyNoteInput').value = '';
+                this.renderHistoryLogs(ev);
+                document.getElementById('historyModal').classList.remove('hidden');
+            },
+
+            renderHistoryLogs(ev) {
+                const list = document.getElementById('historyLogsList');
+                const logs = (ev.historyLogs || []).slice().sort((a, b) => b.year - a.year);
+                if (logs.length === 0) {
+                    list.innerHTML = `<p class="text-xs text-center text-[#6B7280] py-4">Chưa có nhật ký ghi chép qua các năm cho sự kiện này.</p>`;
+                    return;
+                }
+                list.innerHTML = logs.map((log, idx) => `
+                    <div class="p-3 rounded-2xl bg-[#FAF4E8]/70 dark:bg-[#161412] border border-[#E6D9BE] dark:border-[#332D29] flex items-start justify-between gap-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded-full bg-[#991B1B] text-white text-[10px] font-bold">Năm ${log.year}</span>
+                            <p class="text-xs text-[#1F2937] dark:text-[#E5E7EB] mt-1.5">${log.note}</p>
+                        </div>
+                        <button type="button" data-del-log-idx="${idx}" class="text-xs text-[#9CA3AF] hover:text-[#DC2626]">✕</button>
+                    </div>
+                `).join('');
+
+                list.querySelectorAll('[data-del-log-idx]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const removeIdx = Number(btn.dataset.delLogIdx);
+                        const sorted = (ev.historyLogs || []).slice().sort((a, b) => b.year - a.year);
+                        const targetLog = sorted[removeIdx];
+                        ev.historyLogs = ev.historyLogs.filter(l => l !== targetLog);
+                        StorageService.saveEvents(this.state.events);
+                        this.renderHistoryLogs(ev);
+                    });
+                });
+            },
+
+            bindGlobalEvents() {
+                document.getElementById('themeToggleBtn').addEventListener('click', () => this.toggleTheme());
+
+                document.getElementById('blocBookStack').addEventListener('click', (e) => {
+                    if (e.target.closest('[data-action="back-today"]')) {
+                        const now = new Date();
+                        this.state.blocDate = now;
+                        this.state.selectedYear = now.getFullYear();
+                        this.state.selectedMonth = now.getMonth() + 1;
+                        this.state.weekStartDate = this.getMondayOfWeek(now);
+                        this.renderAll();
+                    }
+                });
+
+                const yearToggleBtn = document.getElementById('yearPickerToggleBtn');
+                const yearPopover = document.getElementById('yearPickerPopover');
+                yearToggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    yearPopover.classList.toggle('hidden');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!yearPopover.contains(e.target) && !yearToggleBtn.contains(e.target)) {
+                        yearPopover.classList.add('hidden');
+                    }
+                });
+                document.getElementById('yearGridPrevBtn').addEventListener('click', () => {
+                    this.state.yearGridStart -= 12;
+                    this.renderHeaderYear();
+                });
+                document.getElementById('yearGridNextBtn').addEventListener('click', () => {
+                    this.state.yearGridStart += 12;
+                    this.renderHeaderYear();
+                });
+
+                document.querySelectorAll('.view-tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        this.state.activeTab = btn.dataset.tab;
+                        this.renderTabButtons();
+                        this.renderMainViews();
+                    });
+                });
+
+                document.getElementById('searchEventInput').addEventListener('input', (e) => {
+                    this.state.searchQuery = e.target.value;
+                    this.renderMainViews();
+                });
+                document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        this.state.selectedCategory = btn.dataset.cat;
+                        this.renderCategoryButtons();
+                        this.renderMainViews();
+                    });
+                });
+
+                document.getElementById('openAddEventBtn').addEventListener('click', () => this.openEventModal(null));
+                document.getElementById('openDataModalBtn').addEventListener('click', () => {
+                    document.getElementById('dataModal').classList.remove('hidden');
+                });
+
+                document.querySelectorAll('[data-close-modal]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.getElementById(btn.dataset.closeModal).classList.add('hidden');
+                    });
+                });
+
+                document.getElementById('eventCalendarTypeInput').addEventListener('change', () => this.syncLeapOptionVisibility());
+
+                document.getElementById('eventForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const id = document.getElementById('eventIdInput').value;
+                    const title = document.getElementById('eventTitleInput').value.trim();
+                    const category = document.getElementById('eventCategoryInput').value;
+                    const calendarType = document.getElementById('eventCalendarTypeInput').value;
+                    const day = Number(document.getElementById('eventDayInput').value);
+                    const month = Number(document.getElementById('eventMonthInput').value);
+                    const originYearRaw = document.getElementById('eventOriginYearInput').value;
+                    const originYear = originYearRaw ? Number(originYearRaw) : null;
+                    const isLeapMonth = calendarType === 'lunar' && document.getElementById('eventIsLeapMonthInput').checked;
+                    const notes = document.getElementById('eventNotesInput').value.trim();
+
+                    if (!title) return;
+
+                    if (id) {
+                        const idx = this.state.events.findIndex(item => item.id === id);
+                        if (idx !== -1) {
+                            this.state.events[idx] = {
+                                ...this.state.events[idx],
+                                title, category, calendarType, day, month, originYear, isLeapMonth, notes
+                            };
+                        }
+                        this.showToast('Đã cập nhật sự kiện!');
+                    } else {
+                        this.state.events.push({
+                            id: 'evt_' + Date.now(),
+                            title, category, calendarType, day, month, originYear, isLeapMonth, notes,
+                            historyLogs: []
+                        });
+                        this.showToast('Đã thêm sự kiện mới!');
+                    }
+
+                    StorageService.saveEvents(this.state.events);
+                    document.getElementById('eventFormModal').classList.add('hidden');
+                    this.renderUpcomingEvents();
+                    this.renderMainViews();
+                });
+
+                document.getElementById('mainViewContainer').addEventListener('click', (e) => {
+                    const actionBtn = e.target.closest('[data-action]');
+                    if (!actionBtn) return;
+                    const action = actionBtn.dataset.action;
+                    const id = actionBtn.dataset.id;
+                    const ev = this.state.events.find(item => item.id === id);
+                    if (!ev) return;
+
+                    if (action === 'edit') {
+                        this.openEventModal(ev);
+                    } else if (action === 'history') {
+                        this.openHistoryModal(id);
+                    } else if (action === 'delete') {
+                        this.showConfirm('Xóa sự kiện', `Bạn có chắc muốn xóa "${ev.title}" khỏi danh sách gia đình?`, () => {
+                            this.state.events = this.state.events.filter(item => item.id !== id);
+                            StorageService.saveEvents(this.state.events);
+                            this.renderUpcomingEvents();
+                            this.renderMainViews();
+                            this.showToast('Đã xóa sự kiện.');
+                        });
+                    }
+                });
+
+                document.getElementById('addHistoryLogForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const ev = this.state.events.find(item => item.id === this.state.activeHistoryEventId);
+                    if (!ev) return;
+                    const yr = Number(document.getElementById('historyYearInput').value);
+                    const note = document.getElementById('historyNoteInput').value.trim();
+                    if (!note) return;
+                    if (!ev.historyLogs) ev.historyLogs = [];
+                    ev.historyLogs.push({ year: yr, note });
+                    StorageService.saveEvents(this.state.events);
+                    document.getElementById('historyNoteInput').value = '';
+                    this.renderHistoryLogs(ev);
+                    this.showToast('Đã lưu nhật ký năm ' + yr);
+                });
+
+                document.getElementById('exportJsonBtn').addEventListener('click', () => {
+                    const blob = new Blob([JSON.stringify(this.state.events, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `lich_am_su_kien_gia_dinh_${new Date().toISOString().slice(0, 10)}.json`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    this.showToast('Đã tải xuống tệp sao lưu JSON.');
+                });
+
+                document.getElementById('importJsonInput').addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        try {
+                            const parsed = JSON.parse(ev.target.result);
+                            if (Array.isArray(parsed)) {
+                                this.state.events = parsed;
+                                StorageService.saveEvents(this.state.events);
+                                document.getElementById('dataModal').classList.add('hidden');
+                                this.renderAll();
+                                this.showToast('Khôi phục dữ liệu thành công!');
+                            }
+                        } catch (err) {
+                            this.showToast('Tệp JSON không hợp lệ.');
+                        }
+                    };
+                    reader.readAsText(file);
+                    e.target.value = '';
+                });
+
+                document.getElementById('resetSampleDataBtn').addEventListener('click', () => {
+                    this.showConfirm('Nạp lại dữ liệu mẫu', 'Thao tác này sẽ khôi phục 4 sự kiện gia đình mẫu ban đầu. Tiếp tục?', () => {
+                        this.state.events = JSON.parse(JSON.stringify(SAMPLE_EVENTS_TEMPLATE));
+                        StorageService.saveEvents(this.state.events);
+                        document.getElementById('dataModal').classList.add('hidden');
+                        this.renderAll();
+                        this.showToast('Đã nạp lại bộ sự kiện mẫu.');
+                    });
+                });
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            AppController.init();
+        });
+    </script>
+</body>
+</html>
